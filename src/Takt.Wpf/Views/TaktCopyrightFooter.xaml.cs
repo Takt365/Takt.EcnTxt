@@ -1,0 +1,32 @@
+// ========================================
+// 项目名称：节拍·Takt.EcnTxt
+// 命名空间：Takt.Wpf.Views
+// 文件名称：TaktCopyrightFooter.xaml.cs
+// 创建时间：2026-12-15
+// 创建人：Takt365(Cursor AI)
+// 功能描述：窗体页脚；版权居中，版本右对齐。
+//
+// 版权信息：Copyright (c) 2025-2026 节拍科技有限公司。保留所有权利。
+// 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
+// ========================================
+
+using Microsoft.UI.Xaml.Controls;
+using Takt.Wpf.Helpers;
+
+namespace Takt.Wpf.Views;
+
+/// <summary>
+/// 统一页脚：版权居中，版本靠右。
+/// </summary>
+public sealed partial class TaktCopyrightFooter : UserControl
+{
+    /// <summary>
+    /// 构造函数；写入程序集版权与版本文案。
+    /// </summary>
+    public TaktCopyrightFooter()
+    {
+        InitializeComponent();
+        CopyrightTextBlock.Text = TaktAppCopyright.Text;
+        VersionTextBlock.Text = TaktAppCopyright.VersionText;
+    }
+}

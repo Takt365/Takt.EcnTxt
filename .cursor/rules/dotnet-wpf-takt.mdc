@@ -1,0 +1,25 @@
+---
+description: Takt.EcnTxt 文件级补充（解析/审计细节）；总纲见 wpf-senior-engineer.mdc
+globs: src/**/*.{cs,xaml,json}
+alwaysApply: false
+---
+
+# .NET / WPF 文件级补充
+
+总纲（结构→MVVM→规范→启动DI→避坑）见 `wpf-senior-engineer.mdc`。本文件只补业务细节。
+
+## 解析
+
+- TXT：SAP 4110 = UTF-8；整文件有 Tab 则严格 Tab，否则严格 From/Len。
+- 列值：去尾空格；仅去掉首、尾字符为 `"` 的引号，中间 `"` 保留。
+
+## 导入 / 同步细节
+
+- 导入按 `SourceEcCode` Upsert；子表软删旧行再插；失败整单回滚。
+- 同步：`Z005`/`S017` = `yyyyMMdd`；`Z024`/`Z025` = nvarchar；`S006`/`S010` 缺省 0；不 InitDb。
+
+## 审计
+
+- Created/Updated：`By` → `IpAddr` → `At`。
+- Deleted：`IsDeleted`(0/1) → `DeletedBy` → `DeletedIpAddr` → `DeletedAt`。
+- 禁止另建 `UserName`；计算机名仅 `MachineName`（操作日志）。
