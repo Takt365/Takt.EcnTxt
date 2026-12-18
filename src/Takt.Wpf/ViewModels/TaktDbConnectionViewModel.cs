@@ -119,7 +119,7 @@ public partial class TaktDbConnectionViewModel : ObservableObject
         try
         {
             IsBusy = true;
-            _appStatus.Set($"正在连接：{Server} / {Database}...");
+            _appStatus.Set("正在连接", $"正在连接：{Server} / {Database}");
 
             using var db = new TaktDbContext(_connectionString);
             if (!db.TestConnection())
@@ -143,7 +143,7 @@ public partial class TaktDbConnectionViewModel : ObservableObject
                 (int)sw.ElapsedMilliseconds,
                 _connectionString,
                 InitDb);
-            _appStatus.Set("连接成功");
+            _appStatus.Set("连接成功", body);
             await _dialogs.ShowInfoAsync("连接结果", body);
         }
         catch (Exception ex)
@@ -160,7 +160,7 @@ public partial class TaktDbConnectionViewModel : ObservableObject
                 _connectionString,
                 InitDb,
                 ex);
-            _appStatus.Set($"连接失败：{ex.Message}");
+            _appStatus.Set("连接失败", "连接失败：" + ex.Message);
             await _dialogs.ShowErrorAsync("连接失败", ex.Message);
         }
         finally

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>设变数据 — 帮助</title>
+  <style>
+    :root { color-scheme: light; --fg: #202124; --muted: #5f6368; --bd: #dadce0; --bg: #fff; --accent: #4285F4; }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme: dark; --fg: #e8eaed; --muted: #9aa0a6; --bd: #3c4043; --bg: #202124; --accent: #8ab4f8; }
+    }
+    :root[data-theme="light"] { color-scheme: light; --fg: #202124; --muted: #5f6368; --bd: #dadce0; --bg: #fff; --accent: #4285F4; }
+    :root[data-theme="dark"] { color-scheme: dark; --fg: #e8eaed; --muted: #9aa0a6; --bd: #3c4043; --bg: #202124; --accent: #8ab4f8; }
+    body { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; margin: 0; background: var(--bg); color: var(--fg); line-height: 1.55; }
+    header { padding: 20px 24px; border-bottom: 1px solid var(--bd); }
+    header h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    header p { margin: 0; color: var(--muted); }
+    nav { padding: 12px 24px; border-bottom: 1px solid var(--bd); display: flex; flex-wrap: wrap; gap: 12px; }
+    nav a { color: var(--accent); text-decoration: none; }
+    main { max-width: 880px; padding: 20px 24px 48px; }
+    h2 { font-size: 1.2rem; margin-top: 1.6em; border-bottom: 1px solid var(--bd); padding-bottom: 6px; }
+    code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 0.92em; }
+    ul { padding-left: 1.25rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>设变数据 — 使用帮助</h1>
+    <p>算节拍 · 调平衡 · 稳产线</p>
+    <p>读取 <code>ec.txt</code> / <code>ec-sub.txt</code>，导入业务表并可同步到变更库。</p>
+  </header>
+  <nav>
+    <a href="#about">关于</a>
+    <a href="#dirs">工作目录</a>
+    <a href="#import">TXT 导入</a>
+    <a href="#backup">时间戳备份</a>
+    <a href="#query">设变查询</a>
+  </nav>
+  <main>
+    <h2 id="about">关于</h2>
+    <p>工程简称 <code>EcnTxt</code>。左侧导航含 TXT 导入、设变查询、工作目录、系统信息与帮助。</p>
+
+    <h2 id="dirs">工作目录</h2>
+    <ul>
+      <li><strong>导入</strong>：放置 <code>ec.txt</code>、<code>ec-sub.txt</code> 的目录（默认见配置 <code>Import:DefaultDirectory</code>）。</li>
+      <li><strong>备份</strong>：导入目录下的 <code>BackFile</code>，导入成功后写入时间戳副本。</li>
+      <li>可在「工作目录」页切换导入目录；备份目录随之更新为该目录下的 <code>BackFile</code>。</li>
+    </ul>
+
+    <h2 id="import">TXT 导入</h2>
+    <ol>
+      <li>确认导入目录后「预览」。</li>
+      <li>核对主表/子表后「导入」写入业务表。</li>
+      <li>需要时可「同步到变更库」。</li>
+    </ol>
+
+    <h2 id="backup">时间戳备份</h2>
+    <p>导入成功后，将源文件<strong>复制</strong>到备份目录，文件名形如：</p>
+    <ul>
+      <li><code>yyyyMMddHHmm_manual_ec.txt</code></li>
+      <li><code>yyyyMMddHHmm_manual_ec-sub.txt</code></li>
+    </ul>
+    <p>同名已存在时自动追加 <code>_序号</code>。源文件保留在导入目录，便于再次预览/导入。</p>
+
+    <h2 id="query">设变查询</h2>
+    <p>按设变号等条件查询已导入数据，支持导出。</p>
+  </main>
+</body>
+</html>

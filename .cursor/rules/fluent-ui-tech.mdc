@@ -7,7 +7,7 @@ alwaysApply: true
 
 启动项目：`src/Takt.Wpf`（程序集 / 命名空间 `Takt.Wpf`）。  
 UI：WinUI 3 + Windows App SDK（`UseWinUI`），对照 [WinUI Gallery](https://github.com/microsoft/WinUI-Gallery)。  
-目标框架：`net10.0-windows10.0.26100.0`，Unpackaged（`WindowsPackageType=None`）。  
+目标框架：`net8.0` / `net9.0` / `net10.0`（WinUI：`*-windows10.0.26100.0`），Unpackaged（`WindowsPackageType=None`）。  
 禁止：`UseWPF` / PresentationFramework。
 
 ## 技术栈

@@ -48,6 +48,8 @@ public partial class TaktApp : Application
     /// </summary>
     public TaktApp()
     {
+        TaktThemeHelper.Initialize();
+        TaktThemeHelper.ApplyApplicationThemeBeforeInit();
         InitializeComponent();
         UnhandledException += OnUnhandledException;
     }
@@ -62,7 +64,7 @@ public partial class TaktApp : Application
         {
             TaktMemoryGuard.ReleasePressure();
             var status = TaktMemoryGuard.IsStackExhausted(e.Exception) ? "堆栈耗尽" : "内存不足";
-            _services?.GetService<ITaktAppStatusService>()?.Set(status);
+            _services?.GetService<ITaktAppStatusService>()?.Set(status, e.Exception.Message);
             Serilog.Log.Error(e.Exception, "未捕获资源耗尽：{Status}", status);
         }
         catch (Exception ex)
@@ -76,6 +78,9 @@ public partial class TaktApp : Application
     /// </summary>
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
+        TaktDocsScreenshotMode.Initialize();
+        TaktThemeHelper.Initialize();
+
         Configuration = new ConfigurationBuilder()
             .SetBasePath(AppContext.BaseDirectory)
             .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
@@ -136,10 +141,19 @@ public partial class TaktApp : Application
         }
 
         _mainWindow = _services.GetRequiredService<TaktMainWindow>();
+        _mainWindow.Closed += OnMainWindowClosed;
         _mainWindow.Activate();
 
         TaktWindowCloseHelper.TryClose(_loginWindow);
         _loginWindow = null;
+    }
+
+    private void OnMainWindowClosed(object sender, WindowEventArgs args)
+    {
+        if (_mainWindow is not null)
+            _mainWindow.Closed -= OnMainWindowClosed;
+        _mainWindow = null;
+        ExitApp();
     }
 
     private void ExitApp()

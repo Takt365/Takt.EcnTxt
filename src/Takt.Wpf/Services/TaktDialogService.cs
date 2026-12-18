@@ -1,4 +1,4 @@
-// ========================================
+﻿// ========================================
 // 项目名称：节拍·Takt.EcnTxt
 // 命名空间：Takt.Wpf.Services
 // 文件名称：TaktDialogService.cs
@@ -169,6 +169,7 @@ public sealed class TaktDialogService : ITaktDialogService
         };
         dialog.Resources["ContentDialogMinWidth"] = 520.0;
         dialog.Resources["ContentDialogMaxWidth"] = maxW;
+        TaktThemeHelper.ApplyToContentDialog(dialog);
         return dialog;
     }
 
@@ -183,10 +184,9 @@ public sealed class TaktDialogService : ITaktDialogService
             Spacing = 12
         };
 
-        var icon = new FontIcon
+        var icon = new SymbolIcon
         {
-            Glyph = "\uE7BA",
-            FontSize = 20,
+            Symbol = Symbol.Important,
             VerticalAlignment = VerticalAlignment.Center
         };
         if (TryFindBrush("SystemFillColorCautionBrush", out var brush))

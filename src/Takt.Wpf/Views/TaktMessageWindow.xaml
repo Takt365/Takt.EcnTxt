@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- ========================================
      项目名称：节拍·Takt.EcnTxt
      命名空间：Takt.Wpf.Views
@@ -27,7 +27,7 @@
 
     <TitleBar x:Name="AppTitleBar" Title="提示">
       <TitleBar.IconSource>
-        <ImageIconSource ImageSource="ms-appx:///Assets/takt-logo.png" />
+        <ImageIconSource ImageSource="ms-appx:///Assets/takt-txt.png" />
       </TitleBar.IconSource>
     </TitleBar>
 
@@ -48,12 +48,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Orientation="Horizontal" Spacing="12">
-          <FontIcon
-              x:Name="KindIcon"
-              FontSize="24"
-              VerticalAlignment="Center"
-              Glyph="&#xE73E;"
-              Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+          <SymbolIcon x:Name="KindIcon" Symbol="Accept" VerticalAlignment="Center" />
           <TextBlock
               x:Name="KindTitleText"
               FontSize="20"

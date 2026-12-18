@@ -10,6 +10,9 @@
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
 // ========================================
 
+using System.Diagnostics;
+using System.Text;
+using Serilog;
 using Takt.Models.Security;
 
 namespace Takt.Wpf.Services;
@@ -20,23 +23,96 @@ namespace Takt.Wpf.Services;
 public sealed class TaktAppStatusService : ITaktAppStatusService
 {
     /// <summary>
-    /// 当前状态栏左侧执行状态文案；默认「就绪」。
+    /// 状态栏左侧文案最大字数。
     /// </summary>
+    public const int StatusBarMaxLength = 40;
+
+    /// <inheritdoc />
     public string Message { get; private set; } = "就绪";
 
-    /// <summary>
-    /// 状态文案变更时触发，供主窗口刷新绑定。
-    /// </summary>
+    /// <inheritdoc />
+    public string DetailMessage { get; private set; } = "就绪";
+
+    /// <inheritdoc />
     public event EventHandler? Changed;
 
-    /// <summary>
-    /// 写入状态栏左侧文案；空白时回落为「就绪」，并触发 <see cref="Changed"/>。写入前脱敏连接串密码。
-    /// </summary>
-    /// <param name="message">状态文案。</param>
-    public void Set(string message)
+    /// <inheritdoc />
+    public void Set(string message, string? detail = null)
     {
-        var text = string.IsNullOrWhiteSpace(message) ? "就绪" : message.Trim();
-        Message = TaktSecretSanitizer.Mask(text);
+        var status = string.IsNullOrWhiteSpace(message) ? "就绪" : Normalize(message);
+        status = TaktSecretSanitizer.Mask(status);
+
+        var full = string.IsNullOrWhiteSpace(detail)
+            ? status
+            : TaktSecretSanitizer.Mask(Normalize(detail));
+
+        if (status.Length > StatusBarMaxLength)
+        {
+            Log.Warning(
+                "状态栏文案超过 {Max} 字（调用方应直接给出短文案）。原文：{Status}",
+                StatusBarMaxLength,
+                status);
+            if (string.IsNullOrWhiteSpace(detail))
+                full = status;
+            status = TruncateForStatusBar(status);
+        }
+
+        Message = status;
+        DetailMessage = full;
+        Debug.Assert(Message.Length <= StatusBarMaxLength);
+
+        Log.Information("状态：{Status}；详情：{StatusDetail}", Message, DetailMessage);
         Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// 兜底截断（调用方应直接给出 ≤40 字状态文案）。
+    /// </summary>
+    public static string TruncateForStatusBar(string? text, int maxLength = StatusBarMaxLength)
+    {
+        if (maxLength < 1)
+            maxLength = 1;
+
+        if (string.IsNullOrWhiteSpace(text))
+            return string.Empty;
+
+        text = Normalize(text);
+        if (text.Length <= maxLength)
+            return text;
+
+        if (maxLength == 1)
+            return "…";
+
+        return string.Concat(text.AsSpan(0, maxLength - 1), "…");
+    }
+
+    private static string Normalize(string text)
+    {
+        var sb = new StringBuilder(text.Length);
+        var pendingSpace = false;
+        foreach (var ch in text.Trim())
+        {
+            if (ch is '\r' or '\n' or '\t')
+            {
+                pendingSpace = sb.Length > 0;
+                continue;
+            }
+
+            if (char.IsWhiteSpace(ch))
+            {
+                pendingSpace = sb.Length > 0;
+                continue;
+            }
+
+            if (pendingSpace)
+            {
+                sb.Append(' ');
+                pendingSpace = false;
+            }
+
+            sb.Append(ch);
+        }
+
+        return sb.ToString();
     }
 }

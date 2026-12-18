@@ -34,9 +34,10 @@ public sealed partial class TaktHostInfoWindow : Window
     {
         ViewModel = viewModel;
         InitializeComponent();
+        TaktThemeHelper.Register(this);
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
-        AppWindow.SetIcon("Assets/takt-logo.ico");
+        AppWindow.SetIcon("Assets/takt-txt.ico");
 
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {

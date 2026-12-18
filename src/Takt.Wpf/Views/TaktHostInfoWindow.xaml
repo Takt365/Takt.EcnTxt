@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!-- ========================================
      项目名称：节拍·Takt.EcnTxt
      命名空间：Takt.Wpf.Views
@@ -15,7 +15,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:views="using:Takt.Wpf.Views"
-    Title="计算机信息">
+    Title="用户信息">
   <Window.SystemBackdrop>
     <MicaBackdrop />
   </Window.SystemBackdrop>
@@ -27,9 +27,9 @@
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
 
-    <TitleBar x:Name="AppTitleBar" Title="计算机信息">
+    <TitleBar x:Name="AppTitleBar" Title="用户信息">
       <TitleBar.IconSource>
-        <ImageIconSource ImageSource="ms-appx:///Assets/takt-logo.png" />
+        <ImageIconSource ImageSource="ms-appx:///Assets/takt-txt.png" />
       </TitleBar.IconSource>
     </TitleBar>
 
@@ -58,28 +58,31 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
           </Grid.RowDefinitions>
 
-          <TextBlock Grid.Row="0" Text="计算机名" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-          <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.MachineName, Mode=OneWay}" TextWrapping="WrapWholeWords" />
-          <TextBlock Grid.Row="1" Text="主机名" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-          <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.HostName, Mode=OneWay}" TextWrapping="WrapWholeWords" />
-          <TextBlock Grid.Row="2" Text="IPv4" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-          <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.LocalIpv4Addresses, Mode=OneWay}" TextWrapping="WrapWholeWords" />
-          <TextBlock Grid.Row="3" Text="系统" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-          <TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Bind ViewModel.SystemInfo, Mode=OneWay}" TextWrapping="WrapWholeWords" />
-          <TextBlock Grid.Row="4" Text="语言" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-          <TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Bind ViewModel.OsLanguage, Mode=OneWay}" TextWrapping="WrapWholeWords" />
-          <TextBlock Grid.Row="5" Text="CPU" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-          <TextBlock Grid.Row="5" Grid.Column="1" Text="{x:Bind ViewModel.CpuName, Mode=OneWay}" TextWrapping="WrapWholeWords" />
-          <TextBlock Grid.Row="6" Text="CPU ID" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-          <TextBlock Grid.Row="6" Grid.Column="1" Text="{x:Bind ViewModel.CpuId, Mode=OneWay}" TextWrapping="WrapWholeWords" />
-          <TextBlock Grid.Row="7" Text="架构" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-          <TextBlock Grid.Row="7" Grid.Column="1" Text="{x:Bind ViewModel.Architecture, Mode=OneWay}" TextWrapping="WrapWholeWords" />
-          <TextBlock Grid.Row="8" Text="运行时" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-          <TextBlock Grid.Row="8" Grid.Column="1" Text="{x:Bind ViewModel.FrameworkDescription, Mode=OneWay}" TextWrapping="WrapWholeWords" />
-          <TextBlock Grid.Row="9" Text="采集时间" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-          <TextBlock Grid.Row="9" Grid.Column="1" Text="{x:Bind ViewModel.CapturedAtText, Mode=OneWay}" TextWrapping="WrapWholeWords" />
+          <TextBlock Grid.Row="0" Text="登录用户" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+          <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.UserDisplayName, Mode=OneWay}" TextWrapping="WrapWholeWords" />
+          <TextBlock Grid.Row="1" Text="计算机名" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+          <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.MachineName, Mode=OneWay}" TextWrapping="WrapWholeWords" />
+          <TextBlock Grid.Row="2" Text="主机名" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+          <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.HostName, Mode=OneWay}" TextWrapping="WrapWholeWords" />
+          <TextBlock Grid.Row="3" Text="IPv4" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+          <TextBlock Grid.Row="3" Grid.Column="1" Text="{x:Bind ViewModel.LocalIpv4Addresses, Mode=OneWay}" TextWrapping="WrapWholeWords" />
+          <TextBlock Grid.Row="4" Text="系统" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+          <TextBlock Grid.Row="4" Grid.Column="1" Text="{x:Bind ViewModel.SystemInfo, Mode=OneWay}" TextWrapping="WrapWholeWords" />
+          <TextBlock Grid.Row="5" Text="语言" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+          <TextBlock Grid.Row="5" Grid.Column="1" Text="{x:Bind ViewModel.OsLanguage, Mode=OneWay}" TextWrapping="WrapWholeWords" />
+          <TextBlock Grid.Row="6" Text="CPU" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+          <TextBlock Grid.Row="6" Grid.Column="1" Text="{x:Bind ViewModel.CpuName, Mode=OneWay}" TextWrapping="WrapWholeWords" />
+          <TextBlock Grid.Row="7" Text="CPU ID" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+          <TextBlock Grid.Row="7" Grid.Column="1" Text="{x:Bind ViewModel.CpuId, Mode=OneWay}" TextWrapping="WrapWholeWords" />
+          <TextBlock Grid.Row="8" Text="架构" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+          <TextBlock Grid.Row="8" Grid.Column="1" Text="{x:Bind ViewModel.Architecture, Mode=OneWay}" TextWrapping="WrapWholeWords" />
+          <TextBlock Grid.Row="9" Text="运行时" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+          <TextBlock Grid.Row="9" Grid.Column="1" Text="{x:Bind ViewModel.FrameworkDescription, Mode=OneWay}" TextWrapping="WrapWholeWords" />
+          <TextBlock Grid.Row="10" Text="采集时间" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+          <TextBlock Grid.Row="10" Grid.Column="1" Text="{x:Bind ViewModel.CapturedAtText, Mode=OneWay}" TextWrapping="WrapWholeWords" />
         </Grid>
       </ScrollViewer>
     </Border>

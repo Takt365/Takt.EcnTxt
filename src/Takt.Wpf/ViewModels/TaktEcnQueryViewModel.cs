@@ -88,13 +88,14 @@ public partial class TaktEcnQueryViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(value))
             return;
-        SetStatus($"设变号关键字：{value}");
+        SetStatus("设变号关键字", "设变号关键字：" + value);
     }
 
-    private void SetStatus(string message)
+    private void SetStatus(string status, string? detail = null)
     {
-        StatusText = message;
-        _appStatus.Set(message);
+        var full = string.IsNullOrWhiteSpace(detail) ? status : detail;
+        StatusText = full;
+        _appStatus.Set(status, full);
     }
 
     partial void OnSelectedOrderChanged(TaktEcnOrder? value)
@@ -119,12 +120,14 @@ public partial class TaktEcnQueryViewModel : ObservableObject
                 order.SourceEcCode);
             foreach (var row in rows)
                 Lines.Add(row);
-            SetStatus($"主表选中 {order.SourceEcCode}，子表 {rows.Count} 行。");
+            SetStatus(
+                "子表已加载",
+                $"主表选中 {order.SourceEcCode}，子表 {rows.Count} 行。");
         }
         catch (Exception ex)
         {
             await _dialogs.ShowErrorAsync("加载子表失败", ex.Message);
-            SetStatus($"加载子表失败：{ex.Message}");
+            SetStatus("加载子表失败", "加载子表失败：" + ex.Message);
         }
     }
 
@@ -150,7 +153,8 @@ public partial class TaktEcnQueryViewModel : ObservableObject
         try
         {
             IsBusy = true;
-            SetStatus($"正在查询设变号：{(string.IsNullOrWhiteSpace(SourceEcCode) ? "(全部)" : SourceEcCode)}");
+            var keyword = string.IsNullOrWhiteSpace(SourceEcCode) ? "(全部)" : SourceEcCode;
+            SetStatus("正在查询", "正在查询设变号：" + keyword);
             Orders.Clear();
             Lines.Clear();
             SelectedOrder = null;
@@ -177,13 +181,13 @@ public partial class TaktEcnQueryViewModel : ObservableObject
             }
             else
             {
-                SetStatus("查询完成：主表 0 行。");
+                SetStatus("查询完成", "查询完成：主表 0 行。");
             }
         }
         catch (Exception ex)
         {
             await _dialogs.ShowErrorAsync("查询失败", ex.Message);
-            SetStatus($"查询失败：{ex.Message}");
+            SetStatus("查询失败", "查询失败：" + ex.Message);
         }
         finally
         {

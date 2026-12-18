@@ -1,4 +1,4 @@
-// ========================================
+﻿// ========================================
 // 项目名称：节拍·Takt.EcnTxt
 // 命名空间：Takt.Wpf.Views
 // 文件名称：TaktMessageWindow.xaml.cs
@@ -47,10 +47,11 @@ public sealed partial class TaktMessageWindow : Window
     public TaktMessageWindow(string title, string message, MessageKind kind)
     {
         InitializeComponent();
+        TaktThemeHelper.Register(this);
 
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
-        AppWindow.SetIcon("Assets/takt-logo.ico");
+        AppWindow.SetIcon("Assets/takt-txt.ico");
 
         if (AppWindow.Presenter is OverlappedPresenter presenter)
         {
@@ -100,13 +101,13 @@ public sealed partial class TaktMessageWindow : Window
     {
         if (kind == MessageKind.Error)
         {
-            KindIcon.Glyph = "\uE783";
+            KindIcon.Symbol = Symbol.Important;
             if (TryGetThemeBrush("SystemFillColorCriticalBrush", out var critical))
                 KindIcon.Foreground = critical;
             return;
         }
 
-        KindIcon.Glyph = "\uE73E";
+        KindIcon.Symbol = Symbol.Accept;
         if (TryGetThemeBrush("SystemFillColorSuccessBrush", out var success))
             KindIcon.Foreground = success;
     }

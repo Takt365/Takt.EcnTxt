@@ -18,9 +18,14 @@ namespace Takt.Wpf.Services;
 public interface ITaktAppStatusService
 {
     /// <summary>
-    /// 当前执行状态。
+    /// 状态栏显示文案（调用方保证 ≤40 字）。
     /// </summary>
     string Message { get; }
+
+    /// <summary>
+    /// 完整状态文案（界面悬停 / 详情）。
+    /// </summary>
+    string DetailMessage { get; }
 
     /// <summary>
     /// 状态变更。
@@ -28,8 +33,8 @@ public interface ITaktAppStatusService
     event EventHandler? Changed;
 
     /// <summary>
-    /// 写入状态栏左侧文案；空白时回落为「就绪」。
+    /// 写入状态。message 应为 ≤40 字的状态提示；detail 为完整说明（日志与界面悬停）。
+    /// detail 为空时与 message 相同。
     /// </summary>
-    /// <param name="message">状态文案。</param>
-    void Set(string message);
+    void Set(string message, string? detail = null);
 }

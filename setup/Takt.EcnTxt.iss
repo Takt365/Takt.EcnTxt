@@ -4,7 +4,7 @@
   #define MyAppVersion "0.1.0.0"
 #endif
 #ifndef MyAppName
-  #define MyAppName "设变导入"
+  #define MyAppName "设变数据"
 #endif
 
 #define MyAppPublisher "节拍科技有限公司"
@@ -23,7 +23,7 @@ DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 OutputDir=..\artifacts\setup
 OutputBaseFilename=Takt.EcnTxt-Setup-{#MyAppVersion}
-SetupIconFile=..\src\Takt.Wpf\Assets\takt-logo.ico
+SetupIconFile=..\src\Takt.Wpf\Assets\takt-txt.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma2
 SolidCompression=yes

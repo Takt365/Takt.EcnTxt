@@ -32,10 +32,16 @@ public partial class TaktMainViewModel : ObservableObject
     public TaktEcnQueryViewModel Query { get; }
 
     /// <summary>
-    /// 状态栏左侧执行状态。
+    /// 状态栏左侧执行状态（最多 40 字）。
     /// </summary>
     [ObservableProperty]
     public partial string ExecutionStatusText { get; set; } = "就绪";
+
+    /// <summary>
+    /// 完整状态文案（悬停提示）。
+    /// </summary>
+    [ObservableProperty]
+    public partial string ExecutionStatusDetailText { get; set; } = "就绪";
 
     /// <summary>
     /// 状态栏中间版权文案。
@@ -57,8 +63,14 @@ public partial class TaktMainViewModel : ObservableObject
     {
         Import = import;
         Query = query;
-        appStatus.Changed += (_, _) => ExecutionStatusText = appStatus.Message;
+        appStatus.Changed += (_, _) => ApplyStatus(appStatus);
         appStatus.Set("就绪");
-        ExecutionStatusText = "就绪";
+        ApplyStatus(appStatus);
+    }
+
+    private void ApplyStatus(ITaktAppStatusService appStatus)
+    {
+        ExecutionStatusText = TaktAppStatusService.TruncateForStatusBar(appStatus.Message);
+        ExecutionStatusDetailText = appStatus.DetailMessage;
     }
 }

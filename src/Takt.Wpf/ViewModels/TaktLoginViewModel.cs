@@ -18,6 +18,7 @@ using CommunityToolkit.Mvvm.Input;
 using Serilog;
 using Takt.Models.Dtos;
 using Takt.Services.Interfaces;
+using Takt.Wpf.Helpers;
 using Takt.Wpf.Services;
 
 namespace Takt.Wpf.ViewModels;
@@ -37,6 +38,7 @@ public partial class TaktLoginViewModel : ObservableObject
     private readonly ITaktOperLogService _operLogService;
     private readonly ITaktDialogService _dialogs;
     private readonly TaktDbConnectionViewModel _connection;
+    private readonly string _realUserDisplayName;
     private readonly Stopwatch _sessionWatch = Stopwatch.StartNew();
     private bool _loginLogged;
 
@@ -50,6 +52,7 @@ public partial class TaktLoginViewModel : ObservableObject
     /// </summary>
     public event Action? ShowHostInfoRequested;
 
+    /// <summary>界面显示用；文档截图模式下为 ***.</summary>
     public string UserDisplayName { get; }
     public string MachineName { get; }
     public string HostName { get; }
@@ -76,7 +79,10 @@ public partial class TaktLoginViewModel : ObservableObject
         _connection = connection;
 
         var host = hostInfoService.GetCurrent();
-        UserDisplayName = DisplayOrDash(host.UserDisplayName);
+        _realUserDisplayName = DisplayOrDash(host.UserDisplayName);
+        UserDisplayName = TaktDocsScreenshotMode.Enabled
+            ? TaktDocsScreenshotMode.MaskUser
+            : _realUserDisplayName;
         MachineName = DisplayOrDash(host.MachineName);
         HostName = DisplayOrDash(host.HostName);
         LocalIpv4Addresses = DisplayOrDash(host.LocalIpv4Addresses);
@@ -228,7 +234,7 @@ public partial class TaktLoginViewModel : ObservableObject
     }
 
     private bool IsUnknownUser()
-        => string.IsNullOrWhiteSpace(UserDisplayName) || UserDisplayName == "-";
+        => string.IsNullOrWhiteSpace(_realUserDisplayName) || _realUserDisplayName == "-";
 
     private static string DisplayOrDash(string? value)
         => string.IsNullOrWhiteSpace(value) ? "-" : value.Trim();

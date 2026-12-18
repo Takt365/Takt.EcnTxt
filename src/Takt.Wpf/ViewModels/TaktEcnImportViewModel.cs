@@ -50,10 +50,26 @@ public partial class TaktEcnImportViewModel : ObservableObject
     public TaktDbConnectionViewModel Connection { get; }
 
     /// <summary>
-    /// 目录路径。
+    /// 导入目录（ec.txt / ec-sub.txt）。
     /// </summary>
     [ObservableProperty]
     public partial string DirectoryPath { get; set; } = string.Empty;
+
+    /// <summary>
+    /// 备份目录（导入目录下 BackFile）。
+    /// </summary>
+    [ObservableProperty]
+    public partial string BackupDirectoryText { get; set; } = string.Empty;
+
+    /// <summary>
+    /// 系统信息页：当前内部库摘要。
+    /// </summary>
+    public string EnvironmentDbText { get; }
+
+    /// <summary>
+    /// 工作目录页是否可切换（空闲时）。
+    /// </summary>
+    public bool CanSwitchDirectory => !IsBusy;
 
     /// <summary>
     /// 状态文本。
@@ -71,6 +87,7 @@ public partial class TaktEcnImportViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(SyncToChangeDbCommand))]
     [NotifyCanExecuteChangedFor(nameof(DownloadExclusionsCommand))]
     [NotifyCanExecuteChangedFor(nameof(DownloadPreviewCommand))]
+    [NotifyPropertyChangedFor(nameof(CanSwitchDirectory))]
     public partial bool IsBusy { get; set; }
 
     /// <summary>
@@ -113,12 +130,134 @@ public partial class TaktEcnImportViewModel : ObservableObject
         _dialogs = dialogs;
         _importOptions = importOptions ?? throw new ArgumentNullException(nameof(importOptions));
 
-        var dir = configuration["Import:DefaultDirectory"];
-        if (!string.IsNullOrWhiteSpace(dir))
+        EnvironmentDbText = TaktDocsScreenshotMode.Enabled
+            ? TaktDocsScreenshotMode.MaskDb
+            : BuildEnvironmentDbText();
+
+        var configured = configuration["Import:DefaultDirectory"];
+        _suppressDirectoryStatus = true;
+        if (TaktWorkDirectoryHelper.TryResolveInitial(configured, out var work, out var backup, out _))
         {
-            _suppressDirectoryStatus = true;
-            DirectoryPath = dir;
-            _suppressDirectoryStatus = false;
+            DirectoryPath = work;
+            BackupDirectoryText = backup;
+            _importOptions.DefaultDirectory = work;
+            TaktWorkDirectoryHelper.SaveDirs(work, backup);
+        }
+        else if (!string.IsNullOrWhiteSpace(configured))
+        {
+            DirectoryPath = configured;
+        }
+
+        if (TaktDocsScreenshotMode.Enabled)
+        {
+            DirectoryPath = TaktDocsScreenshotMode.MaskImportDir;
+            BackupDirectoryText = TaktDocsScreenshotMode.MaskBackupDir;
+            SeedDocsScreenshotSample();
+        }
+
+        _suppressDirectoryStatus = false;
+    }
+
+    /// <summary>
+    /// 文档截图：填充脱敏样例行，避免主表空白。
+    /// </summary>
+    private void SeedDocsScreenshotSample()
+    {
+        Headers.Clear();
+        Lines.Clear();
+        Exclusions.Clear();
+        Headers.Add(new TaktEcnHeaderRow
+        {
+            SourceLineNo = 1,
+            SourceEcCode = "EC******01",
+            SourceModel = "ALL",
+            SourceTitle = "***样例设变标题***",
+            SourceStatus = "发行",
+            SourceIssueDate = new DateTime(2026, 1, 15),
+            SourceTcjOwner = "***",
+            SourcePpCode = "PP***"
+        });
+        Headers.Add(new TaktEcnHeaderRow
+        {
+            SourceLineNo = 2,
+            SourceEcCode = "EC******02",
+            SourceModel = "M***",
+            SourceTitle = "***样例设变标题 2***",
+            SourceStatus = "发行",
+            SourceIssueDate = new DateTime(2026, 2, 20),
+            SourceTcjOwner = "***",
+            SourcePpCode = "PP***"
+        });
+        Headers.Add(new TaktEcnHeaderRow
+        {
+            SourceLineNo = 3,
+            SourceEcCode = "EC******03",
+            SourceModel = "ALL",
+            SourceTitle = "***样例设变标题 3***",
+            SourceStatus = "草稿",
+            SourceIssueDate = new DateTime(2026, 3, 8),
+            SourceTcjOwner = "***",
+            SourcePpCode = "PP***"
+        });
+        StatusText = "就绪";
+    }
+
+    private string BuildEnvironmentDbText()
+    {
+        var mode = TaktDbWorkModeHelper.GetDisplayName(Connection.WorkMode);
+        return $"{Connection.Server} / {Connection.Database}（{mode}）";
+    }
+
+    /// <summary>
+    /// 应用导入目录并确保 BackFile；供工作目录页与浏览共用。
+    /// </summary>
+    public bool TryApplyWorkDirectory(string workPath, out string error)
+    {
+        if (!TaktWorkDirectoryHelper.TryApply(workPath, out var work, out var backup, out error))
+            return false;
+
+        _suppressDirectoryStatus = true;
+        DirectoryPath = work;
+        BackupDirectoryText = backup;
+        _importOptions.DefaultDirectory = work;
+        _suppressDirectoryStatus = false;
+        TaktWorkDirectoryHelper.SaveDirs(work, backup);
+        SetStatus("已切换导入目录", "已切换导入目录：" + work);
+        return true;
+    }
+
+    /// <summary>工作目录页消息。</summary>
+    public void ShowDirectoryMessage(string message) => SetStatus("目录提示", message);
+
+    /// <summary>
+    /// 导入成功后按时间戳复制源 TXT 到 BackFile。
+    /// </summary>
+    private string TryBackupAfterImport()
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(DirectoryPath))
+                return string.Empty;
+
+            if (!TaktWorkDirectoryHelper.TryApply(DirectoryPath, out _, out var backup, out var error))
+                return "备份未执行：" + error;
+
+            BackupDirectoryText = backup;
+            var notes = new List<string>();
+            var paths = TaktEcnFileBackupHelper.BackupImportedFiles(
+                DirectoryPath,
+                backup,
+                msg => notes.Add(msg));
+            if (paths.Count == 0)
+                return notes.Count > 0
+                    ? "备份：" + string.Join("；", notes)
+                    : "备份：未找到可备份的 ec.txt / ec-sub.txt。";
+            return "备份：" + string.Join("；", notes);
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "导入后备份失败 Work={Work}", DirectoryPath);
+            return "备份失败：" + ex.Message;
         }
     }
 
@@ -130,15 +269,21 @@ public partial class TaktEcnImportViewModel : ObservableObject
         // 目录变更后旧预览失效；不清 GC（PropertyChanged 可能逐字触发）。
         DiscardPreviewState(releasePressure: false);
 
+        if (!_suppressDirectoryStatus
+            && !string.IsNullOrWhiteSpace(value)
+            && TaktWorkDirectoryHelper.TryApply(value, out _, out var backup, out _))
+            BackupDirectoryText = backup;
+
         if (_suppressDirectoryStatus || string.IsNullOrWhiteSpace(value))
             return;
-        SetStatus($"已选择目录：{value}");
+        SetStatus("已选择目录", "已选择目录：" + value);
     }
 
-    private void SetStatus(string message)
+    private void SetStatus(string status, string? detail = null)
     {
-        StatusText = message;
-        _appStatus.Set(message);
+        var full = string.IsNullOrWhiteSpace(detail) ? status : detail;
+        StatusText = full;
+        _appStatus.Set(status, full);
     }
 
     /// <summary>
@@ -207,7 +352,7 @@ public partial class TaktEcnImportViewModel : ObservableObject
             Log.Debug(logEx, "资源耗尽后写操作日志失败");
         }
 
-        SetStatus(status);
+        SetStatus(status, userMsg);
         var dialogTitle = operType switch
         {
             "preview" => "预览失败",
@@ -295,11 +440,12 @@ public partial class TaktEcnImportViewModel : ObservableObject
         var folder = await picker.PickSingleFolderAsync();
         if (folder is not null && !string.IsNullOrWhiteSpace(folder.Path))
         {
-            DirectoryPath = folder.Path;
+            if (!TryApplyWorkDirectory(folder.Path, out var error))
+                SetStatus("目录无效", error);
         }
         else
         {
-            SetStatus("已取消选择目录。");
+            SetStatus("已取消选择目录");
         }
     }
 
@@ -493,6 +639,9 @@ public partial class TaktEcnImportViewModel : ObservableObject
             SyncToChangeDbCommand.NotifyCanExecuteChanged();
             ReplaceExclusions(result.Exclusions);
             var message = TaktDialogMessage.WriteResult(result, "导入完成");
+            var backupNote = TryBackupAfterImport();
+            if (!string.IsNullOrWhiteSpace(backupNote))
+                message = message + Environment.NewLine + Environment.NewLine + backupNote;
             _operLogService.Write(
                 "import",
                 nameof(ImportAsync),
