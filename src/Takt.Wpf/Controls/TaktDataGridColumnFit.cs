@@ -108,7 +108,14 @@ internal static class TaktDataGridColumnFit
     /// <param name="declaredMinWidths">
     /// 页面声明的列最小宽度。
     /// </param>
-    public static void Fit(DataGrid? grid, IReadOnlyList<object> items, Dictionary<DataGridColumn, double> declaredMinWidths)
+    /// <param name="shrinkToViewport">
+    /// 列宽合计超出视口时是否压缩。false 时保留测算宽度并显示横向滚动条。
+    /// </param>
+    public static void Fit(
+        DataGrid? grid,
+        IReadOnlyList<object> items,
+        Dictionary<DataGridColumn, double> declaredMinWidths,
+        bool shrinkToViewport = true)
     {
         if (grid is null || grid.ActualWidth <= 0)
             return;
@@ -160,7 +167,12 @@ internal static class TaktDataGridColumnFit
         }
 
         var widths = new double[flexible.Count];
-        if (preferredSum <= available)
+        if (!shrinkToViewport && preferredSum > available)
+        {
+            for (var i = 0; i < flexible.Count; i++)
+                widths[i] = preferred[i];
+        }
+        else if (preferredSum <= available)
         {
             var extra = available - preferredSum;
             for (var i = 0; i < flexible.Count; i++)

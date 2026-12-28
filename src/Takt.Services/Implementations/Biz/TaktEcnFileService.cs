@@ -11,7 +11,9 @@
 // ========================================
 
 using System.Globalization;
+using System.Reflection;
 using System.Text;
+using SqlSugar;
 using Takt.Models.Common;
 using Takt.Models.Dtos.Auth;
 using Takt.Models.Dtos.Biz;
@@ -321,8 +323,11 @@ public sealed class TaktEcnFileService : ITaktEcnFileService
             row.SourceToolingModificationCost = ParseDecimal(Get(f, nameof(TaktSourceEcHeader.SourceToolingModificationCost))) ?? 0m;
             row.SourceRelatedDrawing = NullIfEmpty(Truncate(f, nameof(TaktSourceEcHeader.SourceRelatedDrawing)));
             row.SourceEcContent = Get(f, nameof(TaktSourceEcHeader.SourceEcContent));
+            ReplaceDisallowedSqlFields(row);
             if (TaktStringHelper.IsNullOrWhiteSpace(row.SourceEcCode))
                 row.ParseMessage = "ui.text.setthevariablenumbertoemptyandskipitduringimport.message";
+            else
+                MarkUnsafeSqlFields(row);
             rows.Add(row);
         }
 
@@ -403,12 +408,89 @@ public sealed class TaktEcnFileService : ITaktEcnFileService
             row.SourceInstruction = NullIfEmpty(Truncate(f, nameof(TaktSourceEcLine.SourceInstruction)));
             row.SourceOldPartDisposition = NullIfEmpty(Truncate(f, nameof(TaktSourceEcLine.SourceOldPartDisposition)));
             row.SourceBomValidFrom = ParseDateYyyymmdd(Get(f, nameof(TaktSourceEcLine.SourceBomValidFrom)));
+            ReplaceDisallowedSqlFields(row);
             if (TaktStringHelper.IsNullOrWhiteSpace(row.SourceEcCode))
                 row.ParseMessage = "ui.text.setthevariablenumbertoemptyandskipitduringimport.message";
+            else
+                MarkUnsafeSqlFields(row);
             rows.Add(row);
         }
 
         return (rows, useTab);
+    }
+
+    /// <summary>
+    /// 把预览行里不允许的数据库语句片段换成允许字符。
+    /// </summary>
+    /// <param name="row">
+    /// 主表或子表预览行。
+    /// </param>
+    /// <remarks>
+    /// --> 换成 ->，其余 -- 收成 -。替换后预览和导入使用同一份文本。
+    /// </remarks>
+    private static void ReplaceDisallowedSqlFields(object row)
+    {
+        foreach (var prop in row.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public))
+        {
+            if (prop.PropertyType != typeof(string) || !prop.CanRead || !prop.CanWrite || prop.Name is "ParseMessage")
+                continue;
+            var value = (string?)prop.GetValue(row);
+            if (value is null)
+                continue;
+            var replaced = TaktInputGuard.StripWrappingQuotes(TaktSqlGuard.ReplaceDisallowedFragments(value));
+            if (!string.Equals(replaced, value, StringComparison.Ordinal))
+                prop.SetValue(row, replaced);
+        }
+    }
+
+    /// <summary>
+    /// 预览阶段检查字符串字段是否含不允许的数据库语句片段。
+    /// </summary>
+    /// <param name="row">
+    /// 主表或子表预览行。
+    /// </param>
+    /// <remarks>
+    /// 命中后写入 ParseMessage，预览错误列表会带上命中字符、编码和上下文。
+    /// </remarks>
+    private static void MarkUnsafeSqlFields(object row)
+    {
+        var entityType = row is TaktEcnLinePreviewDto
+            ? typeof(TaktSourceEcLine)
+            : typeof(TaktSourceEcHeader);
+        foreach (var prop in row.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public))
+        {
+            if (prop.PropertyType != typeof(string) || prop.Name is "ParseMessage")
+                continue;
+            var value = (string?)prop.GetValue(row);
+            var fieldName = BuildPreviewFieldName(entityType, prop.Name);
+            if (!TaktSqlGuard.TryDescribeInjection(value, fieldName, out var message))
+                continue;
+
+            var parseMessage = row.GetType().GetProperty("ParseMessage");
+            parseMessage?.SetValue(row, message);
+            return;
+        }
+    }
+
+    /// <summary>
+    /// 预览错误里使用的字段名。
+    /// </summary>
+    /// <param name="entityType">
+    /// 对应实体类型。
+    /// </param>
+    /// <param name="propertyName">
+    /// 预览属性名。
+    /// </param>
+    /// <returns>
+    /// 有列说明时写成「设变内容（SourceEcContent）」，否则只用属性名。
+    /// </returns>
+    private static string BuildPreviewFieldName(Type entityType, string propertyName)
+    {
+        var entityProp = entityType.GetProperty(propertyName);
+        var column = entityProp?.GetCustomAttribute<SugarColumn>();
+        if (string.IsNullOrWhiteSpace(column?.ColumnDescription))
+            return propertyName;
+        return column.ColumnDescription.Trim() + "（" + propertyName + "）";
     }
 
     /// <summary>
@@ -495,22 +577,20 @@ public sealed class TaktEcnFileService : ITaktEcnFileService
     }
 
     /// <summary>
-    /// 列值清洗：去除尾部空格；仅当首字符/末字符为 <c>"</c> 时去掉（中间的 <c>"</c> 保留）。
+    /// 列值清洗：去掉首尾空白，并把首尾 <c>"</c> 替换成空。
     /// </summary>
+    /// <param name="value">
+    /// 原始列值。
+    /// </param>
+    /// <returns>
+    /// 去掉首尾空白和首尾引号后的文本。中间的 <c>"</c> 保留。
+    /// </returns>
     private static string CleanFieldValue(string value)
     {
         if (TaktStringHelper.IsNullOrEmpty(value))
             return string.Empty;
 
-        value = value.TrimEnd();
-
-        if (value.Length > 0 && value[0] == '"')
-            value = value[1..];
-
-        if (value.Length > 0 && value[^1] == '"')
-            value = value[..^1];
-
-        return value.TrimEnd();
+        return TaktInputGuard.StripWrappingQuotes(value);
     }
 
     /// <summary>

@@ -31,8 +31,11 @@ public class TaktSourceEcHeader : TaktAuditEntityBase
     /// <summary>
     /// 主键 Id。
     /// </summary>
+    /// <remarks>
+    /// 由来源文件写入，非自增。
+    /// </remarks>
     [SugarColumn(ColumnName = "Id", ColumnDataType = "bigint", IsPrimaryKey = true, IsNullable = false, DefaultValue = "0")]
-    public long Id { get; set; } = 0;
+    public override long Id { get; set; } = 0;
 
     /// <summary>
     /// 设变号码。

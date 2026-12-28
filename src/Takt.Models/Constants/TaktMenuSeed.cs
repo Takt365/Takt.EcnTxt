@@ -130,8 +130,8 @@ public static class TaktMenuSeed
         Row("BTN_ECNTXT_LOG_RUN_RELOAD", "运行日志刷新", TaktMenuTypes.Button, "MENU_ECNTXT_LOG_RUN", 3, TaktPermCodes.ActionLogRunReload, 119, "entity.btn.ecntxt_log_run_reload", null, 1),
         Row("BTN_ECNTXT_LOG_RUN_EXPORT", "运行日志导出", TaktMenuTypes.Button, "MENU_ECNTXT_LOG_RUN", 3, TaktPermCodes.ActionLogRunExport, 120, "entity.btn.ecntxt_log_run_export", null, 1),
         Row(TaktPermCodes.MenuCodeHelp, "系统帮助", TaktMenuTypes.Directory, null, 1, TaktPermCodes.MenuHelp, 130, "entity.dir.ecntxt_help", "Help", 0),
-        Row("MENU_ECNTXT_HELP_DOC", "查看文档", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuHelpDoc, 131, "entity.menu.ecntxt_help_doc", "HelpView", 0),
-        Row("MENU_ECNTXT_HELP_LICENSE", "查看许可", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuHelpLicense, 132, "entity.menu.ecntxt_help_license", "HelpLicense", 0),
+        Row("MENU_ECNTXT_HELP_DOC", "文档", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuHelpDoc, 131, "entity.menu.ecntxt_help_doc", "HelpView", 0),
+        Row("MENU_ECNTXT_HELP_LICENSE", "许可", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuHelpLicense, 132, "entity.menu.ecntxt_help_license", "HelpLicense", 0),
         Row("MENU_ECNTXT_HELP_ABOUT", "关于设变数据", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuHelpAbout, 133, "entity.menu.ecntxt_help_about", "HelpAbout", 0),
         Row("MENU_ECNTXT_SYSTEM", "系统信息", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuSystem, 134, "entity.menu.ecntxt_system", "System", 0),
         Row("BTN_ECNTXT_SYSTEM_RELOAD", "系统信息刷新", TaktMenuTypes.Button, "MENU_ECNTXT_SYSTEM", 3, TaktPermCodes.ActionSystemReload, 135, "entity.btn.ecntxt_system_reload", null, 1)

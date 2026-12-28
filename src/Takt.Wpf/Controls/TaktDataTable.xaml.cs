@@ -363,6 +363,15 @@ public sealed partial class TaktDataTable : UserControl, ITaktOperationHost
         DependencyProperty.Register(nameof(AutoGenerateColumns), typeof(bool), typeof(TaktDataTable), new PropertyMetadata(false));
 
     /// <summary>
+    /// 列宽超出视口时是否压缩到视口内。
+    /// </summary>
+    /// <remarks>
+    /// 默认压缩。TXT 导入预览列很多，设为 false 后保留列宽并显示横向滚动条。
+    /// </remarks>
+    public static readonly DependencyProperty ShrinkColumnsToViewportProperty =
+        DependencyProperty.Register(nameof(ShrinkColumnsToViewport), typeof(bool), typeof(TaktDataTable), new PropertyMetadata(true));
+
+    /// <summary>
     /// 是否显示查询栏。
     /// </summary>
     public static readonly DependencyProperty ShowQueryBarProperty =
@@ -617,6 +626,18 @@ public sealed partial class TaktDataTable : UserControl, ITaktOperationHost
     {
         get => (bool)GetValue(AutoGenerateColumnsProperty);
         set => SetValue(AutoGenerateColumnsProperty, value);
+    }
+
+    /// <summary>
+    /// 列宽超出视口时是否压缩到视口内。
+    /// </summary>
+    /// <remarks>
+    /// false 时按列头和单元格内容保留宽度，表格显示横向滚动条。
+    /// </remarks>
+    public bool ShrinkColumnsToViewport
+    {
+        get => (bool)GetValue(ShrinkColumnsToViewportProperty);
+        set => SetValue(ShrinkColumnsToViewportProperty, value);
     }
 
     /// <summary>
@@ -2950,7 +2971,7 @@ public sealed partial class TaktDataTable : UserControl, ITaktOperationHost
             IReadOnlyList<object> items = _transposed
                 ? _transposeRows.Cast<object>().ToList()
                 : ReadOriginalPageItems();
-            TaktDataGridColumnFit.Fit(dgInner, items, _declaredMinWidths);
+            TaktDataGridColumnFit.Fit(dgInner, items, _declaredMinWidths, ShrinkColumnsToViewport);
         }
         finally
         {

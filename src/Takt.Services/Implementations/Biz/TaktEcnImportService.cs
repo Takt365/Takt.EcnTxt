@@ -216,7 +216,16 @@ public sealed class TaktEcnImportService : ITaktEcnImportService
             entity.Id = SnowFlakeSingle.Instance.NextId();
             entity.IsDeleted = 0;
             TaktDtoValidator.EnsureEntityValid<TaktSourceEcHeaderImportDto>(entity);
-            await _headerRepository.CreateAsync(entity).ConfigureAwait(false);
+            try
+            {
+                await _headerRepository.CreateAsync(entity).ConfigureAwait(false);
+            }
+            catch (InvalidOperationException ex)
+            {
+                throw new InvalidOperationException(
+                    row.SourceEcCode + " " + ex.Message,
+                    ex);
+            }
             headerIdMap[row.SourceEcCode] = entity.Id;
             result.HeaderInserted++;
             result.HeaderInsertedCodes.Add(row.SourceEcCode);
@@ -240,7 +249,16 @@ public sealed class TaktEcnImportService : ITaktEcnImportService
         existing.DeletedIpAddr = null;
         existing.DeletedAt = null;
         TaktDtoValidator.EnsureEntityValid<TaktSourceEcHeaderImportDto>(existing);
-        await _headerRepository.UpdateAsync(existing).ConfigureAwait(false);
+        try
+        {
+            await _headerRepository.UpdateAsync(existing).ConfigureAwait(false);
+        }
+        catch (InvalidOperationException ex)
+        {
+            throw new InvalidOperationException(
+                row.SourceEcCode + " " + ex.Message,
+                ex);
+        }
 
         headerIdMap[row.SourceEcCode] = existing.Id;
         result.HeaderUpdated++;

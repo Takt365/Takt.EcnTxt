@@ -418,17 +418,19 @@ internal static class TaktDbSeed
     {
         var existing = db.Client.Queryable<TaktEcnTxtUser>()
             .ToList();
-        var byName = existing.ToDictionary(x => x.UserName, StringComparer.OrdinalIgnoreCase);
+        var byName = existing.ToDictionary(x => x.UserCode, StringComparer.OrdinalIgnoreCase);
         var insert = new List<TaktEcnTxtUser>();
         foreach (var item in TaktUserSeed.Rows())
         {
-            if (byName.ContainsKey(item.UserName))
+            if (byName.ContainsKey(item.UserCode))
                 continue;
 
             insert.Add(new TaktEcnTxtUser
             {
+                UserCode = item.UserCode,
                 UserName = item.UserName,
-                DisplayName = item.DisplayName,
+                NickName = item.NickName,
+                Email = item.Email,
                 UserType = item.UserType,
                 PasswordHash = item.PasswordHash,
                 Avatar = item.Avatar,
@@ -459,16 +461,16 @@ internal static class TaktDbSeed
     {
         var existing = db.Client.Queryable<TaktEcnTxtUserRole>()
             .ToList()
-            .Select(x => x.UserName + "\n" + x.RoleCode)
+            .Select(x => x.UserCode + "\n" + x.RoleCode)
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
         var insert = new List<TaktEcnTxtUserRole>();
         foreach (var item in TaktUserSeed.UserRoles())
         {
-            if (existing.Contains(item.UserName + "\n" + item.RoleCode))
+            if (existing.Contains(item.UserCode + "\n" + item.RoleCode))
                 continue;
             insert.Add(new TaktEcnTxtUserRole
             {
-                UserName = item.UserName,
+                UserCode = item.UserCode,
                 RoleCode = item.RoleCode,
                 CreatedBy = userName
             });

@@ -172,11 +172,11 @@ src/
 </p>
 
 <p align="center">
-  <img src="src/Takt.Wpf/Docs/Images/zh-CN/help.png" alt="查看文档" width="860" />
+  <img src="src/Takt.Wpf/Docs/Images/zh-CN/help.png" alt="文档" width="860" />
 </p>
 
 <p align="center">
-  <img src="src/Takt.Wpf/Docs/Images/zh-CN/license.png" alt="查看许可" width="860" />
+  <img src="src/Takt.Wpf/Docs/Images/zh-CN/license.png" alt="许可" width="860" />
 </p>
 
 <p align="center">
@@ -194,8 +194,8 @@ src/
 | `src/Takt.Wpf/Docs/Images/{语言}/query.png` | 设变查询 |
 | `src/Takt.Wpf/Docs/Images/{语言}/perm.png` | 身份认证 |
 | `src/Takt.Wpf/Docs/Images/{语言}/language.png` | 本地化 |
-| `src/Takt.Wpf/Docs/Images/{语言}/help.png` | 查看文档 |
-| `src/Takt.Wpf/Docs/Images/{语言}/license.png` | 查看许可 |
+| `src/Takt.Wpf/Docs/Images/{语言}/help.png` | 文档 |
+| `src/Takt.Wpf/Docs/Images/{语言}/license.png` | 许可 |
 | `src/Takt.Wpf/Docs/Images/{语言}/about.png` | 关于 |
 
 语言目录：`zh-CN`、`en-US`、`ja-JP`、`zh-HK`。

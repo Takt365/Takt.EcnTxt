@@ -25,7 +25,8 @@
           Keyword="{Binding DirectoryPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
           RefreshCommand="{Binding ReloadPreviewCommand}"
           PagedSource="{Binding Headers}"
-          AutoGenerateColumns="True">
+          AutoGenerateColumns="True"
+          ShrinkColumnsToViewport="False">
         <tables:TaktDataTable.QueryActions>
           <StackPanel Orientation="Horizontal" Spacing="12">
             <Button x:Name="btnBrowse" Command="{Binding BrowseCommand}" Style="{StaticResource BrowseButtonStyle}" ToolTipService.ToolTip="{loc:TaktDynamicResource Key='ui.text.browse.hint'}" MinWidth="96" MinHeight="36">
@@ -85,7 +86,8 @@
           Keyword="{Binding DirectoryPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
           RefreshCommand="{Binding ReloadPreviewCommand}"
           PagedSource="{Binding Lines}"
-          AutoGenerateColumns="True">
+          AutoGenerateColumns="True"
+          ShrinkColumnsToViewport="False">
         <tables:TaktDataTable.QueryActions>
           <StackPanel Orientation="Horizontal" Spacing="12">
             <Button x:Name="btnBrowse2" Command="{Binding BrowseCommand}" Style="{StaticResource BrowseButtonStyle}" ToolTipService.ToolTip="{loc:TaktDynamicResource Key='ui.text.browse.hint'}" MinWidth="96" MinHeight="36">
@@ -145,7 +147,8 @@
           Keyword="{Binding DirectoryPath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
           RefreshCommand="{Binding ReloadPreviewCommand}"
           PagedSource="{Binding Exclusions}"
-          AutoGenerateColumns="True">
+          AutoGenerateColumns="True"
+          ShrinkColumnsToViewport="False">
         <tables:TaktDataTable.QueryActions>
           <StackPanel Orientation="Horizontal" Spacing="12">
             <Button x:Name="btnBrowse3" Command="{Binding BrowseCommand}" Style="{StaticResource BrowseButtonStyle}" ToolTipService.ToolTip="{loc:TaktDynamicResource Key='ui.text.browse.hint'}" MinWidth="96" MinHeight="36">

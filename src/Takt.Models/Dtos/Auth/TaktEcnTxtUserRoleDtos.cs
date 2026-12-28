@@ -19,7 +19,7 @@ namespace Takt.Models.Dtos.Auth;
 /// </summary>
 /// <remarks>
 /// 对应实体 TaktEcnTxtUserRole，表 Takt_Wpf_EcnTxt_UserRole。
-/// UserName 与 RoleCode 联合唯一。
+/// UserCode 与 RoleCode 联合唯一。
 /// IsDeleted：0=未删除，1=已删除。
 /// </remarks>
 public sealed class TaktEcnTxtUserRoleDto
@@ -32,7 +32,7 @@ public sealed class TaktEcnTxtUserRoleDto
     /// <summary>
     /// 用户编码。
     /// </summary>
-    public string UserName { get; set; } = string.Empty;
+    public string UserCode { get; set; } = string.Empty;
 
     /// <summary>
     /// 角色编码。
@@ -122,7 +122,7 @@ public sealed class TaktEcnTxtUserRoleQueryDto : TaktPagedQuery
     /// <summary>
     /// 用户编码。
     /// </summary>
-    public string UserName { get; set; } = string.Empty;
+    public string UserCode { get; set; } = string.Empty;
 
     /// <summary>
     /// 角色编码。
@@ -239,7 +239,7 @@ public class TaktEcnTxtUserRoleCreateDto
     /// <summary>
     /// 用户编码。
     /// </summary>
-    public string UserName { get; set; } = string.Empty;
+    public string UserCode { get; set; } = string.Empty;
 
     /// <summary>
     /// 角色编码。
@@ -299,7 +299,7 @@ public sealed class TaktEcnTxtUserRoleImportDto
     /// <summary>
     /// 用户编码。
     /// </summary>
-    public string UserName { get; set; } = string.Empty;
+    public string UserCode { get; set; } = string.Empty;
 
     /// <summary>
     /// 角色编码。
@@ -350,7 +350,7 @@ public sealed class TaktEcnTxtUserRoleExportDto
     /// <summary>
     /// 用户编码。
     /// </summary>
-    public string UserName { get; set; } = string.Empty;
+    public string UserCode { get; set; } = string.Empty;
 
     /// <summary>
     /// 角色编码。

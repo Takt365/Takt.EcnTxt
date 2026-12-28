@@ -154,7 +154,7 @@
                 Margin="0,0,0,16" />
 
             <TextBlock
-                Text="{loc:TaktDynamicResource Key='ui.text.username.label'}"
+                Text="{loc:TaktDynamicResource Key='ui.text.usercode.label'}"
                 HorizontalAlignment="Left"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
             <Grid>
@@ -165,8 +165,8 @@
                   HorizontalAlignment="Stretch"
                   HorizontalContentAlignment="Left"
                   Padding="32,8,12,8"
-                  PlaceholderText="{loc:TaktDynamicResource Key='ui.text.pleaseenteruser.placeholder'}"
-                  ToolTipService.ToolTip="{loc:TaktDynamicResource Key='ui.text.applicationusernameforpermissionassignment.hint'}"
+                  PlaceholderText="{loc:TaktDynamicResource Key='ui.text.usercode.placeholder'}"
+                  ToolTipService.ToolTip="{loc:TaktDynamicResource Key='ui.text.usercode.hint'}"
                   PreviewKeyDown="OnLoginEnterKeyDown" />
               <Viewbox
                   Width="16"

@@ -58,7 +58,7 @@ public static class TaktInputGuard
             builder.Append(ch);
         }
 
-        var value = TaktXssGuard.Clean(builder.ToString());
+        var value = StripWrappingQuotes(TaktXssGuard.Clean(builder.ToString()));
         TaktSqlGuard.EnsureSafeInput(value, fieldName);
         TaktXamlGuard.EnsureSafeInput(value, fieldName);
         var limit = maxLength > 0 ? maxLength : DefaultMaxLength;
@@ -78,6 +78,7 @@ public static class TaktInputGuard
     /// </param>
     /// <remarks>
     /// 日志载荷和密码哈希只去掉控制字符，不按注入片段拒绝，避免误伤已记录的原文。
+    /// 业务字符串先把不允许片段换成允许字符，再按普通字段校验。
     /// </remarks>
     public static void CleanEntity<TEntity>(TEntity entity)
         where TEntity : class
@@ -90,9 +91,12 @@ public static class TaktInputGuard
             var column = prop.GetCustomAttribute<SugarColumn>();
             if (column is { IsIgnore: true })
                 continue;
-            var current = (string?)prop.GetValue(entity);
-            if (current is null)
+            var original = (string?)prop.GetValue(entity);
+            if (original is null)
                 continue;
+            var current = prop.Name is "RequestParam" or "JsonResult" or "ErrorMsg" or "PasswordHash"
+                ? original
+                : StripWrappingQuotes(TaktSqlGuard.ReplaceDisallowedFragments(original));
             var limit = column is { Length: > 0 } ? column.Length : int.MaxValue;
             string cleaned;
             if (prop.Name is "RequestParam" or "JsonResult" or "ErrorMsg" or "PasswordHash")
@@ -103,12 +107,58 @@ public static class TaktInputGuard
             }
             else
             {
-                cleaned = Clean(current, prop.Name, limit);
+                cleaned = Clean(current, BuildFieldName(prop.Name, column?.ColumnDescription), limit);
             }
 
-            if (!string.Equals(cleaned, current, StringComparison.Ordinal))
+            if (!string.Equals(cleaned, original, StringComparison.Ordinal))
                 prop.SetValue(entity, cleaned);
         }
+    }
+
+    /// <summary>
+    /// 拼出错误提示用的字段名。
+    /// </summary>
+    /// <param name="propertyName">
+    /// 属性名。
+    /// </param>
+    /// <param name="columnDescription">
+    /// 列中文说明。
+    /// </param>
+    /// <returns>
+    /// 有中文说明时写成「设变内容（SourceEcContent）」，否则只用属性名。
+    /// </returns>
+    private static string BuildFieldName(string propertyName, string? columnDescription)
+    {
+        if (string.IsNullOrWhiteSpace(columnDescription))
+            return propertyName;
+        return columnDescription.Trim() + "（" + propertyName + "）";
+    }
+
+    /// <summary>
+    /// 把文本首尾的双引号替换成空。
+    /// </summary>
+    /// <param name="text">
+    /// 原始文本。
+    /// </param>
+    /// <returns>
+    /// 去掉首尾空白和首尾双引号后的文本。中间的双引号保留。
+    /// </returns>
+    public static string StripWrappingQuotes(string? text)
+    {
+        if (string.IsNullOrEmpty(text))
+            return text ?? string.Empty;
+
+        var value = text.Trim();
+        while (value.Length > 0 && (value[0] == '"' || value[^1] == '"'))
+        {
+            if (value[0] == '"')
+                value = value[1..];
+            if (value.Length > 0 && value[^1] == '"')
+                value = value[..^1];
+            value = value.Trim();
+        }
+
+        return value;
     }
 
     /// <summary>

@@ -18,6 +18,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>preview</LangVersion>
+    <NeutralResourcesLanguage>zh-CN</NeutralResourcesLanguage>
   </PropertyGroup>
   <ItemGroup>
     <!-- 非默认 App.xaml 名：显式 ApplicationDefinition，并移出 Page 通配 -->
