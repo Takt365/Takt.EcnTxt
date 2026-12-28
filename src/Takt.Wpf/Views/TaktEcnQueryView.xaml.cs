@@ -10,7 +10,11 @@
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
 // ========================================
 
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Takt.Models.Dtos.Auth;
+using Takt.Models.Dtos.Biz;
+using Takt.Wpf.ViewModels;
 
 namespace Takt.Wpf.Views;
 
@@ -25,5 +29,25 @@ public sealed partial class TaktEcnQueryView : UserControl
     public TaktEcnQueryView()
     {
         InitializeComponent();
+    }
+
+    /// <summary>
+    /// 打开主表选中行的子表明细。
+    /// </summary>
+    /// <param name="sender">
+    /// 明细按钮。
+    /// </param>
+    /// <param name="e">
+    /// 路由事件。
+    /// </param>
+    private void OnShowOrderLinesClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { DataContext: TaktEcnOrderDto row }
+            && DataContext is TaktEcnQueryViewModel vm
+            && vm.CanShowLines())
+        {
+            vm.SelectedOrder = row;
+            tabQuery.SelectedItem = tbiLines;
+        }
     }
 }

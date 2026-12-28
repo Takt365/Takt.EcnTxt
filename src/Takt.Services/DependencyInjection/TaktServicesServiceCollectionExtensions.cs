@@ -11,7 +11,20 @@
 // ========================================
 
 using Microsoft.Extensions.DependencyInjection;
-using Takt.Services.Interfaces;
+using Takt.Services.Implementations.Auth;
+using Takt.Services.Implementations.Biz;
+using Takt.Services.Interfaces.Auth;
+using Takt.Services.Interfaces.Biz;
+
+using Mapster;
+using Takt.Models.Constants;
+using Takt.Models.Dtos.Auth;
+using Takt.Models.Dtos.Biz;
+using Takt.Models.Entities;
+using Takt.Services.Validators;
+using Takt.Models.Ports;
+using Takt.Models.Entities.Auth;
+using Takt.Models.Entities.Biz;
 
 namespace Takt.Services.DependencyInjection;
 
@@ -23,16 +36,40 @@ public static class TaktServicesServiceCollectionExtensions
     /// <summary>
     /// 注册本机信息、操作日志、TXT 解析、导入、同步与预览/排除 Excel 导出等业务单例。
     /// </summary>
-    /// <param name="services">服务集合。</param>
-    /// <returns>同一 <paramref name="services"/>，便于链式调用。</returns>
+    /// <param name="services">
+    /// 服务集合。
+    /// </param>
+    /// <returns>
+    /// 同一 <paramref name="services"/>，便于链式调用。
+    /// </returns>
     public static IServiceCollection AddTaktServices(this IServiceCollection services)
     {
+        TypeAdapterConfig<TaktEcnTxtOperLog, TaktEcnTxtOperLogDto>.NewConfig()
+            .Map(dest => dest.OperStatusText, src => TaktResultDict.DisplayName(src.OperStatus == 1));
+        TypeAdapterConfig<TaktEcnTxtOperLog, TaktEcnTxtOperLogExportDto>.NewConfig()
+            .Map(dest => dest.OperStatusText, src => TaktResultDict.DisplayName(src.OperStatus == 1));
+        services.AddSingleton<ITaktRuntimeLogService, TaktRuntimeLogService>();
         services.AddSingleton<ITaktHostInfoService, TaktHostInfoService>();
-        services.AddSingleton<ITaktOperLogService, TaktOperLogService>();
+        services.AddSingleton<ITaktEcnTxtOperLogService, TaktEcnTxtOperLogService>();
+        services.AddSingleton<ITaktSeedService, TaktSeedService>();
+        services.AddSingleton<ITaktBizEntityValidator, TaktBizEntityValidator>();
+        services.AddSingleton<ITaktRbacService, TaktRbacService>();
+        services.AddSingleton<TaktEcnTxtMenuService>();
+        services.AddSingleton<ITaktEcnTxtMenuService>(sp => sp.GetRequiredService<TaktEcnTxtMenuService>());
+        services.AddSingleton<ITaktEcnTxtLanguageService, TaktEcnTxtLanguageService>();
+        services.AddSingleton<ITaktEcnTxtTranslationService, TaktEcnTxtTranslationService>();
         services.AddSingleton<ITaktEcnFileService, TaktEcnFileService>();
         services.AddSingleton<ITaktEcnImportService, TaktEcnImportService>();
         services.AddSingleton<ITaktEcnSapSyncService, TaktEcnSapSyncService>();
         services.AddSingleton<ITaktEcnExclusionExcelService, TaktEcnExclusionExcelService>();
+        services.AddSingleton<ITaktEcnTxtRoleMenuService, TaktEcnTxtRoleMenuService>();
+        services.AddSingleton<ITaktEcnTxtRoleService, TaktEcnTxtRoleService>();
+        services.AddSingleton<ITaktEcnTxtUserRoleService, TaktEcnTxtUserRoleService>();
+        services.AddSingleton<ITaktEcnTxtUserService, TaktEcnTxtUserService>();
+        services.AddSingleton<ITaktPpSapEcnService, TaktPpSapEcnService>();
+        services.AddSingleton<ITaktPpSapEcnSubService, TaktPpSapEcnSubService>();
+        services.AddSingleton<ITaktSourceEcHeaderService, TaktSourceEcHeaderService>();
+        services.AddSingleton<ITaktSourceEcLineService, TaktSourceEcLineService>();
         return services;
     }
 }

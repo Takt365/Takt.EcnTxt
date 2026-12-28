@@ -10,8 +10,10 @@
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
 // ========================================
 
+using Takt.Models.Helpers;
 using System.Xml;
 using Serilog;
+using Takt.Models.Security;
 
 namespace Takt.Infrastructure.Config;
 
@@ -20,8 +22,14 @@ namespace Takt.Infrastructure.Config;
 /// </summary>
 public static class TaktEcnDirsConfig
 {
+    /// <summary>
+    /// 目录记忆文件名。
+    /// </summary>
     public const string DirsFileName = "EcnTxtDirs.xml";
 
+    /// <summary>
+    /// 目录记忆文件绝对路径。
+    /// </summary>
     public static string DirsPath
         => Path.Combine(AppContext.BaseDirectory, DirsFileName);
 
@@ -33,12 +41,17 @@ public static class TaktEcnDirsConfig
         workDirectory = string.Empty;
         backupDirectory = string.Empty;
         var path = DirsPath;
-        if (!File.Exists(path))
-            return false;
+        if (File.Exists(path))
+        {
+            workDirectory = (Read(path, "/Root/Dirs", "Work") ?? string.Empty).Trim();
+            backupDirectory = (Read(path, "/Root/Dirs", "Backup") ?? string.Empty).Trim();
+        }
 
-        workDirectory = (Read(path, "/Root/Dirs", "Work") ?? string.Empty).Trim();
-        backupDirectory = (Read(path, "/Root/Dirs", "Backup") ?? string.Empty).Trim();
-        return !string.IsNullOrWhiteSpace(workDirectory) && !string.IsNullOrWhiteSpace(backupDirectory);
+        if (TaktStringHelper.IsNullOrWhiteSpace(workDirectory)
+            && TaktAppSettingsConfig.TryLoadDirectory(out workDirectory))
+            backupDirectory = Path.Combine(workDirectory, "BackFile");
+
+        return !TaktStringHelper.IsNullOrWhiteSpace(workDirectory) && !TaktStringHelper.IsNullOrWhiteSpace(backupDirectory);
     }
 
     /// <summary>
@@ -56,6 +69,7 @@ public static class TaktEcnDirsConfig
         node.SetAttribute("Backup", backupDirectory.Trim());
         root.AppendChild(node);
         doc.Save(path);
+        TaktAppSettingsConfig.SaveDirectory(workDirectory);
         Log.Information(
             "目录已保存 File={File} Work={Work} Backup={Backup}",
             path,
@@ -67,8 +81,7 @@ public static class TaktEcnDirsConfig
     {
         try
         {
-            var doc = new XmlDocument();
-            doc.Load(path);
+            var doc = TaktConfigGuard.LoadXml(path);
             var node = doc.SelectSingleNode(xpath) as XmlElement;
             return node?.GetAttribute(attribute);
         }

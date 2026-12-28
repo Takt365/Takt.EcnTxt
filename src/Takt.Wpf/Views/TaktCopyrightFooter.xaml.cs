@@ -10,8 +10,10 @@
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
 // ========================================
 
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Takt.Wpf.Helpers;
+using Takt.Wpf.Composition;
+using Takt.Wpf.Localization;
 
 namespace Takt.Wpf.Views;
 
@@ -26,7 +28,59 @@ public sealed partial class TaktCopyrightFooter : UserControl
     public TaktCopyrightFooter()
     {
         InitializeComponent();
-        CopyrightTextBlock.Text = TaktAppCopyright.Text;
-        VersionTextBlock.Text = TaktAppCopyright.VersionText;
+        Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
+        ApplyText();
+    }
+
+    /// <summary>
+    /// 加载后按当前语言刷新页脚。
+    /// </summary>
+    /// <param name="sender">
+    /// 页脚控件。
+    /// </param>
+    /// <param name="e">
+    /// 路由事件参数。
+    /// </param>
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        TaktLocalizer.Changed -= OnLanguageChanged;
+        TaktLocalizer.Changed += OnLanguageChanged;
+        ApplyText();
+    }
+
+    /// <summary>
+    /// 卸载时取消语言刷新。
+    /// </summary>
+    /// <param name="sender">
+    /// 页脚控件。
+    /// </param>
+    /// <param name="e">
+    /// 路由事件参数。
+    /// </param>
+    private void OnUnloaded(object sender, RoutedEventArgs e)
+        => TaktLocalizer.Changed -= OnLanguageChanged;
+
+    /// <summary>
+    /// 语言切换后刷新页脚文案。
+    /// </summary>
+    /// <param name="sender">
+    /// 事件源。
+    /// </param>
+    /// <param name="e">
+    /// 事件参数。
+    /// </param>
+    private void OnLanguageChanged(object? sender, EventArgs e)
+        => ApplyText();
+
+    /// <summary>
+    /// 按当前语言写入版权与版本。
+    /// </summary>
+    private void ApplyText()
+    {
+        tbCopyright.Text = TaktLocalizer
+            .T("ui.text.copyrightcdatetimenowyyyybeattechnologycd625c5.message")
+            .Replace("{DateTime.Now:yyyy}", DateTime.Now.Year.ToString(), StringComparison.Ordinal);
+        tbVersion.Text = TaktLocalizer.Format("ui.text.versionversion.message", "Version", TaktAppCopyright.Version);
     }
 }

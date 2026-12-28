@@ -10,7 +10,7 @@
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
 // ========================================
 
-using System.Diagnostics;
+using Takt.Models.Helpers;
 using System.Text;
 using Serilog;
 using Takt.Models.Security;
@@ -27,53 +27,68 @@ public sealed class TaktAppStatusService : ITaktAppStatusService
     /// </summary>
     public const int StatusBarMaxLength = 40;
 
-    /// <inheritdoc />
-    public string Message { get; private set; } = "就绪";
+    /// <summary>
+    /// 状态栏原始文案。
+    /// </summary>
+    /// <remarks>
+    /// 保存翻译键或已写好的短句。界面先翻译再按 40 字截断，避免把键名截断后无法翻译。
+    /// </remarks>
+    public string Message { get; private set; } = "ui.text.ready.message";
 
-    /// <inheritdoc />
-    public string DetailMessage { get; private set; } = "就绪";
+    /// <summary>
+    /// 完整状态文案（界面悬停 / 详情）。
+    /// </summary>
+    public string DetailMessage { get; private set; } = "ui.text.ready.message";
 
-    /// <inheritdoc />
+    /// <summary>
+    /// 状态变更。
+    /// </summary>
     public event EventHandler? Changed;
 
-    /// <inheritdoc />
+    /// <summary>
+    /// 写入状态。message 保存翻译键或状态提示；detail 为完整说明（日志与界面悬停）。
+    /// detail 为空时与 message 相同。显示层翻译后再截到 40 字。
+    /// </summary>
+    /// <param name="message">
+    /// 状态栏文案或翻译键。
+    /// </param>
+    /// <param name="detail">
+    /// 完整说明；空则与 message 相同。
+    /// </param>
     public void Set(string message, string? detail = null)
     {
-        var status = string.IsNullOrWhiteSpace(message) ? "就绪" : Normalize(message);
+        var status = TaktStringHelper.IsNullOrWhiteSpace(message) ? "ui.text.ready.message" : Normalize(message);
         status = TaktSecretSanitizer.Mask(status);
 
-        var full = string.IsNullOrWhiteSpace(detail)
+        var full = TaktStringHelper.IsNullOrWhiteSpace(detail)
             ? status
             : TaktSecretSanitizer.Mask(Normalize(detail));
 
-        if (status.Length > StatusBarMaxLength)
-        {
-            Log.Warning(
-                "状态栏文案超过 {Max} 字（调用方应直接给出短文案）。原文：{Status}",
-                StatusBarMaxLength,
-                status);
-            if (string.IsNullOrWhiteSpace(detail))
-                full = status;
-            status = TruncateForStatusBar(status);
-        }
-
         Message = status;
         DetailMessage = full;
-        Debug.Assert(Message.Length <= StatusBarMaxLength);
 
         Log.Information("状态：{Status}；详情：{StatusDetail}", Message, DetailMessage);
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
     /// <summary>
-    /// 兜底截断（调用方应直接给出 ≤40 字状态文案）。
+    /// 把已翻译的状态栏文案截到最大字数。
     /// </summary>
+    /// <param name="text">
+    /// 原始文案。
+    /// </param>
+    /// <param name="maxLength">
+    /// 最大字数。
+    /// </param>
+    /// <returns>
+    /// 截断后的状态栏文案。
+    /// </returns>
     public static string TruncateForStatusBar(string? text, int maxLength = StatusBarMaxLength)
     {
         if (maxLength < 1)
             maxLength = 1;
 
-        if (string.IsNullOrWhiteSpace(text))
+        if (TaktStringHelper.IsNullOrWhiteSpace(text))
             return string.Empty;
 
         text = Normalize(text);

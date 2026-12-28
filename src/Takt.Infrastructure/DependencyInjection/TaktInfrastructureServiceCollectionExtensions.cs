@@ -11,7 +11,12 @@
 // ========================================
 
 using Microsoft.Extensions.DependencyInjection;
+using Takt.Infrastructure.Config;
+using Takt.Infrastructure.Db;
 using Takt.Infrastructure.Repositories;
+using Takt.Models.Ports;
+using Takt.Infrastructure.Security;
+using Takt.Models.Repositories;
 
 namespace Takt.Infrastructure.DependencyInjection;
 
@@ -23,11 +28,20 @@ public static class TaktInfrastructureServiceCollectionExtensions
     /// <summary>
     /// 注册仓储等基础设施单例。
     /// </summary>
-    /// <param name="services">服务集合。</param>
-    /// <returns>同一 <paramref name="services"/>，便于链式调用。</returns>
+    /// <param name="services">
+    /// 服务集合。
+    /// </param>
+    /// <returns>
+    /// 同一 <paramref name="services"/>，便于链式调用。
+    /// </returns>
     public static IServiceCollection AddTaktInfrastructure(this IServiceCollection services)
     {
-        services.AddSingleton<TaktEcnRepository>();
+        services.AddSingleton<TaktDbContext>();
+        services.AddSingleton<ITaktDbContext>(sp => sp.GetRequiredService<TaktDbContext>());
+        services.AddSingleton<ITaktEcnDirsConfig, TaktEcnDirsConfigStore>();
+        services.AddSingleton(typeof(ITaktRepository<>), typeof(TaktRepository<>));
+        services.AddSingleton<ITaktRbacStore, TaktRbacStore>();
+        services.AddSingleton<ITaktCurrentUser, TaktCurrentUser>();
         return services;
     }
 }

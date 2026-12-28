@@ -25,8 +25,12 @@ public static class TaktWpfServiceCollectionExtensions
     /// <summary>
     /// 注册状态栏、对话框、只读数据库会话与各页 ViewModel、窗口。
     /// </summary>
-    /// <param name="services">服务集合。</param>
-    /// <returns>同一 <paramref name="services"/>。</returns>
+    /// <param name="services">
+    /// 服务集合。
+    /// </param>
+    /// <returns>
+    /// 同一 <paramref name="services"/>。
+    /// </returns>
     public static IServiceCollection AddTaktWpf(this IServiceCollection services)
     {
         services.AddSingleton<ITaktAppStatusService, TaktAppStatusService>();
@@ -36,6 +40,10 @@ public static class TaktWpfServiceCollectionExtensions
         services.AddTransient<TaktLoginWindow>();
         services.AddSingleton<TaktEcnImportViewModel>();
         services.AddSingleton<TaktEcnQueryViewModel>();
+        services.AddSingleton<TaktPermViewModel>();
+        services.AddSingleton<TaktLanguageManageViewModel>();
+        services.AddSingleton<TaktTranslationManageViewModel>();
+        services.AddSingleton<TaktSystemLogViewModel>();
         services.AddSingleton<TaktMainViewModel>();
         services.AddTransient<TaktMainWindow>();
         return services;

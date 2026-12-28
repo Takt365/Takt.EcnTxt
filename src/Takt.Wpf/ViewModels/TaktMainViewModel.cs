@@ -11,8 +11,9 @@
 // ========================================
 
 using CommunityToolkit.Mvvm.ComponentModel;
-using Takt.Wpf.Helpers;
 using Takt.Wpf.Services;
+using Takt.Wpf.Composition;
+using Takt.Wpf.Localization;
 
 namespace Takt.Wpf.ViewModels;
 
@@ -32,26 +33,46 @@ public partial class TaktMainViewModel : ObservableObject
     public TaktEcnQueryViewModel Query { get; }
 
     /// <summary>
+    /// 系统日志页。
+    /// </summary>
+    public TaktSystemLogViewModel Log { get; }
+    /// <summary>
+    /// 权限页视图模型。
+    /// </summary>
+
+    public TaktPermViewModel Perm { get; }
+
+    /// <summary>
+    /// 语言管理。
+    /// </summary>
+    public TaktLanguageManageViewModel Language { get; }
+
+    /// <summary>
+    /// 翻译管理。
+    /// </summary>
+    public TaktTranslationManageViewModel Translation { get; }
+
+    /// <summary>
     /// 状态栏左侧执行状态（最多 40 字）。
     /// </summary>
     [ObservableProperty]
-    public partial string ExecutionStatusText { get; set; } = "就绪";
+    public partial string ExecutionStatusText { get; set; } = "ui.text.ready.message";
 
     /// <summary>
     /// 完整状态文案（悬停提示）。
     /// </summary>
     [ObservableProperty]
-    public partial string ExecutionStatusDetailText { get; set; } = "就绪";
+    public partial string ExecutionStatusDetailText { get; set; } = "ui.text.ready.message";
 
     /// <summary>
     /// 状态栏中间版权文案。
     /// </summary>
-    public string CopyrightText { get; } = TaktAppCopyright.Text;
+    public string CopyrightText => TaktAppCopyright.Text;
 
     /// <summary>
     /// 状态栏右侧版本文案。
     /// </summary>
-    public string VersionText { get; } = TaktAppCopyright.VersionText;
+    public string VersionText => TaktAppCopyright.VersionText;
 
     /// <summary>
     /// 构造函数。
@@ -59,18 +80,42 @@ public partial class TaktMainViewModel : ObservableObject
     public TaktMainViewModel(
         TaktEcnImportViewModel import,
         TaktEcnQueryViewModel query,
+        TaktSystemLogViewModel log,
+        TaktPermViewModel perm,
+        TaktLanguageManageViewModel language,
+        TaktTranslationManageViewModel translation,
         ITaktAppStatusService appStatus)
     {
         Import = import;
         Query = query;
+        Log = log;
+        Perm = perm;
+        Language = language;
+        Translation = translation;
+        _appStatus = appStatus;
         appStatus.Changed += (_, _) => ApplyStatus(appStatus);
-        appStatus.Set("就绪");
+        TaktLocalizer.Changed += (_, _) => ApplyStatus(_appStatus);
+        appStatus.Set("ui.text.ready.message");
         ApplyStatus(appStatus);
     }
 
+    /// <summary>
+    /// 状态栏服务。
+    /// </summary>
+    private readonly ITaktAppStatusService _appStatus;
+
+    /// <summary>
+    /// 按当前语言刷新状态栏短文案与完整说明。
+    /// </summary>
+    /// <param name="appStatus">
+    /// 状态栏服务。
+    /// </param>
     private void ApplyStatus(ITaktAppStatusService appStatus)
     {
-        ExecutionStatusText = TaktAppStatusService.TruncateForStatusBar(appStatus.Message);
-        ExecutionStatusDetailText = appStatus.DetailMessage;
+        ExecutionStatusText = TaktAppStatusService.TruncateForStatusBar(TaktLocalizer.T(appStatus.Message));
+        ExecutionStatusDetailText = TaktLocalizer.T(appStatus.DetailMessage);
+        OnPropertyChanged(nameof(CopyrightText));
+        OnPropertyChanged(nameof(VersionText));
     }
 }
+

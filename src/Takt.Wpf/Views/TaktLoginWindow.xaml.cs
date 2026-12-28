@@ -4,18 +4,25 @@
 // 文件名称：TaktLoginWindow.xaml.cs
 // 创建时间：2026-12-15
 // 创建人：Takt365(Cursor AI)
-// 功能描述：启动登录窗。
+// 功能描述：启动登录窗：回车登录。
 //
 // 版权信息：Copyright (c) 2026 Takt  All rights reserved.
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
 // ========================================
 
+using Takt.Models.Helpers;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Takt.Wpf.Helpers;
+using Microsoft.UI.Xaml.Input;
+using Takt.Services.Interfaces.Auth;
+using Takt.Services.Interfaces.Biz;
 using Takt.Wpf.Services;
 using Takt.Wpf.ViewModels;
+using Windows.System;
+using Takt.Wpf.Composition;
+using Takt.Wpf.Controls;
+using Takt.Wpf.Localization;
 
 namespace Takt.Wpf.Views;
 
@@ -25,8 +32,8 @@ namespace Takt.Wpf.Views;
 public sealed partial class TaktLoginWindow : Window
 {
     private bool _completed;
-    private bool _themeSwitchSyncing;
     private TaktHostInfoWindow? _hostInfo;
+    private readonly ITaktEcnTxtLanguageService _language;
 
     /// <summary>
     /// 登录结束；true=成功。
@@ -41,7 +48,7 @@ public sealed partial class TaktLoginWindow : Window
     /// <summary>
     /// 产品名（登录品牌区）。
     /// </summary>
-    public string ProductName => TaktBrand.ProductName;
+    public string ProductName => TaktLocalizer.T(TaktBrand.ProductName);
 
     /// <summary>
     /// 品牌副标。
@@ -56,20 +63,43 @@ public sealed partial class TaktLoginWindow : Window
     /// <summary>
     /// 构造函数。
     /// </summary>
-    public TaktLoginWindow(TaktLoginViewModel viewModel, ITaktDialogService dialogs)
+    /// <param name="viewModel">
+    /// 登录 ViewModel。
+    /// </param>
+    /// <param name="dialogs">
+    /// 对话框。
+    /// </param>
+    /// <param name="language">
+    /// 语言服务。
+    /// </param>
+    public TaktLoginWindow(TaktLoginViewModel viewModel, ITaktDialogService dialogs, ITaktEcnTxtLanguageService language)
     {
         ViewModel = viewModel;
+        _language = language;
         InitializeComponent();
+        ViewModel.PropertyChanged += OnLoginViewModelPropertyChanged;
         TaktThemeHelper.Register(this);
         if (Content is FrameworkElement root)
-            root.Loaded += (_, _) => TaktThemeHelper.Reapply(this);
+        {
+            root.Loaded += (_, _) =>
+            {
+                TaktThemeHelper.Reapply(this);
+                txtUserName.Focus(FocusState.Programmatic);
+                if (!TaktStringHelper.IsNullOrEmpty(txtUserName.Text))
+                    txtUserName.SelectAll();
+            };
+        }
 
-        Title = $"登录 — {TaktBrand.ProductName}";
-        AppTitleBar.Title = Title;
+        Title = AppendProductName(Title);
+        barAppTitle.Title = Title;
 
         ExtendsContentIntoTitleBar = true;
-        SetTitleBar(AppTitleBar);
-        SyncThemeSwitch();
+        SetTitleBar(barAppTitle);
+        TaktChromePickerHelper.AttachLanguage(btnLanguage, flyLanguage, _language);
+        TaktUiLocalizer.Attach(this);
+        ApplyAboutTooltip();
+        TaktLocalizer.Changed += OnAboutLanguageChanged;
+        TaktChromePickerHelper.AttachTheme(btnTheme, icoTheme, flyTheme, mfiThemeLight, mfiThemeDark, this);
         TaktThemeHelper.ThemeChanged += OnThemeChanged;
         AppWindow.SetIcon("Assets/takt-txt.ico");
 
@@ -87,7 +117,7 @@ public sealed partial class TaktLoginWindow : Window
             presenter.IsResizable = false;
         }
 
-        TaktWindowPlacementHelper.CenterOnWorkArea(AppWindow, 0.5);
+        TaktWindowPlacementHelper.CenterOnWorkArea(AppWindow, 0.50, 0.64);
         dialogs.Attach(this);
 
         ViewModel.CloseRequested += accepted =>
@@ -108,6 +138,7 @@ public sealed partial class TaktLoginWindow : Window
 
         Closed += (_, _) =>
         {
+            TaktLocalizer.Changed -= OnAboutLanguageChanged;
             TaktThemeHelper.ThemeChanged -= OnThemeChanged;
             TaktWindowCloseHelper.TryClose(_hostInfo);
             _hostInfo = null;
@@ -117,23 +148,100 @@ public sealed partial class TaktLoginWindow : Window
         };
     }
 
-    private void OnThemeChanged(ElementTheme _) => SyncThemeSwitch();
+    /// <summary>
+    /// 主题变更后刷新主题图标下拉。
+    /// </summary>
+    /// <param name="_">
+    /// 当前主题。
+    /// </param>
+    private void OnThemeChanged(ElementTheme _) =>
+        TaktChromePickerHelper.SyncTheme(btnTheme, icoTheme, mfiThemeLight, mfiThemeDark);
 
-    private void SyncThemeSwitch()
+    /// <summary>
+    /// 用户编码或系统用户框回车：执行登录。
+    /// </summary>
+    /// <param name="sender">
+    /// 用户编码输入框。
+    /// </param>
+    /// <param name="e">
+    /// 按键事件。
+    /// </param>
+    /// <summary>
+    /// 登录状态变化时显示或隐藏加载遮罩。
+    /// </summary>
+    /// <param name="sender">
+    /// 登录 ViewModel。
+    /// </param>
+    /// <param name="e">
+    /// 属性变更。
+    /// </param>
+    private void OnLoginViewModelPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        _themeSwitchSyncing = true;
-        ThemeSwitch.IsOn = TaktThemeHelper.Current == ElementTheme.Dark;
-        ThemeSwitch.OnContent = null;
-        ThemeSwitch.OffContent = null;
-        _themeSwitchSyncing = false;
-        ToolTipService.SetToolTip(ThemeSwitch, ThemeSwitch.IsOn ? "当前：暗黑" : "当前：明亮");
-    }
-
-    private void OnThemeSwitchToggled(object sender, RoutedEventArgs e)
-    {
-        if (_themeSwitchSyncing)
+        if (e.PropertyName == nameof(TaktLoginViewModel.LoginProgressText))
+        {
+            if (ViewModel.IsBusy && !string.IsNullOrWhiteSpace(ViewModel.LoginProgressText))
+                ucWait.Message = ViewModel.LoginProgressText;
             return;
-        TaktThemeHelper.SetTheme(ThemeSwitch.IsOn ? ElementTheme.Dark : ElementTheme.Light);
-        TaktThemeHelper.Reapply(this);
+        }
+
+        if (e.PropertyName != nameof(TaktLoginViewModel.IsBusy))
+            return;
+
+        var busy = ViewModel.IsBusy;
+        txtUserName.IsEnabled = !busy;
+        chkRememberLoginUser.IsEnabled = !busy;
+        btnLogin.IsEnabled = !busy;
+        btnCancel.IsEnabled = !busy;
+        if (busy)
+            ucWait.Show(TaktLocalizer.T("ui.text.signing.status"));
+        else
+            _ = ucWait.HideAsync();
     }
+
+    private void OnLoginEnterKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key != VirtualKey.Enter)
+            return;
+        e.Handled = true;
+        if (ViewModel.LoginCommand.CanExecute(null))
+            ViewModel.LoginCommand.Execute(null);
+    }
+
+    /// <summary>
+    /// 在已翻译标题后追加产品名。
+    /// </summary>
+    /// <param name="title">
+    /// 当前标题。
+    /// </param>
+    /// <returns>
+    /// 带产品名的标题。
+    /// </returns>
+    private static string AppendProductName(string? title)
+    {
+        var text = TaktStringHelper.IsNullOrWhiteSpace(title) ? TaktLocalizer.T("ui.text.signin.title") : title;
+        const string sep = " — ";
+        if (text.Contains(sep, StringComparison.Ordinal))
+            return text;
+        return text + sep + TaktLocalizer.T(TaktBrand.ProductName);
+    }
+
+    /// <summary>
+    /// 按当前语言写入关于按钮提示。
+    /// </summary>
+    /// <remarks>
+    /// 提示为关于加 Directory.Build.props 的 Product。
+    /// </remarks>
+    private void ApplyAboutTooltip()
+        => ToolTipService.SetToolTip(btnAboutHost, TaktBrand.AboutMenuLabel);
+
+    /// <summary>
+    /// 语言切换后刷新关于按钮提示。
+    /// </summary>
+    /// <param name="sender">
+    /// 事件源。
+    /// </param>
+    /// <param name="e">
+    /// 事件参数。
+    /// </param>
+    private void OnAboutLanguageChanged(object? sender, EventArgs e) => ApplyAboutTooltip();
 }

@@ -18,8 +18,11 @@ namespace Takt.Wpf.Services;
 public interface ITaktAppStatusService
 {
     /// <summary>
-    /// 状态栏显示文案（调用方保证 ≤40 字）。
+    /// 状态栏原始文案。
     /// </summary>
+    /// <remarks>
+    /// 保存翻译键或已写好的短句。界面先翻译再截断显示。
+    /// </remarks>
     string Message { get; }
 
     /// <summary>
@@ -33,8 +36,14 @@ public interface ITaktAppStatusService
     event EventHandler? Changed;
 
     /// <summary>
-    /// 写入状态。message 应为 ≤40 字的状态提示；detail 为完整说明（日志与界面悬停）。
-    /// detail 为空时与 message 相同。
+    /// 写入状态。message 保存翻译键或状态提示；detail 为完整说明（日志与界面悬停）。
+    /// detail 为空时与 message 相同。显示层翻译后再截到 40 字。
     /// </summary>
+    /// <param name="message">
+    /// 状态栏文案或翻译键。
+    /// </param>
+    /// <param name="detail">
+    /// 完整说明；空则与 message 相同。
+    /// </param>
     void Set(string message, string? detail = null);
 }

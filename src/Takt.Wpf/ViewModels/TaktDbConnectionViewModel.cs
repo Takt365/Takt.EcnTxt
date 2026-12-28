@@ -4,7 +4,7 @@
 // 文件名称：TaktDbConnectionViewModel.cs
 // 创建时间：2026-12-15
 // 创建人：Takt365(Cursor AI)
-// 功能描述：只读数据库会话：连接串来自 ConnectionStrings:Default；提供测试连接。
+// 功能描述：只读数据库会话：连接串来自 ConnectionStrings 中与 Database:DbType 同名的键；提供测试连接。
 //
 // 版权信息：Copyright (c) 2026 Takt  All rights reserved.
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
@@ -14,13 +14,17 @@ using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Configuration;
-using Takt.Infrastructure.Db;
-using Takt.Models.Dtos;
+using Takt.Models.Common;
+using Takt.Models.Constants;
+using Takt.Models.Enums;
 using Takt.Models.Options;
 using Takt.Models.Security;
-using Takt.Services.Interfaces;
-using Takt.Wpf.Helpers;
+using Takt.Services.Interfaces.Auth;
+using Takt.Services.Interfaces.Biz;
 using Takt.Wpf.Services;
+using Takt.Wpf.Localization;
+
+using Takt.Models.Repositories;
 
 namespace Takt.Wpf.ViewModels;
 
@@ -28,17 +32,21 @@ namespace Takt.Wpf.ViewModels;
 /// 数据库会话（连接串/InitDb 只读自配置；可测试连通性）。
 /// </summary>
 /// <remarks>
-/// 连接串唯一来源：<c>ConnectionStrings:Default</c>。
+/// 连接串来源：<c>ConnectionStrings</c> 下与 <c>Database:DbType</c> 同名的键。
+/// 配置中的 Password 为 Windows DPAPI（CurrentUser）Base64 密文，构造时由 TaktDbConnectionSecret 解密。
+/// 默认 DbType 为 SqlServer。
 /// 行为开关：<c>Database:InitDb</c>（测试连接不执行 InitDb）。
 /// </remarks>
 public partial class TaktDbConnectionViewModel : ObservableObject
 {
     private readonly string _connectionString;
     private readonly TaktDbOptions _dbOptions;
+    private readonly ITaktDbContext _dbContext;
     private readonly TaktConnectionSettings _parsed;
-    private readonly ITaktOperLogService _operLogService;
+    private readonly ITaktEcnTxtOperLogService _operLogService;
     private readonly ITaktAppStatusService _appStatus;
     private readonly ITaktDialogService _dialogs;
+    private readonly ITaktRbacService _rbac;
 
     /// <summary>
     /// 服务器（自连接串解析，仅供提示文案）。
@@ -70,69 +78,104 @@ public partial class TaktDbConnectionViewModel : ObservableObject
     /// <summary>
     /// 构造函数。
     /// </summary>
-    /// <param name="configuration">应用配置。</param>
-    /// <param name="dbOptions"><c>Database</c> 节。</param>
-    /// <param name="operLogService">操作日志。</param>
-    /// <param name="appStatus">状态栏。</param>
-    /// <param name="dialogs">对话框。</param>
+    /// <param name="configuration">
+    /// 应用配置。
+    /// </param>
+    /// <param name="dbOptions">
+    /// <c>Database</c> 节。
+    /// </param>
+    /// <param name="dbContext">
+    /// 全局唯一数据上下文。
+    /// </param>
+    /// <param name="operLogService">
+    /// 操作日志。
+    /// </param>
+    /// <param name="appStatus">
+    /// 状态栏。
+    /// </param>
+    /// <param name="dialogs">
+    /// 对话框。
+    /// </param>
+    /// <param name="rbac">
+    /// 权限校验。
+    /// </param>
+    /// <remarks>
+    /// 读取 ConnectionStrings 后解密 Password，后续数据库操作使用明文连接串。
+    /// </remarks>
     public TaktDbConnectionViewModel(
         IConfiguration configuration,
-        TaktDbOptions dbOptions,
-        ITaktOperLogService operLogService,
+        TaktDbOptions dbOptions, ITaktDbContext dbContext,
+        ITaktEcnTxtOperLogService operLogService,
         ITaktAppStatusService appStatus,
-        ITaktDialogService dialogs)
+        ITaktDialogService dialogs,
+        ITaktRbacService rbac)
     {
         ArgumentNullException.ThrowIfNull(configuration);
         _dbOptions = dbOptions ?? throw new ArgumentNullException(nameof(dbOptions));
+        _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
         _operLogService = operLogService ?? throw new ArgumentNullException(nameof(operLogService));
         _appStatus = appStatus ?? throw new ArgumentNullException(nameof(appStatus));
         _dialogs = dialogs ?? throw new ArgumentNullException(nameof(dialogs));
+        _rbac = rbac ?? throw new ArgumentNullException(nameof(rbac));
 
-        var raw = configuration.GetConnectionString(TaktDbOptions.DefaultConnectionName);
-        if (string.IsNullOrWhiteSpace(raw))
-        {
-            throw new InvalidOperationException(
-                $"缺少连接串配置 ConnectionStrings:{TaktDbOptions.DefaultConnectionName}。");
-        }
-
-        _connectionString = raw.Trim();
+        _connectionString = _dbOptions.ConnectionString;
         _parsed = TaktConnectionSettings.FromConnectionString(_connectionString);
     }
 
     /// <summary>
-    /// 返回 <c>ConnectionStrings:Default</c> 原文。
+    /// 返回当前 <c>Database:DbType</c> 对应、Password 已解密的连接串。
     /// </summary>
+    /// <returns>
+    /// 供 SqlSugar 使用的明文连接串。
+    /// </returns>
     public string BuildConnectionString() => _connectionString;
 
     /// <summary>
     /// 脱敏连接串摘要（密码替换为 ***）。
     /// </summary>
+    /// <returns>
+    /// 密码已遮蔽的连接串。
+    /// </returns>
     public string MaskedConnectionString() => TaktSecretSanitizer.Mask(_connectionString);
 
     /// <summary>
-    /// 测试 <c>ConnectionStrings:Default</c> 连通性（不执行 InitDb）。
+    /// 测试当前 <c>Database:DbType</c> 对应连接串的连通性（不执行 InitDb）。
     /// </summary>
+    /// <returns>
+    /// 测试完成后的任务。
+    /// </returns>
     [RelayCommand(CanExecute = nameof(CanTest))]
     private async Task TestConnectionAsync()
     {
         var sw = Stopwatch.StartNew();
+        if (!_rbac.TryDemand(TaktPermCodes.ActionSystemTest, out var denyTest))
+        {
+            await _dialogs.ShowErrorAsync("ui.text.insufficientpermissions.message", denyTest);
+            return;
+        }
+
         try
         {
             IsBusy = true;
-            _appStatus.Set("正在连接", $"正在连接：{Server} / {Database}");
+            _appStatus.Set(
+                "ui.text.connecting.status",
+                TaktLocalizer.Fill(
+                    "ui.text.connectingserverdatabase.status",
+                    ("Server", Server),
+                    ("Database", Database)));
 
-            using var db = new TaktDbContext(_connectionString);
+            var db = _dbContext;
             if (!db.TestConnection())
-                throw new InvalidOperationException("数据库连接失败。");
+                throw new InvalidOperationException("ui.text.databaseconnectionfailed.error");
 
             sw.Stop();
             var modeName = TaktDbWorkModeHelper.GetDisplayName(WorkMode);
             var body = TaktDialogMessage.ConnectionSuccess(
-                "连接成功",
+                "ui.text.connectionsuccessful.success",
                 Server,
                 Database,
                 modeName,
-                "仅测试连通性，未执行 InitDb");
+                "ui.text.onlyconnectivityistestedinitdbisnotexecuted.message");
             _operLogService.Write(
                 "connect",
                 nameof(TestConnectionAsync),
@@ -141,10 +184,10 @@ public partial class TaktDbConnectionViewModel : ObservableObject
                 string.Empty,
                 true,
                 (int)sw.ElapsedMilliseconds,
-                _connectionString,
+                true,
                 InitDb);
-            _appStatus.Set("连接成功", body);
-            await _dialogs.ShowInfoAsync("连接结果", body);
+            _appStatus.Set("ui.text.connectionsuccessful.success", body);
+            await _dialogs.ShowInfoAsync("ui.text.connectionresults.message", body);
         }
         catch (Exception ex)
         {
@@ -157,11 +200,11 @@ public partial class TaktDbConnectionViewModel : ObservableObject
                 TaktEcnOperLogPayload.FormatErrorMsg(ex),
                 false,
                 (int)sw.ElapsedMilliseconds,
-                _connectionString,
+                true,
                 InitDb,
                 ex);
-            _appStatus.Set("连接失败", "连接失败：" + ex.Message);
-            await _dialogs.ShowErrorAsync("连接失败", ex.Message);
+            _appStatus.Set("ui.text.connectionfailed.error", "ui.text.connectionfailed2.error" + ex.Message);
+            await _dialogs.ShowErrorAsync("ui.text.connectionfailed.error", ex.Message);
         }
         finally
         {
@@ -169,5 +212,12 @@ public partial class TaktDbConnectionViewModel : ObservableObject
         }
     }
 
-    private bool CanTest() => !IsBusy;
+    /// <summary>
+    /// 当前是否可以测试连接。
+    /// </summary>
+    /// <returns>
+    /// 非忙碌时为 true。
+    /// </returns>
+    private bool CanTest() => !IsBusy && _rbac.Has(TaktPermCodes.ActionSystemTest);
 }
+

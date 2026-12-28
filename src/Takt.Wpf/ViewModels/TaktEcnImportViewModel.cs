@@ -10,19 +10,26 @@
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
 // ========================================
 
-using System.Collections.ObjectModel;
 using System.Diagnostics;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Configuration;
 using Serilog;
-using Takt.Models.Dtos;
+using Takt.Models.Common;
+using Takt.Models.Constants;
+using Takt.Models.Dtos.Auth;
+using Takt.Models.Dtos.Biz;
 using Takt.Models.Options;
-using Takt.Services.Interfaces;
-using Takt.Wpf.Helpers;
+using Takt.Services.Interfaces.Auth;
+using Takt.Services.Interfaces.Biz;
 using Takt.Wpf.Services;
 using WinRT.Interop;
 using Windows.Storage.Pickers;
+
+using Takt.Models.Ports;
+using Takt.Wpf.Localization;
+using Takt.Wpf.Controls;
+using Takt.Models.Helpers;
 
 namespace Takt.Wpf.ViewModels;
 
@@ -35,14 +42,19 @@ public partial class TaktEcnImportViewModel : ObservableObject
     private readonly ITaktEcnImportService _importService;
     private readonly ITaktEcnSapSyncService _sapSyncService;
     private readonly ITaktEcnExclusionExcelService _exclusionExcelService;
-    private readonly ITaktOperLogService _operLogService;
+    private readonly ITaktEcnTxtOperLogService _operLogService;
     private readonly ITaktAppStatusService _appStatus;
     private readonly ITaktDialogService _dialogs;
     private readonly TaktImportOptions _importOptions;
-    private TaktEcnPreviewResult? _preview;
+    private readonly ITaktRbacService _rbac;
+    private readonly ITaktEcnDirsConfig _dirs;
+    private TaktEcnPreviewDto? _preview;
     private bool _importSucceeded;
     private bool _suppressDirectoryStatus;
-    private int _previewLineTotal;
+    /// <summary>
+    /// 预览子表全量行数。
+    /// </summary>
+    private int _previewLineTotal = 0;
 
     /// <summary>
     /// 共享数据库连接。
@@ -67,9 +79,23 @@ public partial class TaktEcnImportViewModel : ObservableObject
     public string EnvironmentDbText { get; }
 
     /// <summary>
-    /// 工作目录页是否可切换（空闲时）。
+    /// 工作目录页是否可切换（空闲且具备切换权限）。
     /// </summary>
-    public bool CanSwitchDirectory => !IsBusy;
+    public bool CanSwitchDirectory => !IsBusy && _rbac.Has(TaktPermCodes.ActionDirsSwitch);
+
+    /// <summary>
+    /// 工作目录页切换。
+    /// </summary>
+    /// <returns>
+    /// 有切换权限时为 true；无权限时提示并返回 false。
+    /// </returns>
+    public bool CanSwitchWorkDirectory()
+    {
+        if (_rbac.TryDemand(TaktPermCodes.ActionDirsSwitch, out var deny))
+            return true;
+        ShowDirectoryMessage(deny);
+        return false;
+    }
 
     /// <summary>
     /// 状态文本。
@@ -83,6 +109,7 @@ public partial class TaktEcnImportViewModel : ObservableObject
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(BrowseCommand))]
     [NotifyCanExecuteChangedFor(nameof(PreviewCommand))]
+    [NotifyCanExecuteChangedFor(nameof(ReloadPreviewCommand))]
     [NotifyCanExecuteChangedFor(nameof(ImportCommand))]
     [NotifyCanExecuteChangedFor(nameof(SyncToChangeDbCommand))]
     [NotifyCanExecuteChangedFor(nameof(DownloadExclusionsCommand))]
@@ -93,21 +120,57 @@ public partial class TaktEcnImportViewModel : ObservableObject
     /// <summary>
     /// 主表预览。
     /// </summary>
-    public ObservableCollection<TaktEcnHeaderRow> Headers { get; } = [];
+    public TaktPagedSource<TaktEcnHeaderPreviewDto> Headers { get; } = new();
 
     /// <summary>
     /// 子表预览。
     /// </summary>
-    public ObservableCollection<TaktEcnLineRow> Lines { get; } = [];
+    public TaktPagedSource<TaktEcnLinePreviewDto> Lines { get; } = new();
 
     /// <summary>
     /// 排除清单（缺失 / 不完整 / 孤儿 / 悬挂）。
     /// </summary>
-    public ObservableCollection<TaktEcnExclusionItem> Exclusions { get; } = [];
+    public TaktPagedSource<TaktEcnExclusionItemDto> Exclusions { get; } = new();
 
     /// <summary>
     /// 构造函数。
     /// </summary>
+    /// <param name="configuration">
+    /// 应用配置。
+    /// </param>
+    /// <param name="connection">
+    /// 共享数据库连接。
+    /// </param>
+    /// <param name="fileService">
+    /// TXT 文件服务。
+    /// </param>
+    /// <param name="importService">
+    /// 导入服务。
+    /// </param>
+    /// <param name="sapSyncService">
+    /// 设变库同步服务。
+    /// </param>
+    /// <param name="exclusionExcelService">
+    /// 排除清单导出服务。
+    /// </param>
+    /// <param name="operLogService">
+    /// 操作日志服务。
+    /// </param>
+    /// <param name="appStatus">
+    /// 状态栏服务。
+    /// </param>
+    /// <param name="dialogs">
+    /// 对话框服务。
+    /// </param>
+    /// <param name="importOptions">
+    /// 导入上限配置。
+    /// </param>
+    /// <param name="rbac">
+    /// 权限服务。
+    /// </param>
+    /// <param name="dirs">
+    /// 目录记忆。
+    /// </param>
     public TaktEcnImportViewModel(
         IConfiguration configuration,
         TaktDbConnectionViewModel connection,
@@ -115,11 +178,14 @@ public partial class TaktEcnImportViewModel : ObservableObject
         ITaktEcnImportService importService,
         ITaktEcnSapSyncService sapSyncService,
         ITaktEcnExclusionExcelService exclusionExcelService,
-        ITaktOperLogService operLogService,
+        ITaktEcnTxtOperLogService operLogService,
         ITaktAppStatusService appStatus,
         ITaktDialogService dialogs,
-        TaktImportOptions importOptions)
+        TaktImportOptions importOptions,
+        ITaktRbacService rbac,
+        ITaktEcnDirsConfig dirs)
     {
+        _dirs = dirs;
         Connection = connection;
         _fileService = fileService;
         _importService = importService;
@@ -129,21 +195,22 @@ public partial class TaktEcnImportViewModel : ObservableObject
         _appStatus = appStatus;
         _dialogs = dialogs;
         _importOptions = importOptions ?? throw new ArgumentNullException(nameof(importOptions));
+        _rbac = rbac;
 
         EnvironmentDbText = TaktDocsScreenshotMode.Enabled
-            ? TaktDocsScreenshotMode.MaskDb
+            ? TaktLocalizer.T(TaktDocsScreenshotMode.MaskDb)
             : BuildEnvironmentDbText();
 
         var configured = configuration["Import:DefaultDirectory"];
         _suppressDirectoryStatus = true;
-        if (TaktWorkDirectoryHelper.TryResolveInitial(configured, out var work, out var backup, out _))
+        if (TaktWorkDirectoryHelper.TryResolveInitial(_dirs, configured, out var work, out var backup, out _))
         {
             DirectoryPath = work;
             BackupDirectoryText = backup;
             _importOptions.DefaultDirectory = work;
-            TaktWorkDirectoryHelper.SaveDirs(work, backup);
+            TaktWorkDirectoryHelper.SaveDirs(_dirs, work, backup);
         }
-        else if (!string.IsNullOrWhiteSpace(configured))
+        else if (!TaktStringHelper.IsNullOrWhiteSpace(configured))
         {
             DirectoryPath = configured;
         }
@@ -163,45 +230,53 @@ public partial class TaktEcnImportViewModel : ObservableObject
     /// </summary>
     private void SeedDocsScreenshotSample()
     {
-        Headers.Clear();
+        Headers.SetItems(
+        [
+            new TaktEcnHeaderPreviewDto
+            {
+                SourceLineNo = 1,
+                SourceEcCode = "EC******01",
+                SourceModel = "ALL",
+                SourceTitle = TaktLocalizer.T("ui.text.samplesettingtitle.message"),
+                SourceStatus = TaktLocalizer.T("ui.text.issue.message"),
+                SourceIssueDate = new DateTime(2026, 1, 15),
+                SourceTcjOwner = "***",
+                SourcePpCode = "PP***"
+            },
+            new TaktEcnHeaderPreviewDto
+            {
+                SourceLineNo = 2,
+                SourceEcCode = "EC******02",
+                SourceModel = "M***",
+                SourceTitle = TaktLocalizer.T("ui.text.sampledesignchangetitle.message"),
+                SourceStatus = TaktLocalizer.T("ui.text.issue.message"),
+                SourceIssueDate = new DateTime(2026, 2, 20),
+                SourceTcjOwner = "***",
+                SourcePpCode = "PP***"
+            },
+            new TaktEcnHeaderPreviewDto
+            {
+                SourceLineNo = 3,
+                SourceEcCode = "EC******03",
+                SourceModel = "ALL",
+                SourceTitle = TaktLocalizer.T("ui.text.sampledesignchangetitle2.message"),
+                SourceStatus = TaktLocalizer.T("ui.text.draft.message"),
+                SourceIssueDate = new DateTime(2026, 3, 8),
+                SourceTcjOwner = "***",
+                SourcePpCode = "PP***"
+            }
+        ]);
         Lines.Clear();
         Exclusions.Clear();
-        Headers.Add(new TaktEcnHeaderRow
-        {
-            SourceLineNo = 1,
-            SourceEcCode = "EC******01",
-            SourceModel = "ALL",
-            SourceTitle = "***样例设变标题***",
-            SourceStatus = "发行",
-            SourceIssueDate = new DateTime(2026, 1, 15),
-            SourceTcjOwner = "***",
-            SourcePpCode = "PP***"
-        });
-        Headers.Add(new TaktEcnHeaderRow
-        {
-            SourceLineNo = 2,
-            SourceEcCode = "EC******02",
-            SourceModel = "M***",
-            SourceTitle = "***样例设变标题 2***",
-            SourceStatus = "发行",
-            SourceIssueDate = new DateTime(2026, 2, 20),
-            SourceTcjOwner = "***",
-            SourcePpCode = "PP***"
-        });
-        Headers.Add(new TaktEcnHeaderRow
-        {
-            SourceLineNo = 3,
-            SourceEcCode = "EC******03",
-            SourceModel = "ALL",
-            SourceTitle = "***样例设变标题 3***",
-            SourceStatus = "草稿",
-            SourceIssueDate = new DateTime(2026, 3, 8),
-            SourceTcjOwner = "***",
-            SourcePpCode = "PP***"
-        });
-        StatusText = "就绪";
+        StatusText = "ui.text.ready.message";
     }
 
+    /// <summary>
+    /// 组装当前内部库摘要。
+    /// </summary>
+    /// <returns>
+    /// 服务器 / 数据库（工作模式）。
+    /// </returns>
     private string BuildEnvironmentDbText()
     {
         var mode = TaktDbWorkModeHelper.GetDisplayName(Connection.WorkMode);
@@ -211,6 +286,15 @@ public partial class TaktEcnImportViewModel : ObservableObject
     /// <summary>
     /// 应用导入目录并确保 BackFile；供工作目录页与浏览共用。
     /// </summary>
+    /// <param name="workPath">
+    /// 导入目录。
+    /// </param>
+    /// <param name="error">
+    /// 失败说明。
+    /// </param>
+    /// <returns>
+    /// 应用成功时为 true。
+    /// </returns>
     public bool TryApplyWorkDirectory(string workPath, out string error)
     {
         if (!TaktWorkDirectoryHelper.TryApply(workPath, out var work, out var backup, out error))
@@ -221,26 +305,34 @@ public partial class TaktEcnImportViewModel : ObservableObject
         BackupDirectoryText = backup;
         _importOptions.DefaultDirectory = work;
         _suppressDirectoryStatus = false;
-        TaktWorkDirectoryHelper.SaveDirs(work, backup);
-        SetStatus("已切换导入目录", "已切换导入目录：" + work);
+        TaktWorkDirectoryHelper.SaveDirs(_dirs, work, backup);
+        SetStatus("ui.text.importdirectoryswitched.message", "ui.text.importdirectoryhasbeenswitched.message" + work);
         return true;
     }
 
-    /// <summary>工作目录页消息。</summary>
-    public void ShowDirectoryMessage(string message) => SetStatus("目录提示", message);
+    /// <summary>
+    /// 工作目录页消息。
+    /// </summary>
+    /// <param name="message">
+    /// 提示文本。
+    /// </param>
+    public void ShowDirectoryMessage(string message) => SetStatus("ui.text.directoryprompt.message", message);
 
     /// <summary>
     /// 导入成功后按时间戳复制源 TXT 到 BackFile。
     /// </summary>
+    /// <returns>
+    /// 备份结果说明；无需备份时为空。
+    /// </returns>
     private string TryBackupAfterImport()
     {
         try
         {
-            if (string.IsNullOrWhiteSpace(DirectoryPath))
+            if (TaktStringHelper.IsNullOrWhiteSpace(DirectoryPath))
                 return string.Empty;
 
             if (!TaktWorkDirectoryHelper.TryApply(DirectoryPath, out _, out var backup, out var error))
-                return "备份未执行：" + error;
+                return "ui.text.backupnotperformed.message" + error;
 
             BackupDirectoryText = backup;
             var notes = new List<string>();
@@ -250,38 +342,50 @@ public partial class TaktEcnImportViewModel : ObservableObject
                 msg => notes.Add(msg));
             if (paths.Count == 0)
                 return notes.Count > 0
-                    ? "备份：" + string.Join("；", notes)
-                    : "备份：未找到可备份的 ec.txt / ec-sub.txt。";
-            return "备份：" + string.Join("；", notes);
+                    ? "ui.text.backup2.message" + string.Join("；", notes)
+                    : "ui.text.backupnobackupableectxtecsubtxtfound.message";
+            return "ui.text.backup2.message" + string.Join("；", notes);
         }
         catch (Exception ex)
         {
             Log.Warning(ex, "导入后备份失败 Work={Work}", DirectoryPath);
-            return "备份失败：" + ex.Message;
+            return "ui.text.backupfailed.error" + ex.Message;
         }
     }
 
     /// <summary>
     /// 目录变更时更新状态栏（用户操作后）。
     /// </summary>
+    /// <param name="value">
+    /// 新的导入目录。
+    /// </param>
     partial void OnDirectoryPathChanged(string value)
     {
         // 目录变更后旧预览失效；不清 GC（PropertyChanged 可能逐字触发）。
         DiscardPreviewState(releasePressure: false);
 
         if (!_suppressDirectoryStatus
-            && !string.IsNullOrWhiteSpace(value)
+            && !TaktStringHelper.IsNullOrWhiteSpace(value)
             && TaktWorkDirectoryHelper.TryApply(value, out _, out var backup, out _))
             BackupDirectoryText = backup;
 
-        if (_suppressDirectoryStatus || string.IsNullOrWhiteSpace(value))
+        if (_suppressDirectoryStatus || TaktStringHelper.IsNullOrWhiteSpace(value))
             return;
-        SetStatus("已选择目录", "已选择目录：" + value);
+        SetStatus("ui.text.directoryselected.message", "ui.text.directoryselected2.message" + value);
     }
 
+    /// <summary>
+    /// 更新本页状态与状态栏。
+    /// </summary>
+    /// <param name="status">
+    /// 短状态。
+    /// </param>
+    /// <param name="detail">
+    /// 详细说明。
+    /// </param>
     private void SetStatus(string status, string? detail = null)
     {
-        var full = string.IsNullOrWhiteSpace(detail) ? status : detail;
+        var full = TaktStringHelper.IsNullOrWhiteSpace(detail) ? status : detail;
         StatusText = full;
         _appStatus.Set(status, full);
     }
@@ -289,7 +393,9 @@ public partial class TaktEcnImportViewModel : ObservableObject
     /// <summary>
     /// 丢弃预览/导入大对象（含 UI 绑定集合）；可选强制 LOH 回收。
     /// </summary>
-    /// <param name="releasePressure">为 true 时触发托管堆压缩回收。</param>
+    /// <param name="releasePressure">
+    /// 为 true 时触发托管堆压缩回收。
+    /// </param>
     private void DiscardPreviewState(bool releasePressure)
     {
         _preview = null;
@@ -312,40 +418,41 @@ public partial class TaktEcnImportViewModel : ObservableObject
     /// <summary>
     /// 内存/堆栈耗尽：清空大对象、写简短日志、状态栏与弹窗提示。
     /// </summary>
-    /// <param name="operType">操作类型。</param>
-    /// <param name="method">方法名。</param>
-    /// <param name="requestParam">已脱敏入参。</param>
-    /// <param name="connectionString">落库用连接串。</param>
-    /// <param name="initDb">是否 InitDb。</param>
-    /// <param name="elapsedMs">耗时。</param>
-    /// <param name="ex">资源耗尽异常。</param>
+    /// <param name="operType">
+    /// 操作类型。
+    /// </param>
+    /// <param name="method">
+    /// 方法名。
+    /// </param>
+    /// <param name="requestParam">
+    /// 已脱敏入参。
+    /// </param>
+    /// <param name="initDb">
+    /// 是否 InitDb。
+    /// </param>
+    /// <param name="elapsedMs">
+    /// 耗时。
+    /// </param>
+    /// <param name="ex">
+    /// 资源耗尽异常。
+    /// </param>
+    /// <returns>
+    /// 处理任务。
+    /// </returns>
     private async Task HandleResourceExhaustedAsync(
         string operType,
         string method,
         string requestParam,
-        string connectionString,
         bool initDb,
         int elapsedMs,
         Exception ex)
     {
         ClearHeavyState();
         var userMsg = TaktMemoryGuard.UserMessageFor(ex);
-        var status = TaktMemoryGuard.IsStackExhausted(ex) ? "堆栈耗尽" : "内存不足";
+        var status = TaktMemoryGuard.IsStackExhausted(ex) ? "ui.text.stackexhausted.message" : "ui.text.outofmemory.message";
         try
         {
-            _operLogService.Write(
-                operType,
-                method,
-                requestParam,
-                TaktMemoryGuard.IsStackExhausted(ex)
-                    ? "{\"error\":\"StackOverflow\"}"
-                    : "{\"error\":\"OutOfMemory\"}",
-                userMsg,
-                false,
-                elapsedMs,
-                connectionString,
-                initDb,
-                ex);
+            _operLogService.Write(operType, method, requestParam, TaktMemoryGuard.IsStackExhausted(ex) ? """{"error":"StackOverflow"}""" : """{"error":"OutOfMemory"}""", userMsg, false, elapsedMs, true, initDb, ex);
         }
         catch (Exception logEx)
         {
@@ -355,10 +462,10 @@ public partial class TaktEcnImportViewModel : ObservableObject
         SetStatus(status, userMsg);
         var dialogTitle = operType switch
         {
-            "preview" => "预览失败",
-            "import" => "导入失败",
-            "sync" => "同步失败",
-            _ => "操作失败"
+            "preview" => "ui.text.previewfailed.error",
+            "import" => "ui.text.importfailed.error",
+            "sync" => "ui.text.syncfailed.error",
+            _ => "ui.text.operationfailed.error"
         };
         try
         {
@@ -370,46 +477,89 @@ public partial class TaktEcnImportViewModel : ObservableObject
         }
     }
 
-    private bool CanExecuteWhenIdle() => !IsBusy;
+    /// <summary>
+    /// 空闲时可执行浏览。
+    /// </summary>
+    /// <returns>
+    /// 非忙碌且具备浏览权限时为 true。
+    /// </returns>
+    private bool CanBrowse() => !IsBusy && _rbac.Has(TaktPermCodes.ActionImportBrowse);
+
+    /// <summary>
+    /// 空闲时可执行预览。
+    /// </summary>
+    /// <returns>
+    /// 非忙碌且具备预览权限时为 true。
+    /// </returns>
+    private bool CanPreview() => !IsBusy && _rbac.Has(TaktPermCodes.ActionImportPreview);
+
+    /// <summary>
+    /// 是否允许刷新导入预览。
+    /// </summary>
+    /// <returns>
+    /// 空闲且具备刷新权限时为 true。
+    /// </returns>
+    private bool CanReloadPreview() => !IsBusy && _rbac.Has(TaktPermCodes.ActionImportReload);
 
     /// <summary>
     /// 导入：空闲且已成功预览（无解析错误）。
     /// </summary>
+    /// <returns>
+    /// 可导入时为 true。
+    /// </returns>
     private bool CanImport() =>
-        !IsBusy && _preview is not null && _preview.Errors.Count == 0;
+        !IsBusy && _preview is not null && _preview.Errors.Count == 0 && _rbac.Has(TaktPermCodes.ActionImportImport);
 
     /// <summary>
     /// 同步：空闲、预览有效，且本目录已导入成功。
     /// </summary>
-    private bool CanSync() => CanImport() && _importSucceeded;
+    /// <returns>
+    /// 可同步时为 true。
+    /// </returns>
+    private bool CanSync() => CanImport() && _importSucceeded && _rbac.Has(TaktPermCodes.ActionImportSync);
 
-    private bool CanDownloadExclusions() => !IsBusy && Exclusions.Count > 0;
+    /// <summary>
+    /// 空闲且排除清单非空时可下载。
+    /// </summary>
+    /// <returns>
+    /// 可下载排除清单时为 true。
+    /// </returns>
+    private bool CanDownloadExclusions() => !IsBusy && Exclusions.Count > 0 && _rbac.Has(TaktPermCodes.ActionImportDownloadExclusions);
 
-    private bool CanDownloadPreview() => !IsBusy && (Headers.Count > 0 || Lines.Count > 0);
+    /// <summary>
+    /// 空闲且主表或子表预览非空时可下载。
+    /// </summary>
+    /// <returns>
+    /// 可下载预览时为 true。
+    /// </returns>
+    private bool CanDownloadPreview() => !IsBusy && (Headers.Count > 0 || Lines.Count > 0) && _rbac.Has(TaktPermCodes.ActionImportDownloadPreview);
 
     /// <summary>
     /// 刷新排除清单绑定。
     /// </summary>
-    /// <param name="items">排除项。</param>
-    private void ReplaceExclusions(IEnumerable<TaktEcnExclusionItem> items)
+    /// <param name="items">
+    /// 排除项。
+    /// </param>
+    private void ReplaceExclusions(IEnumerable<TaktEcnExclusionItemDto> items)
     {
-        Exclusions.Clear();
-        foreach (var item in items)
-            Exclusions.Add(item);
+        Exclusions.SetItems(items);
         DownloadExclusionsCommand.NotifyCanExecuteChanged();
     }
 
     /// <summary>
     /// 子表网格只绑定前 N 行，避免百万行撑爆 UI；全量仍在 <see cref="_preview"/>。
     /// </summary>
-    /// <param name="allLines">预览全量子表。</param>
-    private void BindPreviewLinesSample(IReadOnlyList<TaktEcnLineRow> allLines)
+    /// <param name="allLines">
+    /// 预览全量子表。
+    /// </param>
+    private void BindPreviewLinesSample(IReadOnlyList<TaktEcnLinePreviewDto> allLines)
     {
-        Lines.Clear();
         var cap = _importOptions.MaxUiPreviewLines < 1 ? 2_000 : _importOptions.MaxUiPreviewLines;
         var take = Math.Min(allLines.Count, cap);
+        var sample = new List<TaktEcnLinePreviewDto>(take);
         for (var i = 0; i < take; i++)
-            Lines.Add(allLines[i]);
+            sample.Add(allLines[i]);
+        Lines.SetItems(sample);
     }
 
     /// <summary>
@@ -426,9 +576,18 @@ public partial class TaktEcnImportViewModel : ObservableObject
     /// <summary>
     /// 浏览目录。
     /// </summary>
-    [RelayCommand(CanExecute = nameof(CanExecuteWhenIdle))]
+    /// <returns>
+    /// 浏览任务。
+    /// </returns>
+    [RelayCommand(CanExecute = nameof(CanBrowse))]
     private async Task BrowseAsync()
     {
+        if (!_rbac.TryDemand(TaktPermCodes.ActionImportBrowse, out var denyBrowse))
+        {
+            await _dialogs.ShowErrorAsync("ui.text.insufficientpermissions.message", denyBrowse);
+            return;
+        }
+
         var picker = new FolderPicker
         {
             SuggestedStartLocation = PickerLocationId.Desktop,
@@ -438,48 +597,62 @@ public partial class TaktEcnImportViewModel : ObservableObject
         InitializeWithWindow.Initialize(picker, TaktWindowHandleHelper.Hwnd);
 
         var folder = await picker.PickSingleFolderAsync();
-        if (folder is not null && !string.IsNullOrWhiteSpace(folder.Path))
+        if (folder is not null && !TaktStringHelper.IsNullOrWhiteSpace(folder.Path))
         {
             if (!TryApplyWorkDirectory(folder.Path, out var error))
-                SetStatus("目录无效", error);
+                SetStatus("ui.text.directoryisinvalid.invalid", error);
         }
         else
         {
-            SetStatus("已取消选择目录");
+            SetStatus("ui.text.directorydeselected.message");
         }
+    }
+
+    /// <summary>
+    /// 按刷新权限重新读取并预览。
+    /// </summary>
+    /// <returns>
+    /// 刷新任务。
+    /// </returns>
+    [RelayCommand(CanExecute = nameof(CanReloadPreview))]
+    private async Task ReloadPreviewAsync()
+    {
+        if (!_rbac.TryDemand(TaktPermCodes.ActionImportReload, out var denyReload))
+        {
+            await _dialogs.ShowErrorAsync("ui.text.insufficientpermissions.message", denyReload);
+            return;
+        }
+
+        await PreviewAsync();
     }
 
     /// <summary>
     /// 读取并预览。
     /// </summary>
-    [RelayCommand(CanExecute = nameof(CanExecuteWhenIdle))]
+    /// <returns>
+    /// 预览任务。
+    /// </returns>
+    [RelayCommand(CanExecute = nameof(CanPreview))]
     private async Task PreviewAsync()
     {
-        var sw = Stopwatch.StartNew();
-        string connectionString;
-        try
+        if (!_rbac.TryDemand(TaktPermCodes.ActionImportPreview, out var denyPreview))
         {
-            connectionString = Connection.BuildConnectionString();
-        }
-        catch (Exception ex)
-        {
-            await _dialogs.ShowErrorAsync("连接失败", ex.Message);
+            await _dialogs.ShowErrorAsync("ui.text.insufficientpermissions.message", denyPreview);
             return;
         }
 
+        var sw = Stopwatch.StartNew();
         try
         {
             TaktMemoryGuard.EnsureExecutionStack();
             IsBusy = true;
-            SetStatus("正在预览...");
+            SetStatus("ui.text.previewing.status");
             // 先丢掉上一次全量预览，避免会话内重复预览造成内存叠加
             DiscardPreviewState(releasePressure: true);
             _preview = _fileService.LoadPreview(DirectoryPath.Trim());
             _importSucceeded = false;
             _previewLineTotal = _preview.Lines.Count;
-            Headers.Clear();
-            foreach (var row in _preview.Headers)
-                Headers.Add(row);
+            Headers.SetItems(_preview.Headers);
             // UI 只绑样本行；全量保留在 _preview 供导入/同步分批写库
             BindPreviewLinesSample(_preview.Lines);
             NotifyPreviewDependentCommands();
@@ -489,20 +662,11 @@ public partial class TaktEcnImportViewModel : ObservableObject
             {
                 ReplaceExclusions([]);
                 var msg = TaktDialogMessage.JoinSections(
-                    "预览未能完成",
-                    TaktDialogMessage.Section("错误明细", _preview.Errors.ToArray()));
-                _operLogService.Write(
-                    "preview",
-                    nameof(PreviewAsync),
-                    DirectoryPath,
-                    string.Empty,
-                    msg,
-                    false,
-                    (int)sw.ElapsedMilliseconds,
-                    connectionString,
-                    Connection.InitDb);
-                SetStatus("预览失败");
-                await _dialogs.ShowErrorAsync("预览失败", msg);
+                    "ui.text.previewfailedtocomplete.success",
+                    TaktDialogMessage.Section("ui.text.errordetails.error", _preview.Errors.ToArray()));
+                _operLogService.Write("preview", nameof(PreviewAsync), DirectoryPath, string.Empty, msg, false, (int)sw.ElapsedMilliseconds, true, Connection.InitDb);
+                SetStatus("ui.text.previewfailed.error");
+                await _dialogs.ShowErrorAsync("ui.text.previewfailed.error", msg);
                 return;
             }
 
@@ -519,18 +683,9 @@ public partial class TaktEcnImportViewModel : ObservableObject
                 _preview.EcParseMode,
                 _preview.EcSubParseMode,
                 DirectoryPath.Trim());
-            _operLogService.Write(
-                "preview",
-                nameof(PreviewAsync),
-                DirectoryPath,
-                result,
-                string.Empty,
-                true,
-                (int)sw.ElapsedMilliseconds,
-                connectionString,
-                Connection.InitDb);
-            SetStatus("预览成功");
-            await _dialogs.ShowInfoAsync("预览结果", result);
+            _operLogService.Write("preview", nameof(PreviewAsync), DirectoryPath, result, string.Empty, true, (int)sw.ElapsedMilliseconds, true, Connection.InitDb);
+            SetStatus("ui.text.previewsuccessful.success");
+            await _dialogs.ShowInfoAsync("ui.text.previewresults.message", result);
         }
         catch (Exception ex) when (TaktMemoryGuard.IsResourceExhausted(ex))
         {
@@ -539,7 +694,6 @@ public partial class TaktEcnImportViewModel : ObservableObject
                 "preview",
                 nameof(PreviewAsync),
                 DirectoryPath,
-                connectionString,
                 Connection.InitDb,
                 (int)sw.ElapsedMilliseconds,
                 ex);
@@ -547,19 +701,9 @@ public partial class TaktEcnImportViewModel : ObservableObject
         catch (Exception ex)
         {
             sw.Stop();
-            _operLogService.Write(
-                "preview",
-                nameof(PreviewAsync),
-                DirectoryPath,
-                TaktEcnOperLogPayload.BuildFailure(ex),
-                TaktEcnOperLogPayload.FormatErrorMsg(ex),
-                false,
-                (int)sw.ElapsedMilliseconds,
-                connectionString,
-                Connection.InitDb,
-                ex);
-            SetStatus("预览失败");
-            await _dialogs.ShowErrorAsync("预览失败", ex.Message);
+            _operLogService.Write("preview", nameof(PreviewAsync), DirectoryPath, TaktEcnOperLogPayload.BuildFailure(ex), TaktEcnOperLogPayload.FormatErrorMsg(ex), false, (int)sw.ElapsedMilliseconds, true, Connection.InitDb, ex);
+            SetStatus("ui.text.previewfailed.error");
+            await _dialogs.ShowErrorAsync("ui.text.previewfailed.error", ex.Message);
         }
         finally
         {
@@ -568,51 +712,49 @@ public partial class TaktEcnImportViewModel : ObservableObject
     }
 
     /// <summary>
-    /// 导入到当前库（Takt_EcnTxt_*）；是否建表仅看 <c>Database:InitDb</c>，无列名映射。
+    /// 导入到当前库（Takt_Wpf_EcnTxt_*）；是否建表仅看 <c>Database:InitDb</c>，无列名映射。
     /// </summary>
+    /// <returns>
+    /// 导入任务。
+    /// </returns>
     [RelayCommand(CanExecute = nameof(CanImport))]
     private async Task ImportAsync()
     {
-        if (_preview is null || _preview.Errors.Count > 0)
+        if (!_rbac.TryDemand(TaktPermCodes.ActionImportImport, out var denyImport))
         {
-            await _dialogs.ShowErrorAsync("导入失败", "请先成功预览后再操作。");
+            await _dialogs.ShowErrorAsync("ui.text.insufficientpermissions.message", denyImport);
             return;
         }
 
-        string connectionString;
-        try
+        if (_preview is null || _preview.Errors.Count > 0)
         {
-            connectionString = Connection.BuildConnectionString();
-        }
-        catch (Exception ex)
-        {
-            await _dialogs.ShowErrorAsync("连接失败", ex.Message);
+            await _dialogs.ShowErrorAsync("ui.text.importfailed.error", "ui.text.pleasepreviewsuccessfullybeforeproceeding.success");
             return;
         }
 
         var initDb = Connection.InitDb;
         var workMode = TaktDbWorkModeHelper.GetDisplayName(Connection.WorkMode);
-        const string target = "Takt_EcnTxt_EcHeader / Takt_EcnTxt_EcLine";
+        const string target = "Takt_Wpf_EcnTxt_EcHeader / Takt_Wpf_EcnTxt_EcLine";
         var confirmed = await _dialogs.ConfirmAsync(
-            "确认导入",
+            "ui.text.confirmimport.confirm",
             TaktDialogMessage.JoinSections(
-                "即将写入业务表，请确认目标无误。",
+                "ui.text.itisabouttobewrittenintothebusinesstablec2c8c9.message",
                 TaktDialogMessage.Section(
-                    "目标库",
-                    $"服务器：{Connection.Server}",
-                    $"数据库：{Connection.Database}",
-                    $"工作模式：{workMode}"),
+                    "ui.text.targetlibrary.message",
+                    TaktLocalizer.Fill("ui.text.serverconnectionserver.message", ("Connection.Server", Connection.Server)),
+                    TaktLocalizer.Fill("ui.text.databaseconnectiondatabase.message", ("Connection.Database", Connection.Database)),
+                    TaktLocalizer.Fill("ui.text.workingmodeworkmode.message", ("workMode", TaktLocalizer.T(workMode)))),
                 TaktDialogMessage.Section(
-                    "写入范围",
-                    $"表：{target}",
-                    $"主表：{_preview.Headers.Count:N0} 行",
-                    $"子表：{_previewLineTotal:N0} 行（分批写入）"),
-                "此操作会新增或更新业务数据。"),
-            "确认导入",
-            "取消");
+                    "ui.text.writerange.message",
+                    TaktLocalizer.Fill("ui.text.tabletarget.message", ("target", target)),
+                    TaktLocalizer.Fill("ui.text.maintablepreviewheaderscountn0row.message", ("_preview.Headers.Count:N0", _preview.Headers.Count.ToString("N0"))),
+                    TaktLocalizer.Fill("ui.text.subtablepreviewlinetotaln0rowswritteninbatches.message", ("_previewLineTotal:N0", _previewLineTotal.ToString("N0")))),
+                "ui.text.thisoperationwilladdorupdatebusinessdata.message"),
+            "ui.text.confirmimport.confirm",
+            "ui.text.cancel.label");
         if (!confirmed)
         {
-            SetStatus("已取消导入");
+            SetStatus("ui.text.importcanceled.message");
             return;
         }
 
@@ -627,10 +769,9 @@ public partial class TaktEcnImportViewModel : ObservableObject
         {
             TaktMemoryGuard.EnsureExecutionStack();
             IsBusy = true;
-            SetStatus("正在导入数据库...");
-            var scope = new TaktEcnImportScope
+            SetStatus("ui.text.importingdatabase.status");
+            var scope = new TaktEcnImportScopeDto
             {
-                ConnectionString = connectionString,
                 InitDb = initDb
             };
             var result = await _importService.ImportAsync(_preview, scope);
@@ -638,22 +779,13 @@ public partial class TaktEcnImportViewModel : ObservableObject
             _importSucceeded = true;
             SyncToChangeDbCommand.NotifyCanExecuteChanged();
             ReplaceExclusions(result.Exclusions);
-            var message = TaktDialogMessage.WriteResult(result, "导入完成");
+            var message = TaktDialogMessage.WriteResult(result, "ui.text.importcompleted.success");
             var backupNote = TryBackupAfterImport();
-            if (!string.IsNullOrWhiteSpace(backupNote))
+            if (!TaktStringHelper.IsNullOrWhiteSpace(backupNote))
                 message = message + Environment.NewLine + Environment.NewLine + backupNote;
-            _operLogService.Write(
-                "import",
-                nameof(ImportAsync),
-                requestParam,
-                TaktEcnOperLogPayload.BuildResult(result),
-                string.Empty,
-                true,
-                (int)sw.ElapsedMilliseconds,
-                scope.ConnectionString,
-                initDb);
-            SetStatus("导入成功");
-            await _dialogs.ShowInfoAsync("导入结果", message);
+            _operLogService.Write("import", nameof(ImportAsync), requestParam, TaktEcnOperLogPayload.BuildResult(result), string.Empty, true, (int)sw.ElapsedMilliseconds, true, initDb);
+            SetStatus("ui.text.importsuccessful.success");
+            await _dialogs.ShowInfoAsync("ui.text.importresults.message", message);
         }
         catch (Exception ex) when (TaktMemoryGuard.IsResourceExhausted(ex))
         {
@@ -662,7 +794,6 @@ public partial class TaktEcnImportViewModel : ObservableObject
                 "import",
                 nameof(ImportAsync),
                 requestParam,
-                connectionString,
                 initDb,
                 (int)sw.ElapsedMilliseconds,
                 ex);
@@ -672,19 +803,9 @@ public partial class TaktEcnImportViewModel : ObservableObject
             sw.Stop();
             _importSucceeded = false;
             SyncToChangeDbCommand.NotifyCanExecuteChanged();
-            _operLogService.Write(
-                "import",
-                nameof(ImportAsync),
-                requestParam,
-                TaktEcnOperLogPayload.BuildFailure(ex),
-                TaktEcnOperLogPayload.FormatErrorMsg(ex),
-                false,
-                (int)sw.ElapsedMilliseconds,
-                connectionString,
-                initDb,
-                ex);
-            SetStatus("导入失败");
-            await _dialogs.ShowErrorAsync("导入失败", ex.Message);
+            _operLogService.Write("import", nameof(ImportAsync), requestParam, TaktEcnOperLogPayload.BuildFailure(ex), TaktEcnOperLogPayload.FormatErrorMsg(ex), false, (int)sw.ElapsedMilliseconds, true, initDb, ex);
+            SetStatus("ui.text.importfailed.error");
+            await _dialogs.ShowErrorAsync("ui.text.importfailed.error", ex.Message);
         }
         finally
         {
@@ -695,32 +816,75 @@ public partial class TaktEcnImportViewModel : ObservableObject
     /// <summary>
     /// 下载预览 Excel（主表预览 + 子表预览 两个 Sheet）。
     /// </summary>
+    /// <returns>
+    /// 导出任务。
+    /// </returns>
     [RelayCommand(CanExecute = nameof(CanDownloadPreview))]
-    private Task DownloadPreviewAsync()
-        => ExportExcelAsync(
-            "导出预览",
-            $"Ecn预览_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx",
-            path => _exclusionExcelService.ExportPreview(Headers.ToList(), Lines.ToList(), path),
+    private async Task DownloadPreviewAsync()
+    {
+        if (!_rbac.TryDemand(TaktPermCodes.ActionImportDownloadPreview, out var denyDl))
+        {
+            await _dialogs.ShowErrorAsync("ui.text.insufficientpermissions.message", denyDl);
+            return;
+        }
+
+        await ExportExcelAsync(
+            "ui.text.exportpreview.message",
+            TaktDownloadName.Text("ui.text.ecnpreviewfile.message") + "_" + TaktDateHelper.FormatStampSeparated(DateTime.Now) + ".xlsx",
+            path => _exclusionExcelService.ExportPreview(Headers.ToList(), Lines.ToList(), path, TaktDownloadName.Text),
             Headers.Count + Lines.Count,
             _previewLineTotal > Lines.Count
-                ? $"预览（界面样本 {Lines.Count:N0}/{_previewLineTotal:N0}）"
-                : "预览");
+                ? TaktLocalizer.Fill(
+                    "ui.text.previewinterfacesamplelinescountn0previe6a9571.message",
+                    ("Lines.Count:N0", Lines.Count.ToString("N0")),
+                    ("_previewLineTotal:N0", _previewLineTotal.ToString("N0")))
+                : "ui.text.preview.message");
+    }
 
     /// <summary>
     /// 下载排除清单 Excel（EPPlus）。
     /// </summary>
+    /// <returns>
+    /// 导出任务。
+    /// </returns>
     [RelayCommand(CanExecute = nameof(CanDownloadExclusions))]
-    private Task DownloadExclusionsAsync()
-        => ExportExcelAsync(
-            "导出排除清单",
-            $"Ecn排除清单_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx",
-            path => _exclusionExcelService.ExportExclusions(Exclusions.ToList(), path),
+    private async Task DownloadExclusionsAsync()
+    {
+        if (!_rbac.TryDemand(TaktPermCodes.ActionImportDownloadExclusions, out var denyEx))
+        {
+            await _dialogs.ShowErrorAsync("ui.text.insufficientpermissions.message", denyEx);
+            return;
+        }
+
+        await ExportExcelAsync(
+            "ui.text.exportexclusionlist.message",
+            TaktDownloadName.Text("ui.text.ecnexclusionfile.message") + "_" + TaktDateHelper.FormatStampSeparated(DateTime.Now) + ".xlsx",
+            path => _exclusionExcelService.ExportExclusions(Exclusions.ToList(), path, TaktDownloadName.Text),
             Exclusions.Count,
-            "排除清单");
+            "ui.text.exclusionlist.label");
+    }
 
     /// <summary>
     /// 统一 FileSavePicker + EPPlus 导出。
     /// </summary>
+    /// <param name="_">
+    /// 操作名，当前未使用。
+    /// </param>
+    /// <param name="defaultFileName">
+    /// 建议文件名。
+    /// </param>
+    /// <param name="export">
+    /// 写出 Excel 的回调。
+    /// </param>
+    /// <param name="rowCount">
+    /// 导出行数。
+    /// </param>
+    /// <param name="label">
+    /// 状态栏标签。
+    /// </param>
+    /// <returns>
+    /// 导出任务。
+    /// </returns>
     private async Task ExportExcelAsync(
         string _,
         string defaultFileName,
@@ -737,13 +901,13 @@ public partial class TaktEcnImportViewModel : ObservableObject
             SuggestedFileName = defaultFileName,
             DefaultFileExtension = ".xlsx"
         };
-        picker.FileTypeChoices.Add("Excel 工作簿", [".xlsx"]);
+        picker.FileTypeChoices.Add(TaktDownloadName.ExcelWorkbook(), [".xlsx"]);
         InitializeWithWindow.Initialize(picker, TaktWindowHandleHelper.Hwnd);
 
         var file = await picker.PickSaveFileAsync();
-        if (file is null || string.IsNullOrWhiteSpace(file.Path))
+        if (file is null || TaktStringHelper.IsNullOrWhiteSpace(file.Path))
         {
-            SetStatus($"已取消导出{label}。");
+            SetStatus(TaktLocalizer.Fill("ui.text.exportcanceledlabel.message", ("label", TaktLocalizer.T(label))));
             return;
         }
 
@@ -753,21 +917,21 @@ public partial class TaktEcnImportViewModel : ObservableObject
             TaktMemoryGuard.EnsureFreeMemoryForRows(rowCount);
             IsBusy = true;
             export(file.Path);
-            SetStatus($"{label}导出成功");
+            SetStatus(TaktLocalizer.Fill("ui.text.labelexportsuccessful.success", ("label", TaktLocalizer.T(label))));
             await _dialogs.ShowInfoAsync(
-                "导出结果",
+                "ui.text.exportresults.message",
                 TaktDialogMessage.ExportSuccess(label, rowCount, file.Path));
         }
         catch (Exception ex) when (TaktMemoryGuard.IsResourceExhausted(ex))
         {
             TaktMemoryGuard.ReleasePressure();
-            SetStatus(TaktMemoryGuard.IsStackExhausted(ex) ? "堆栈耗尽" : "内存不足");
-            await _dialogs.ShowErrorAsync("导出失败", TaktMemoryGuard.UserMessageFor(ex));
+            SetStatus(TaktMemoryGuard.IsStackExhausted(ex) ? "ui.text.stackexhausted.message" : "ui.text.outofmemory.message");
+            await _dialogs.ShowErrorAsync("ui.text.exportfailed.error", TaktMemoryGuard.UserMessageFor(ex));
         }
         catch (Exception ex)
         {
-            SetStatus($"{label}导出失败");
-            await _dialogs.ShowErrorAsync("导出失败", ex.Message);
+            SetStatus(TaktLocalizer.Fill("ui.text.labelexportfailed.error", ("label", TaktLocalizer.T(label))));
+            await _dialogs.ShowErrorAsync("ui.text.exportfailed.error", ex.Message);
         }
         finally
         {
@@ -776,47 +940,47 @@ public partial class TaktEcnImportViewModel : ObservableObject
     }
 
     /// <summary>
-    /// 同步到设变 DB（PP_SapEcn / PP_SapEcnSub，不 InitDb）。
+    /// 同步到设变数据库（PP_SapEcn / PP_SapEcnSub，不 InitDb）。
     /// </summary>
+    /// <returns>
+    /// 同步任务。
+    /// </returns>
     [RelayCommand(CanExecute = nameof(CanSync))]
     private async Task SyncToChangeDbAsync()
     {
-        if (!_importSucceeded || _preview is null || _preview.Errors.Count > 0)
+        if (!_rbac.TryDemand(TaktPermCodes.ActionImportSync, out var denySync))
         {
-            await _dialogs.ShowErrorAsync("同步失败", "请先成功导入后再同步。");
+            await _dialogs.ShowErrorAsync("ui.text.insufficientpermissions.message", denySync);
             return;
         }
 
-        string connectionString;
-        try
+        if (!_importSucceeded || _preview is null || _preview.Errors.Count > 0)
         {
-            connectionString = Connection.BuildConnectionString();
-        }
-        catch (Exception ex)
-        {
-            await _dialogs.ShowErrorAsync("连接失败", ex.Message);
+            await _dialogs.ShowErrorAsync("ui.text.syncfailed.error", "ui.text.pleaseimportsuccessfullybeforesynchronizing.success");
             return;
         }
 
         var workMode = TaktDbWorkModeHelper.GetDisplayName(Connection.WorkMode);
         const string target = "PP_SapEcn / PP_SapEcnSub";
         var confirmed = await _dialogs.ConfirmAsync(
-            "确认同步到设变DB",
+            "ui.text.confirmsynchronizationtosettingdb.confirm",
             TaktDialogMessage.JoinSections(
-                "即将写入正式设变表，请确认目标无误。",
+                "ui.text.itwillbewrittenintotheofficialdesignchan7c36e5.message",
                 TaktDialogMessage.Section(
-                    "目标库",
-                    $"服务器：{Connection.Server}",
-                    $"数据库：{Connection.Database}",
-                    $"工作模式：{workMode}",
-                    "说明：同步不会执行 InitDb"),
-                TaktDialogMessage.Section("写入范围", $"表：{target}"),
-                "此操作会覆盖对应设变号的设变数据。"),
-            "确认同步",
-            "取消");
+                    "ui.text.targetlibrary.message",
+                    TaktLocalizer.Fill("ui.text.serverconnectionserver.message", ("Connection.Server", Connection.Server)),
+                    TaktLocalizer.Fill("ui.text.databaseconnectiondatabase.message", ("Connection.Database", Connection.Database)),
+                    TaktLocalizer.Fill("ui.text.workingmodeworkmode.message", ("workMode", TaktLocalizer.T(workMode))),
+                    "ui.text.descriptionsynchronizationwillnotexecuteinitdb.message"),
+                TaktDialogMessage.Section(
+                    "ui.text.writerange.message",
+                    TaktLocalizer.Fill("ui.text.tabletarget.message", ("target", target))),
+                "ui.text.thisoperationwilloverwritethesetchangedaad4ba8.message"),
+            "ui.text.confirmsynchronization.confirm",
+            "ui.text.cancel.label");
         if (!confirmed)
         {
-            SetStatus("已取消同步");
+            SetStatus("ui.text.synccanceled.message");
             return;
         }
 
@@ -831,25 +995,16 @@ public partial class TaktEcnImportViewModel : ObservableObject
         {
             TaktMemoryGuard.EnsureExecutionStack();
             IsBusy = true;
-            SetStatus("正在同步到设变DB...");
-            var result = await _sapSyncService.SyncAsync(_preview, connectionString);
+            SetStatus("ui.text.synchronizingtodb.status");
+            var result = await _sapSyncService.SyncAsync(_preview);
             sw.Stop();
             ReplaceExclusions(result.Exclusions);
-            var message = TaktDialogMessage.WriteResult(result, "同步完成");
-            _operLogService.Write(
-                "sync",
-                nameof(SyncToChangeDbAsync),
-                requestParam,
-                TaktEcnOperLogPayload.BuildResult(result),
-                string.Empty,
-                true,
-                (int)sw.ElapsedMilliseconds,
-                connectionString,
-                initDb: false);
+            var message = TaktDialogMessage.WriteResult(result, "ui.text.synchronizationcompleted.success");
+            _operLogService.Write("sync", nameof(SyncToChangeDbAsync), requestParam, TaktEcnOperLogPayload.BuildResult(result), string.Empty, true, (int)sw.ElapsedMilliseconds, true, false);
             // 同步完成后全量预览不再需要，立即释放以免长时驻留导致内存枯竭
             ClearHeavyState();
-            SetStatus("同步成功");
-            await _dialogs.ShowInfoAsync("同步结果", message);
+            SetStatus("ui.text.synchronizationsuccessful.success");
+            await _dialogs.ShowInfoAsync("ui.text.synchronizationresults.message", message);
         }
         catch (Exception ex) when (TaktMemoryGuard.IsResourceExhausted(ex))
         {
@@ -858,7 +1013,6 @@ public partial class TaktEcnImportViewModel : ObservableObject
                 "sync",
                 nameof(SyncToChangeDbAsync),
                 requestParam,
-                connectionString,
                 initDb: false,
                 (int)sw.ElapsedMilliseconds,
                 ex);
@@ -866,19 +1020,9 @@ public partial class TaktEcnImportViewModel : ObservableObject
         catch (Exception ex)
         {
             sw.Stop();
-            _operLogService.Write(
-                "sync",
-                nameof(SyncToChangeDbAsync),
-                requestParam,
-                TaktEcnOperLogPayload.BuildFailure(ex),
-                TaktEcnOperLogPayload.FormatErrorMsg(ex),
-                false,
-                (int)sw.ElapsedMilliseconds,
-                connectionString,
-                initDb: false,
-                exception: ex);
-            SetStatus("同步失败");
-            await _dialogs.ShowErrorAsync("同步失败", ex.Message);
+            _operLogService.Write("sync", nameof(SyncToChangeDbAsync), requestParam, TaktEcnOperLogPayload.BuildFailure(ex), TaktEcnOperLogPayload.FormatErrorMsg(ex), false, (int)sw.ElapsedMilliseconds, true, false, ex);
+            SetStatus("ui.text.syncfailed.error");
+            await _dialogs.ShowErrorAsync("ui.text.syncfailed.error", ex.Message);
         }
         finally
         {
@@ -886,3 +1030,4 @@ public partial class TaktEcnImportViewModel : ObservableObject
         }
     }
 }
+

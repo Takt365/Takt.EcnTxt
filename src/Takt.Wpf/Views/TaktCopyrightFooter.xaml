@@ -20,7 +20,7 @@
       <ColumnDefinition Width="Auto" />
     </Grid.ColumnDefinitions>
     <TextBlock
-        x:Name="CopyrightTextBlock"
+        x:Name="tbCopyright"
         Grid.Column="0"
         TextWrapping="NoWrap"
         TextTrimming="CharacterEllipsis"
@@ -30,7 +30,7 @@
         FontSize="12"
         VerticalAlignment="Center" />
     <TextBlock
-        x:Name="VersionTextBlock"
+        x:Name="tbVersion"
         Grid.Column="1"
         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
         FontSize="12"

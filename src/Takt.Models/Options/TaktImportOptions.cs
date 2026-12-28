@@ -33,25 +33,33 @@ public sealed class TaktImportOptions
     /// <summary>
     /// 单个 TXT（ec.txt / ec-sub.txt）最大字节数；超出拒绝读入。
     /// </summary>
-    /// <remarks>默认 512 MiB，以容纳约 100 万子表行。</remarks>
+    /// <remarks>
+    /// 默认 512 MiB，以容纳约 100 万子表行。
+    /// </remarks>
     public long MaxFileBytes { get; set; } = 512L * 1024 * 1024;
 
     /// <summary>
     /// ec.txt + ec-sub.txt 合计最大字节数；超出拒绝预览。
     /// </summary>
-    /// <remarks>默认 768 MiB。</remarks>
+    /// <remarks>
+    /// 默认 768 MiB。
+    /// </remarks>
     public long MaxTotalFileBytes { get; set; } = 768L * 1024 * 1024;
 
     /// <summary>
     /// 主表最大解析行数；超出中止。
     /// </summary>
-    /// <remarks>业务上限 100。</remarks>
+    /// <remarks>
+    /// 业务上限 100。
+    /// </remarks>
     public int MaxHeaderRows { get; set; } = 100;
 
     /// <summary>
     /// 子表最大解析行数；超出中止。
     /// </summary>
-    /// <remarks>业务上限 100 万（单设变可达约 18 万行）。</remarks>
+    /// <remarks>
+    /// 业务上限 100 万（单设变可达约 18 万行）。
+    /// </remarks>
     public int MaxLineRows { get; set; } = 1_000_000;
 
     /// <summary>

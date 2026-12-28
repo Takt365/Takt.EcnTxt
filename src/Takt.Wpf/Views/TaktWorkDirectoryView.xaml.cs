@@ -10,12 +10,15 @@
 // 免责声明：此软件使用 MIT License，作者不承担任何使用风险。
 // ========================================
 
+using Takt.Models.Helpers;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Takt.Wpf.Helpers;
+using Takt.Services.Interfaces.Auth;
+using Takt.Services.Interfaces.Biz;
 using Takt.Wpf.ViewModels;
 using WinRT.Interop;
 using Windows.Storage.Pickers;
+using Takt.Wpf.Services;
 
 namespace Takt.Wpf.Views;
 
@@ -24,6 +27,9 @@ namespace Takt.Wpf.Views;
 /// </summary>
 public sealed partial class TaktWorkDirectoryView : UserControl
 {
+    /// <summary>
+    /// 页面视图模型。
+    /// </summary>
     public TaktEcnImportViewModel ViewModel { get; private set; } = null!;
 
     public TaktWorkDirectoryView()
@@ -41,6 +47,8 @@ public sealed partial class TaktWorkDirectoryView : UserControl
     {
         if (ViewModel is null || !ViewModel.CanSwitchDirectory)
             return;
+        if (!ViewModel.CanSwitchWorkDirectory())
+            return;
 
         var picker = new FolderPicker
         {
@@ -51,7 +59,7 @@ public sealed partial class TaktWorkDirectoryView : UserControl
         InitializeWithWindow.Initialize(picker, TaktWindowHandleHelper.Hwnd);
 
         var folder = await picker.PickSingleFolderAsync();
-        if (folder is null || string.IsNullOrWhiteSpace(folder.Path))
+        if (folder is null || TaktStringHelper.IsNullOrWhiteSpace(folder.Path))
             return;
 
         if (!ViewModel.TryApplyWorkDirectory(folder.Path, out var error))
