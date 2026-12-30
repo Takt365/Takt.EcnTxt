@@ -50,7 +50,7 @@ public sealed class TaktEcnExclusionExcelService : ITaktEcnExclusionExcelService
         var text = localize ?? (static value => value);
         using var package = CreatePackage(filePath);
         var sheet = package.Workbook.Worksheets.Add(text("ui.text.exclusionlist.label"));
-        string[] exclusionHeaders = ["ui.text.category.message", "ui.text.source.message", "ui.text.sourcefilelinenumber.message", "ui.text.ecnno.label", "ui.text.reason.message", "ui.text.details.hint"];
+        string[] exclusionHeaders = ["ui.text.category.message", "ui.text.source.message", "ui.text.sourcefilelinenumber.message", "ui.text.Ecnno.label", "ui.text.reason.message", "ui.text.details.hint"];
         WriteHeaderRow(sheet, exclusionHeaders.Select(text).ToArray());
         for (var i = 0; i < exclusions.Count; i++)
         {

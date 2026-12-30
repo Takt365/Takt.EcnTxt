@@ -166,11 +166,11 @@ public sealed class TaktEcnImportService : ITaktEcnImportService
             _headerRepository.CommitTran();
             result.Messages.Add(
                 TaktUiRuntime.Fill(
-                    "ui.text.addresultheaderinsertedtothemaintableandb4c13b.message",
+                    "ui.text.addtotheheaderandupdate.message",
                     ("result.HeaderInserted", result.HeaderInserted.ToString()),
                     ("result.HeaderUpdated", result.HeaderUpdated.ToString())) +
                 TaktUiRuntime.Fill(
-                    "ui.text.subtableaddsresultlineinsertedupdatesreseaad0e.message",
+                    "ui.text.lineaddsupdatessoftdeletes.message",
                     ("result.LineInserted", result.LineInserted.ToString()),
                     ("result.LineUpdated", result.LineUpdated.ToString()),
                     ("result.LineDeleted", result.LineDeleted.ToString())) +
@@ -183,7 +183,7 @@ public sealed class TaktEcnImportService : ITaktEcnImportService
                 result.Messages.Add("ui.text.updatesettingnumber2.message" + string.Join(", ", result.HeaderUpdatedCodes));
             foreach (var change in result.HeaderChanges.Where(x => x.Action == "update"))
                 result.Messages.Add(TaktUiRuntime.Fill(
-                    "ui.text.setchangesourceeccodetochangethenumberof2a9d76.message",
+                    "ui.text.engineeringchangecolumnschanged2.message",
                     ("change.SourceEcCode", change.SourceEcCode),
                     ("change.ChangedFieldCount", change.ChangedFieldCount.ToString())));
             return result;

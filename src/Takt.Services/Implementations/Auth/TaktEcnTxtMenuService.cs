@@ -84,11 +84,11 @@ public sealed class TaktEcnTxtMenuService : ITaktEcnTxtMenuService
         ITaktDbContext dbContext,
         ITaktRbacService rbac)
     {
-        _ecnTxtMenuRepository = repository ?? throw new ArgumentNullException(nameof(repository));
+        _EcnTxtMenuRepository = repository ?? throw new ArgumentNullException(nameof(repository));
         _dbOptions = dbOptions ?? throw new ArgumentNullException(nameof(dbOptions));
         _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
         _rbac = rbac ?? throw new ArgumentNullException(nameof(rbac));
-        _repositories[typeof(TaktEcnTxtMenu)] = _ecnTxtMenuRepository;
+        _repositories[typeof(TaktEcnTxtMenu)] = _EcnTxtMenuRepository;
         _repositories[typeof(TaktEcnTxtUser)] = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
         _repositories[typeof(TaktEcnTxtRole)] = roleRepository ?? throw new ArgumentNullException(nameof(roleRepository));
         _repositories[typeof(TaktEcnTxtUserRole)] = userRoleRepository ?? throw new ArgumentNullException(nameof(userRoleRepository));
@@ -785,7 +785,7 @@ public sealed class TaktEcnTxtMenuService : ITaktEcnTxtMenuService
         if (!TaktRegexHelper.IsMenuCode(menuCode))
             throw new InvalidOperationException("ui.text.menucode.invalid");
         if (!TaktRegexHelper.IsPermCode(permission))
-            throw new InvalidOperationException("ui.text.thepermissioncodemustbealllowercaseandhaeec61d.message");
+            throw new InvalidOperationException("ui.text.thepermissioncodemustbealllowercaseandha.message");
         isEnabled = isEnabled == 0 ? 0 : 1;
 
         var db = _dbContext;
@@ -863,7 +863,7 @@ public sealed class TaktEcnTxtMenuService : ITaktEcnTxtMenuService
         if (!TaktRegexHelper.IsMenuName(menuName))
             throw new InvalidOperationException("ui.text.permname.invalid");
         if (!TaktRegexHelper.IsPermCode(permission))
-            throw new InvalidOperationException("ui.text.thepermissioncodemustbealllowercaseandhaeec61d.message");
+            throw new InvalidOperationException("ui.text.thepermissioncodemustbealllowercaseandha.message");
         isEnabled = isEnabled == 0 ? 0 : 1;
 
         var db = _dbContext;
@@ -959,7 +959,7 @@ public sealed class TaktEcnTxtMenuService : ITaktEcnTxtMenuService
         db.EnsurePermTables();
         var grant = LoadRows<TaktEcnTxtRoleMenu>(x => x.IsDeleted == 0 && x.Id == id)
             .FirstOrDefault()
-            ?? throw new InvalidOperationException("ui.text.rolepermissionsdonotexist.message");
+            ?? throw new InvalidOperationException("ui.text.rolePermsdonotexist.message");
         grant.IsDeleted = 1;
         grant.DeletedBy = TaktActor.Stamp(CurrentUser);
         grant.DeletedAt = DateTime.Now;
@@ -1190,13 +1190,13 @@ public sealed class TaktEcnTxtMenuService : ITaktEcnTxtMenuService
     private void FillGrantRoleNames(ITaktDbContext db, List<TaktEcnTxtRoleMenu> rows)
     {
         var names = LoadRoleNames(db);
-        var permissions = LoadRows<TaktEcnTxtMenu>(x => x.IsDeleted == 0)
+        var Perms = LoadRows<TaktEcnTxtMenu>(x => x.IsDeleted == 0)
             .GroupBy(x => x.MenuCode, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(x => x.Key, x => x.First().Permission, StringComparer.OrdinalIgnoreCase);
         foreach (var row in rows)
         {
             row.RoleName = names.TryGetValue(row.RoleCode, out var name) ? name : row.RoleCode;
-            row.Permission = permissions.TryGetValue(row.MenuCode, out var permission) ? permission : string.Empty;
+            row.Permission = Perms.TryGetValue(row.MenuCode, out var permission) ? permission : string.Empty;
         }
     }
 
@@ -1465,7 +1465,7 @@ public sealed class TaktEcnTxtMenuService : ITaktEcnTxtMenuService
     private int NextSort<TEntity>()
         where TEntity : class, new()
     {
-        var property = typeof(TEntity).GetProperty("SortOrder") ?? throw new InvalidOperationException(typeof(TEntity).Name + "ui.text.text6b3faf86.message");
+        var property = typeof(TEntity).GetProperty("SortOrder") ?? throw new InvalidOperationException(typeof(TEntity).Name + "ui.text.hasnosortorder.message");
         var max = LoadRows<TEntity>().Select(x => (int)property.GetValue(x)!).DefaultIfEmpty(0).Max();
         return TaktSortOrder.Next(max);
     }
@@ -1506,7 +1506,7 @@ public sealed class TaktEcnTxtMenuService : ITaktEcnTxtMenuService
     /// <summary>
     /// 通用实体仓储。
     /// </summary>
-    private readonly ITaktRepository<TaktEcnTxtMenu> _ecnTxtMenuRepository;
+    private readonly ITaktRepository<TaktEcnTxtMenu> _EcnTxtMenuRepository;
 
     /// <summary>
     /// 分页查询。
@@ -1521,7 +1521,7 @@ public sealed class TaktEcnTxtMenuService : ITaktEcnTxtMenuService
     {
         query ??= new TaktEcnTxtMenuQueryDto();
         var predicate = QueryExpression(query);
-        var (data, total) = await _ecnTxtMenuRepository.GetPagedAsync(query.PageIndex, query.PageSize, predicate).ConfigureAwait(false);
+        var (data, total) = await _EcnTxtMenuRepository.GetPagedAsync(query.PageIndex, query.PageSize, predicate).ConfigureAwait(false);
         var pageIndex = query.PageIndex < 1 ? 1 : query.PageIndex;
         var pageSize = query.PageSize;
         return new TaktPagedResult<TaktEcnTxtMenuDto>
@@ -1544,7 +1544,7 @@ public sealed class TaktEcnTxtMenuService : ITaktEcnTxtMenuService
     /// </returns>
     public async Task<TaktEcnTxtMenuDto?> GetEcnTxtMenuByIdAsync(long id)
     {
-        var entity = await _ecnTxtMenuRepository.GetByIdAsync(id).ConfigureAwait(false);
+        var entity = await _EcnTxtMenuRepository.GetByIdAsync(id).ConfigureAwait(false);
         return entity?.Adapt<TaktEcnTxtMenuDto>();
     }
 
@@ -1564,8 +1564,8 @@ public sealed class TaktEcnTxtMenuService : ITaktEcnTxtMenuService
             CreateCatalog(dto.MenuCode, dto.MenuName, dto.MenuType, dto.Permission, dto.ParentId, dto.IsEnabled);
             StoreBaseFields(x => string.Equals(x.MenuCode, (dto.MenuCode ?? string.Empty).Trim(), StringComparison.OrdinalIgnoreCase), dto.ExtField, dto.Remark);
             var code = (dto.MenuCode ?? string.Empty).Trim();
-            var entity = _ecnTxtMenuRepository.GetAllAsync().ConfigureAwait(false).GetAwaiter().GetResult().FirstOrDefault(x => string.Equals(x.MenuCode, code, StringComparison.OrdinalIgnoreCase))
-                ?? throw new InvalidOperationException("ui.text.text3d450816.message" + code);
+            var entity = _EcnTxtMenuRepository.GetAllAsync().ConfigureAwait(false).GetAwaiter().GetResult().FirstOrDefault(x => string.Equals(x.MenuCode, code, StringComparison.OrdinalIgnoreCase))
+                ?? throw new InvalidOperationException("ui.text.systemmenudoesnotexist.message" + code);
             return entity.Adapt<TaktEcnTxtMenuDto>();
         });
 
@@ -1584,7 +1584,7 @@ public sealed class TaktEcnTxtMenuService : ITaktEcnTxtMenuService
             TaktDtoValidator.EnsureValid(dto);
             SaveCatalog(dto.Id, dto.MenuName, dto.MenuType, dto.Permission, dto.ParentId, dto.IsEnabled);
             StoreBaseFields(x => x.Id == dto.Id, dto.ExtField, dto.Remark);
-            return (_ecnTxtMenuRepository.GetByIdAsync(dto.Id).GetAwaiter().GetResult())?.Adapt<TaktEcnTxtMenuDto>() ?? throw new InvalidOperationException("ui.text.permissiondoesnotexist.message");
+            return (_EcnTxtMenuRepository.GetByIdAsync(dto.Id).GetAwaiter().GetResult())?.Adapt<TaktEcnTxtMenuDto>() ?? throw new InvalidOperationException("ui.text.permissiondoesnotexist.message");
         });
 
     /// <summary>
@@ -1627,7 +1627,7 @@ public sealed class TaktEcnTxtMenuService : ITaktEcnTxtMenuService
         => Task.Run(() => TaktExcelHelper.ImportFile<TaktEcnTxtMenuImportDto>(fileStream, sheetName, TaktDtoValidator.EnsureValid,
             row =>
             {
-                var existing = _ecnTxtMenuRepository.GetAllAsync().ConfigureAwait(false).GetAwaiter().GetResult().FirstOrDefault(x => string.Equals(x.MenuCode, row.MenuCode?.Trim(), StringComparison.OrdinalIgnoreCase));
+                var existing = _EcnTxtMenuRepository.GetAllAsync().ConfigureAwait(false).GetAwaiter().GetResult().FirstOrDefault(x => string.Equals(x.MenuCode, row.MenuCode?.Trim(), StringComparison.OrdinalIgnoreCase));
                 if (existing is null)
                     CreateCatalog(row.MenuCode, row.MenuName, row.MenuType, row.Permission, row.ParentId, row.IsEnabled);
                 else
@@ -1653,7 +1653,7 @@ public sealed class TaktEcnTxtMenuService : ITaktEcnTxtMenuService
     public async Task<(string fileName, byte[] fileContent)> ExportEcnTxtMenuAsync(TaktEcnTxtMenuQueryDto? query = null, string? sheetName = null, string? fileName = null)
     {
         var predicate = QueryExpression(query);
-        var list = await _ecnTxtMenuRepository.GetListForExportAsync(predicate).ConfigureAwait(false);
+        var list = await _EcnTxtMenuRepository.GetListForExportAsync(predicate).ConfigureAwait(false);
         return TaktExcelHelper.BuildExport(list.Adapt<List<TaktEcnTxtMenuExportDto>>(), sheetName, fileName);
     }
     /// <summary>
@@ -1676,12 +1676,12 @@ public sealed class TaktEcnTxtMenuService : ITaktEcnTxtMenuService
         if (extField is null && remark is null)
             return;
 
-        var entity = _ecnTxtMenuRepository.GetListAsync(x => true, true).GetAwaiter().GetResult().FirstOrDefault(match);
+        var entity = _EcnTxtMenuRepository.GetListAsync(x => true, true).GetAwaiter().GetResult().FirstOrDefault(match);
         if (entity is null)
             return;
 
         entity.ApplyBaseFields(extField, remark);
-        _ecnTxtMenuRepository.UpdateAsync(entity).GetAwaiter().GetResult();
+        _EcnTxtMenuRepository.UpdateAsync(entity).GetAwaiter().GetResult();
     }
 
     /// <summary>

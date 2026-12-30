@@ -42,8 +42,8 @@ public sealed class TaktEcnSapSyncService : ITaktEcnSapSyncService
     private readonly TaktImportOptions _importOptions;
     private readonly TaktDbOptions _dbOptions;
     private readonly ITaktDbContext _dbContext;
-    private readonly ITaktRepository<TaktPpSapEcn> _ecnRepository;
-    private readonly ITaktRepository<TaktPpSapEcnSub> _ecnSubRepository;
+    private readonly ITaktRepository<TaktPpSapEcn> _EcnRepository;
+    private readonly ITaktRepository<TaktPpSapEcnSub> _EcnSubRepository;
 
     /// <summary>
     /// 构造函数。
@@ -60,10 +60,10 @@ public sealed class TaktEcnSapSyncService : ITaktEcnSapSyncService
     /// <param name="dbContext">
     /// 全局唯一数据上下文。
     /// </param>
-    /// <param name="ecnRepository">
+    /// <param name="EcnRepository">
     /// SAP 设变主表仓储。
     /// </param>
-    /// <param name="ecnSubRepository">
+    /// <param name="EcnSubRepository">
     /// SAP 设变子表仓储。
     /// </param>
     public TaktEcnSapSyncService(
@@ -71,15 +71,15 @@ public sealed class TaktEcnSapSyncService : ITaktEcnSapSyncService
         TaktImportOptions importOptions,
         TaktDbOptions dbOptions,
         ITaktDbContext dbContext,
-        ITaktRepository<TaktPpSapEcn> ecnRepository,
-        ITaktRepository<TaktPpSapEcnSub> ecnSubRepository)
+        ITaktRepository<TaktPpSapEcn> EcnRepository,
+        ITaktRepository<TaktPpSapEcnSub> EcnSubRepository)
     {
         _hostInfoService = hostInfoService;
         _importOptions = importOptions ?? throw new ArgumentNullException(nameof(importOptions));
         _dbOptions = dbOptions ?? throw new ArgumentNullException(nameof(dbOptions));
         _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
-        _ecnRepository = ecnRepository ?? throw new ArgumentNullException(nameof(ecnRepository));
-        _ecnSubRepository = ecnSubRepository ?? throw new ArgumentNullException(nameof(ecnSubRepository));
+        _EcnRepository = EcnRepository ?? throw new ArgumentNullException(nameof(EcnRepository));
+        _EcnSubRepository = EcnSubRepository ?? throw new ArgumentNullException(nameof(EcnSubRepository));
     }
 
     /// <summary>
@@ -124,7 +124,7 @@ public sealed class TaktEcnSapSyncService : ITaktEcnSapSyncService
         var host = _hostInfoService.GetCurrent();
         var operatorName = Truncate(host.UserDisplayName, 50) ?? string.Empty;
 
-        _ecnRepository.BeginTran();
+        _EcnRepository.BeginTran();
         try
         {
             var headerIndex = 0;
@@ -159,14 +159,14 @@ public sealed class TaktEcnSapSyncService : ITaktEcnSapSyncService
             }
 
             result.LineReplacements.AddRange(lineReplaceByCode.Values);
-            _ecnRepository.CommitTran();
+            _EcnRepository.CommitTran();
             result.Messages.Add(
                 TaktUiRuntime.Fill(
-                    "ui.text.synchronizethechangedbaddresultheaderins9f569d.message",
+                    "ui.text.synchronizetheengineeringchangedatabasea.message",
                     ("result.HeaderInserted", result.HeaderInserted.ToString()),
                     ("result.HeaderUpdated", result.HeaderUpdated.ToString())) +
                 TaktUiRuntime.Fill(
-                    "ui.text.subtableaddsresultlineinsertedupdatesreseaad0e.message",
+                    "ui.text.lineaddsupdatessoftdeletes.message",
                     ("result.LineInserted", result.LineInserted.ToString()),
                     ("result.LineUpdated", result.LineUpdated.ToString()),
                     ("result.LineDeleted", result.LineDeleted.ToString())) +
@@ -179,14 +179,14 @@ public sealed class TaktEcnSapSyncService : ITaktEcnSapSyncService
                 result.Messages.Add("ui.text.updatesettingnumber2.message" + string.Join(", ", result.HeaderUpdatedCodes));
             foreach (var change in result.HeaderChanges.Where(x => x.Action == "update"))
                 result.Messages.Add(TaktUiRuntime.Fill(
-                    "ui.text.setchangesourceeccodetochangethenumberof2a9d76.message",
+                    "ui.text.engineeringchangecolumnschanged2.message",
                     ("change.SourceEcCode", change.SourceEcCode),
                     ("change.ChangedFieldCount", change.ChangedFieldCount.ToString())));
             return result;
         }
         catch
         {
-            _ecnRepository.RollbackTran();
+            _EcnRepository.RollbackTran();
             throw;
         }
     }
@@ -213,7 +213,7 @@ public sealed class TaktEcnSapSyncService : ITaktEcnSapSyncService
             return;
 
         var codeList = syncedCodes.ToList();
-        var existingAll = await _ecnSubRepository.GetListAsync(x => codeList.Contains(x.D_SAP_ZPABD_S001!), true).ConfigureAwait(false);
+        var existingAll = await _EcnSubRepository.GetListAsync(x => codeList.Contains(x.D_SAP_ZPABD_S001!), true).ConfigureAwait(false);
 
         // EC → 业务键 → 行（优先未删）
         var byEc = new Dictionary<string, Dictionary<string, TaktPpSapEcnSub>>(StringComparer.OrdinalIgnoreCase);
@@ -268,14 +268,14 @@ public sealed class TaktEcnSapSyncService : ITaktEcnSapSyncService
         {
             if (inserts.Count > 0)
             {
-                await _ecnSubRepository.CreateRangeAsync(inserts).ConfigureAwait(false);
+                await _EcnSubRepository.CreateRangeAsync(inserts).ConfigureAwait(false);
                 result.LineInserted += inserts.Count;
                 inserts.Clear();
             }
 
             if (updates.Count > 0)
             {
-                await _ecnSubRepository.UpdateRangeAsync(updates).ConfigureAwait(false);
+                await _EcnSubRepository.UpdateRangeAsync(updates).ConfigureAwait(false);
                 result.LineUpdated += updates.Count;
                 updates.Clear();
             }
@@ -348,7 +348,7 @@ public sealed class TaktEcnSapSyncService : ITaktEcnSapSyncService
         for (var i = 0; i < orphans.Count; i += batchSize)
         {
             var chunk = orphans.Skip(i).Take(batchSize).ToList();
-            await _ecnSubRepository.UpdateRangeAsync(chunk).ConfigureAwait(false);
+            await _EcnSubRepository.UpdateRangeAsync(chunk).ConfigureAwait(false);
             result.LineDeleted += chunk.Count;
         }
     }
@@ -362,7 +362,7 @@ public sealed class TaktEcnSapSyncService : ITaktEcnSapSyncService
         string operatorName,
         TaktEcnImportResultDto result)
     {
-        var existing = (await _ecnRepository.GetListAsync(x => x.D_SAP_ZPABD_Z001 == row.SourceEcCode, true).ConfigureAwait(false))
+        var existing = (await _EcnRepository.GetListAsync(x => x.D_SAP_ZPABD_Z001 == row.SourceEcCode, true).ConfigureAwait(false))
             .OrderBy(x => x.IsDelete)
             .FirstOrDefault();
 
@@ -370,7 +370,7 @@ public sealed class TaktEcnSapSyncService : ITaktEcnSapSyncService
         {
             var entity = MapHeader(row, now, operatorName, isNew: true);
             TaktDtoValidator.EnsureEntityValid<TaktPpSapEcnImportDto>(entity);
-            await _ecnRepository.CreateAsync(entity).ConfigureAwait(false);
+            await _EcnRepository.CreateAsync(entity).ConfigureAwait(false);
             result.HeaderInserted++;
             result.HeaderInsertedCodes.Add(row.SourceEcCode);
             var insertFields = TaktEcnChangeLog.SapHeaderInsert(entity);
@@ -388,7 +388,7 @@ public sealed class TaktEcnSapSyncService : ITaktEcnSapSyncService
         ApplyHeader(existing, row, now, operatorName, isNew: false);
         existing.IsDelete = 0;
         TaktDtoValidator.EnsureEntityValid<TaktPpSapEcnImportDto>(existing);
-        await _ecnRepository.UpdateAsync(existing).ConfigureAwait(false);
+        await _EcnRepository.UpdateAsync(existing).ConfigureAwait(false);
         result.HeaderUpdated++;
         result.HeaderUpdatedCodes.Add(row.SourceEcCode);
         var fields = TaktEcnChangeLog.SapHeaderUpdate(oldSnapshot, existing);

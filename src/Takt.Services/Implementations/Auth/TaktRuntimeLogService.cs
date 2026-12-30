@@ -29,14 +29,14 @@ namespace Takt.Services.Implementations.Auth;
 /// 运行日志服务实现。
 /// </summary>
 /// <remarks>
-/// 对应 TaktRuntimeLogDtos。读取 AppContext.BaseDirectory/Logs 下 takt-ecntxt-*.log。
+/// 对应 TaktRuntimeLogDtos。读取 AppContext.BaseDirectory/Logs 下 takt-Ecntxt-*.log。
 /// </remarks>
 public sealed class TaktRuntimeLogService : ITaktRuntimeLogService
 {
     /// <summary>
     /// 运行日志文件匹配。
     /// </summary>
-    private const string LogPattern = "takt-ecntxt-*.log";
+    private const string LogPattern = "takt-Ecntxt-*.log";
 
     /// <summary>
     /// 运行日志行匹配。
@@ -120,7 +120,7 @@ public sealed class TaktRuntimeLogService : ITaktRuntimeLogService
                 {
                     fail++;
                     if (errors.Count < 20)
-                        errors.Add("ui.text.no.message" + lineNo + "ui.text.text4381c483.message");
+                        errors.Add("ui.text.no.message" + lineNo + "ui.text.rowsarenotinruntimelogformat.message");
                     continue;
                 }
 
@@ -136,7 +136,7 @@ public sealed class TaktRuntimeLogService : ITaktRuntimeLogService
                 {
                     fail++;
                     if (errors.Count < 20)
-                        errors.Add("ui.text.no.message" + lineNo + "ui.text.text25f1892c.message" + ex.Message);
+                        errors.Add("ui.text.no.message" + lineNo + "ui.text.rows.message" + ex.Message);
                     continue;
                 }
 
@@ -192,6 +192,9 @@ public sealed class TaktRuntimeLogService : ITaktRuntimeLogService
             for (var i = parsed.Count - 1; i >= 0; i--)
                 rows.Add(parsed[i]);
         }
+
+        for (var i = 0; i < rows.Count; i++)
+            rows[i].Id = i + 1;
 
         return rows;
     }

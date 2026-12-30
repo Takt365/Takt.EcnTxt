@@ -46,7 +46,7 @@ public static class TaktEcnExclusionAnalyzer
                     "ui.text.maintable.label",
                     header.SourceLineNo,
                     string.Empty,
-                    "ui.text.withoutachangenumberimportsynchronizatio8e4f85.empty",
+                    "ui.text.noengineeringchangenumberheaderimportsyn.empty",
                     SummarizeHeader(header)));
                 continue;
             }
@@ -74,7 +74,7 @@ public static class TaktEcnExclusionAnalyzer
                     "ui.text.maintable.label",
                     dup.SourceLineNo,
                     code,
-                    "ui.text.repeatthechangesigntoretainonlythefirsto36ad58.message",
+                    "ui.text.duplicateengineeringchangenumberonlythef.message",
                     SummarizeHeader(dup)));
             }
 
@@ -107,7 +107,7 @@ public static class TaktEcnExclusionAnalyzer
                     "ui.text.subtable.label",
                     line.SourceLineNo,
                     string.Empty,
-                    "ui.text.withoutachangenumberimportsynchronizatio206b97.empty",
+                    "ui.text.noengineeringchangenumberlineimportsynch.empty",
                     SummarizeLine(line)));
                 continue;
             }
@@ -143,7 +143,7 @@ public static class TaktEcnExclusionAnalyzer
                     line.SourceLineNo,
                     code,
                     TaktUiRuntime.Fill(
-                        "ui.text.themaintablesetvariablenumberresolutionf2a3573.error",
+                        "ui.text.failedtoparsetheheaderengineeringchangen.error",
                         ("headerReason", headerReason)),
                     SummarizeLine(line)));
                 continue;
@@ -154,7 +154,7 @@ public static class TaktEcnExclusionAnalyzer
                 "ui.text.subtable.label",
                 line.SourceLineNo,
                 code,
-                "ui.text.themaintablehasnosubtablesifthevariablen13c82c.message",
+                "ui.text.headerhaslinesbuttheengineeringchangenum.message",
                 SummarizeLine(line)));
         }
 
@@ -168,7 +168,7 @@ public static class TaktEcnExclusionAnalyzer
                 "ui.text.maintable.label",
                 header.SourceLineNo,
                 NormalizeEcCode(header.SourceEcCode),
-                "ui.text.themaintablehassubtablesbutnosubtablesthafdbbd.message",
+                "ui.text.theheaderhaslinesbutnolinestherearenocor.message",
                 SummarizeHeader(header)));
         }
 
@@ -232,14 +232,14 @@ public static class TaktEcnExclusionAnalyzer
 
     private static string SummarizeHeader(TaktEcnHeaderPreviewDto row)
         => TaktUiRuntime.Fill(
-            "ui.text.modelrowsourcemodeltitlerowsourcetitlest92a67e.message",
+            "ui.text.modeltitlestatus.message",
             ("row.SourceModel", row.SourceModel),
             ("row.SourceTitle", row.SourceTitle),
             ("row.SourceStatus", row.SourceStatus));
 
     private static string SummarizeLine(TaktEcnLinePreviewDto row)
         => TaktUiRuntime.Fill(
-            "ui.text.completedproductrowsourcerootmaterialcod90110d.success",
+            "ui.text.completedproductparentoldproductnewprodu.success",
             ("row.SourceRootMaterialCode", row.SourceRootMaterialCode),
             ("row.SourceParentMaterialCode", row.SourceParentMaterialCode),
             ("row.SourceOldMaterialCode", row.SourceOldMaterialCode),

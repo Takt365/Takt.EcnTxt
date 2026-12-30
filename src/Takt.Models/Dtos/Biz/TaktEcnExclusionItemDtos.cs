@@ -44,6 +44,15 @@ public enum TaktEcnExclusionKind
 public sealed class TaktEcnExclusionItemDto
 {
     /// <summary>
+    /// 主键 Id。
+    /// </summary>
+    /// <remarks>
+    /// 列表主键。
+    /// </remarks>
+    public long Id { get; set; } = 0;
+
+
+    /// <summary>
     /// 排除类别。
     /// </summary>
     public TaktEcnExclusionKind Kind { get; set; }

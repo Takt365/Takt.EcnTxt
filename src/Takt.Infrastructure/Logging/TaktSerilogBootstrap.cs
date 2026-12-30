@@ -41,7 +41,7 @@ public static class TaktSerilogBootstrap
             .WriteTo.Console(new TaktSanitizingLogFormatter("[{Timestamp:yyyy-MM-dd HH:mm:ss.fff} {Level:u3}] {Message:lj}{NewLine}{Exception}"))
             .WriteTo.File(
                 new TaktSanitizingLogFormatter("{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {Message:lj}{NewLine}{Exception}"),
-                path: Path.Combine(logsDir, "takt-ecntxt-.log"),
+                path: Path.Combine(logsDir, "takt-Ecntxt-.log"),
                 rollingInterval: RollingInterval.Day,
                 retainedFileCountLimit: 30,
                 shared: true)

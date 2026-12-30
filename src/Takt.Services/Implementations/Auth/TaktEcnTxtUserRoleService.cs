@@ -36,7 +36,7 @@ namespace Takt.Services.Implementations.Auth;
 /// </remarks>
 public sealed class TaktEcnTxtUserRoleService : ITaktEcnTxtUserRoleService
 {
-    private readonly ITaktRepository<TaktEcnTxtUserRole> _ecnTxtUserRoleRepository;
+    private readonly ITaktRepository<TaktEcnTxtUserRole> _EcnTxtUserRoleRepository;
     private readonly TaktEcnTxtMenuService _perm;
 
     /// <summary>
@@ -51,7 +51,7 @@ public sealed class TaktEcnTxtUserRoleService : ITaktEcnTxtUserRoleService
     public TaktEcnTxtUserRoleService(ITaktRepository<TaktEcnTxtUserRole> repository, TaktEcnTxtMenuService perm)
     {
         _perm = perm ?? throw new ArgumentNullException(nameof(perm));
-        _ecnTxtUserRoleRepository = repository ?? throw new ArgumentNullException(nameof(repository));
+        _EcnTxtUserRoleRepository = repository ?? throw new ArgumentNullException(nameof(repository));
     }
 
     /// <summary>
@@ -67,7 +67,7 @@ public sealed class TaktEcnTxtUserRoleService : ITaktEcnTxtUserRoleService
     {
         query ??= new TaktEcnTxtUserRoleQueryDto();
         var predicate = QueryExpression(query);
-        var (data, total) = await _ecnTxtUserRoleRepository.GetPagedAsync(query.PageIndex, query.PageSize, predicate).ConfigureAwait(false);
+        var (data, total) = await _EcnTxtUserRoleRepository.GetPagedAsync(query.PageIndex, query.PageSize, predicate).ConfigureAwait(false);
         _perm.FillRoleNames(data);
         var pageIndex = query.PageIndex < 1 ? 1 : query.PageIndex;
         var pageSize = query.PageSize;
@@ -91,7 +91,7 @@ public sealed class TaktEcnTxtUserRoleService : ITaktEcnTxtUserRoleService
     /// </returns>
     public async Task<TaktEcnTxtUserRoleDto?> GetEcnTxtUserRoleByIdAsync(long id)
     {
-        var entity = await _ecnTxtUserRoleRepository.GetByIdAsync(id).ConfigureAwait(false);
+        var entity = await _EcnTxtUserRoleRepository.GetByIdAsync(id).ConfigureAwait(false);
         return entity?.Adapt<TaktEcnTxtUserRoleDto>();
     }
 
@@ -193,7 +193,7 @@ public sealed class TaktEcnTxtUserRoleService : ITaktEcnTxtUserRoleService
     public async Task<(string fileName, byte[] fileContent)> ExportEcnTxtUserRoleAsync(TaktEcnTxtUserRoleQueryDto? query = null, string? sheetName = null, string? fileName = null)
     {
         var predicate = QueryExpression(query);
-        var list = await _ecnTxtUserRoleRepository.GetListForExportAsync(predicate).ConfigureAwait(false);
+        var list = await _EcnTxtUserRoleRepository.GetListForExportAsync(predicate).ConfigureAwait(false);
         return TaktExcelHelper.BuildExport(list.Adapt<List<TaktEcnTxtUserRoleExportDto>>(), sheetName, fileName);
     }
 
@@ -243,7 +243,7 @@ public sealed class TaktEcnTxtUserRoleService : ITaktEcnTxtUserRoleService
     {
         var name = (userName ?? string.Empty).Trim();
         var code = (roleCode ?? string.Empty).Trim();
-        var entity = _perm.FillRoleNames(_ecnTxtUserRoleRepository.GetAllAsync().ConfigureAwait(false).GetAwaiter().GetResult()).FirstOrDefault(x =>
+        var entity = _perm.FillRoleNames(_EcnTxtUserRoleRepository.GetAllAsync().ConfigureAwait(false).GetAwaiter().GetResult()).FirstOrDefault(x =>
                 string.Equals(x.UserCode, name, StringComparison.OrdinalIgnoreCase)
                 && string.Equals(x.RoleCode, code, StringComparison.OrdinalIgnoreCase))
             ?? throw new InvalidOperationException("ui.text.userroledoesnotexist.message");
@@ -270,12 +270,12 @@ public sealed class TaktEcnTxtUserRoleService : ITaktEcnTxtUserRoleService
         if (extField is null && remark is null)
             return;
 
-        var entity = _ecnTxtUserRoleRepository.GetListAsync(x => true, true).GetAwaiter().GetResult().FirstOrDefault(match);
+        var entity = _EcnTxtUserRoleRepository.GetListAsync(x => true, true).GetAwaiter().GetResult().FirstOrDefault(match);
         if (entity is null)
             return;
 
         entity.ApplyBaseFields(extField, remark);
-        _ecnTxtUserRoleRepository.UpdateAsync(entity).GetAwaiter().GetResult();
+        _EcnTxtUserRoleRepository.UpdateAsync(entity).GetAwaiter().GetResult();
     }
 
     /// <summary>

@@ -27,16 +27,16 @@ public sealed class TaktSourceEcLineCreateValidator : AbstractValidator<TaktSour
     public TaktSourceEcLineCreateValidator()
     {
         RuleFor(x => x.ExtField)
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text699d4768.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.extrafieldcontainsspecialcharacterspleas.invalid");
         RuleFor(x => x.Remark)
             .MaximumLength(500).WithMessage("ui.text.n5002.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text6a66a379.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.remarkcontainsspecialcharacterspleaserev.invalid");
         RuleFor(x => x.SourceEcCode)
-            .NotEmpty().WithMessage("ui.text.text22ccecde.required")
+            .NotEmpty().WithMessage("ui.text.Ecnnumbercannotbeempty.required")
             .MaximumLength(6).WithMessage("ui.text.n6.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.ecnnumbercontainsspecialcharacterspl.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.Ecnnumbercontainsspecialcharacterspl.invalid");
         RuleFor(x => x.SourceRootMaterialCode)
-            .NotEmpty().WithMessage("ui.text.text4b733319.required")
+            .NotEmpty().WithMessage("ui.text.finishedgoodscannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n208.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.finishedproductcontainsspecialcharac.invalid");
         RuleFor(x => x.SourceParentMaterialCode)
@@ -99,16 +99,16 @@ public sealed class TaktSourceEcLineUpdateValidator : AbstractValidator<TaktSour
     public TaktSourceEcLineUpdateValidator()
     {
         RuleFor(x => x.ExtField)
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text699d4768.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.extrafieldcontainsspecialcharacterspleas.invalid");
         RuleFor(x => x.Remark)
             .MaximumLength(500).WithMessage("ui.text.n5002.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text6a66a379.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.remarkcontainsspecialcharacterspleaserev.invalid");
         RuleFor(x => x.SourceEcCode)
-            .NotEmpty().WithMessage("ui.text.text22ccecde.required")
+            .NotEmpty().WithMessage("ui.text.Ecnnumbercannotbeempty.required")
             .MaximumLength(6).WithMessage("ui.text.n6.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.ecnnumbercontainsspecialcharacterspl.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.Ecnnumbercontainsspecialcharacterspl.invalid");
         RuleFor(x => x.SourceRootMaterialCode)
-            .NotEmpty().WithMessage("ui.text.text4b733319.required")
+            .NotEmpty().WithMessage("ui.text.finishedgoodscannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n208.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.finishedproductcontainsspecialcharac.invalid");
         RuleFor(x => x.SourceParentMaterialCode)
@@ -173,16 +173,16 @@ public sealed class TaktSourceEcLineImportValidator : AbstractValidator<TaktSour
     public TaktSourceEcLineImportValidator()
     {
         RuleFor(x => x.ExtField)
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text699d4768.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.extrafieldcontainsspecialcharacterspleas.invalid");
         RuleFor(x => x.Remark)
             .MaximumLength(500).WithMessage("ui.text.n5002.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.text6a66a379.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.remarkcontainsspecialcharacterspleaserev.invalid");
         RuleFor(x => x.SourceEcCode)
-            .NotEmpty().WithMessage("ui.text.text22ccecde.required")
+            .NotEmpty().WithMessage("ui.text.Ecnnumbercannotbeempty.required")
             .MaximumLength(6).WithMessage("ui.text.n6.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.ecnnumbercontainsspecialcharacterspl.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.Ecnnumbercontainsspecialcharacterspl.invalid");
         RuleFor(x => x.SourceRootMaterialCode)
-            .NotEmpty().WithMessage("ui.text.text4b733319.required")
+            .NotEmpty().WithMessage("ui.text.finishedgoodscannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n208.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.finishedproductcontainsspecialcharac.invalid");
         RuleFor(x => x.SourceParentMaterialCode)

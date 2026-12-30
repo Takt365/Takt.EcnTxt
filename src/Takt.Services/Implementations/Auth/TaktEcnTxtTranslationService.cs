@@ -41,7 +41,7 @@ namespace Takt.Services.Implementations.Auth;
 /// </remarks>
 public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
 {
-    private readonly ITaktEcnTxtLanguageService _language;
+    private readonly ITaktEcnTxtCultureService _culture;
     private readonly TaktDbOptions _dbOptions;
     private readonly ITaktDbContext _dbContext;
     private readonly object _gate = new();
@@ -56,7 +56,7 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     /// <param name="repository">
     /// 通用实体仓储。
     /// </param>
-    /// <param name="language">
+    /// <param name="culture">
     /// 语言服务。
     /// </param>
     /// <param name="dbOptions">
@@ -65,10 +65,10 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     /// <param name="dbContext">
     /// 全局唯一数据上下文。
     /// </param>
-    public TaktEcnTxtTranslationService(ITaktRepository<TaktEcnTxtTranslation> repository, ITaktEcnTxtLanguageService language, TaktDbOptions dbOptions, ITaktDbContext dbContext)
+    public TaktEcnTxtTranslationService(ITaktRepository<TaktEcnTxtTranslation> repository, ITaktEcnTxtCultureService culture, TaktDbOptions dbOptions, ITaktDbContext dbContext)
     {
-        _ecnTxtTranslationRepository = repository ?? throw new ArgumentNullException(nameof(repository));
-        _language = language ?? throw new ArgumentNullException(nameof(language));
+        _EcnTxtTranslationRepository = repository ?? throw new ArgumentNullException(nameof(repository));
+        _culture = culture ?? throw new ArgumentNullException(nameof(culture));
         _dbOptions = dbOptions ?? throw new ArgumentNullException(nameof(dbOptions));
         _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
         PrepareLocalCatalog();
@@ -92,13 +92,21 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
         var rows = TaktTranslationSeed.Rows().ToList();
         var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         foreach (var row in rows)
-            map[row.LanguageCode + "\n" + row.TransKey] = row.TransValue;
+            map[row.CultureCode + "\n" + row.TransKey] = row.TransValue;
         lock (_gate)
         {
             _rows = rows;
             _map = map;
         }
     }
+
+    /// <summary>
+    /// 翻译表是否已在登录后装入。
+    /// </summary>
+    /// <remarks>
+    /// EnsureAndLoad 成功进入后为 true。登录前为 false，界面读取登录前资源文件。
+    /// </remarks>
+    public bool IsDatabaseLoaded => _databaseLoaded;
 
     /// <summary>
     /// 建表并加载翻译缓存。
@@ -113,8 +121,8 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
         try
         {
             var db = _dbContext;
-            db.EnsureLanguageTables();
-            var rows = _ecnTxtTranslationRepository.GetListAsync(x => x.IsDeleted == 0, x => x.SortOrder, false).GetAwaiter().GetResult();
+            db.EnsureCultureTables();
+            var rows = _EcnTxtTranslationRepository.GetListAsync(x => x.IsDeleted == 0, x => x.SortOrder, false).GetAwaiter().GetResult();
             var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             var merged = new List<TaktEcnTxtTranslation>();
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -122,14 +130,14 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
             var zhSeed = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             foreach (var seed in seedRows)
             {
-                map[seed.LanguageCode + "\n" + seed.TransKey] = seed.TransValue;
-                if (string.Equals(seed.LanguageCode, TaktEcnTxtLanguageService.FallbackTextLanguage, StringComparison.OrdinalIgnoreCase))
+                map[seed.CultureCode + "\n" + seed.TransKey] = seed.TransValue;
+                if (string.Equals(seed.CultureCode, TaktEcnTxtCultureService.SourceTextCulture, StringComparison.OrdinalIgnoreCase))
                     zhSeed[seed.TransKey] = seed.TransValue;
             }
 
             foreach (var row in rows)
             {
-                var key = row.LanguageCode + "\n" + row.TransKey;
+                var key = row.CultureCode + "\n" + row.TransKey;
                 if (ShouldUseDatabaseValue(row, zhSeed))
                     map[key] = row.TransValue;
                 if (seen.Add(key))
@@ -138,7 +146,7 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
 
             foreach (var seed in seedRows)
             {
-                var key = seed.LanguageCode + "\n" + seed.TransKey;
+                var key = seed.CultureCode + "\n" + seed.TransKey;
                 if (seen.Add(key))
                     merged.Add(seed);
             }
@@ -169,12 +177,12 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     /// 翻译值或 fallback。
     /// </returns>
     public string GetText(string transKey, string fallback)
-        => GetText(_language.CurrentLanguage, transKey, fallback);
+        => GetText(_culture.CurrentCulture, transKey, fallback);
 
     /// <summary>
     /// 按指定语言取文案。
     /// </summary>
-    /// <param name="languageCode">
+    /// <param name="cultureCode">
     /// 语言代码。
     /// </param>
     /// <param name="transKey">
@@ -189,29 +197,29 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     /// <remarks>
     /// 先取指定语言的库值与种子。该语言没有而英文有时退回英文，全部没有则退回翻译键。
     /// </remarks>
-    public string GetText(string languageCode, string transKey, string fallback)
+    public string GetText(string cultureCode, string transKey, string fallback)
     {
         if (TaktStringHelper.IsNullOrWhiteSpace(transKey))
             return fallback;
         transKey = transKey.Trim();
-        var code = TaktStringHelper.IsNullOrWhiteSpace(languageCode)
-            ? _language.CurrentLanguage
-            : languageCode.Trim();
+        var code = TaktStringHelper.IsNullOrWhiteSpace(cultureCode)
+            ? _culture.CurrentCulture
+            : cultureCode.Trim();
         if (TaktStringHelper.IsNullOrWhiteSpace(code))
-            code = TaktEcnTxtLanguageService.DefaultLanguage;
+            code = TaktEcnTxtCultureService.DefaultCulture;
 
-        if (TryGetLanguageText(code, transKey, out var current))
+        if (TryGetCultureText(code, transKey, out var current))
             return current;
 
         var seed = TaktTranslationSeed.Text(code, transKey);
         if (IsResolvedTranslation(seed, transKey))
             return seed;
 
-        if (!string.Equals(code, TaktEcnTxtLanguageService.DefaultLanguage, StringComparison.OrdinalIgnoreCase))
+        if (!string.Equals(code, TaktEcnTxtCultureService.DefaultCulture, StringComparison.OrdinalIgnoreCase))
         {
-            if (TryGetLanguageText(TaktEcnTxtLanguageService.DefaultLanguage, transKey, out var english))
+            if (TryGetCultureText(TaktEcnTxtCultureService.DefaultCulture, transKey, out var english))
                 return english;
-            var englishSeed = TaktTranslationSeed.Text(TaktEcnTxtLanguageService.DefaultLanguage, transKey);
+            var englishSeed = TaktTranslationSeed.Text(TaktEcnTxtCultureService.DefaultCulture, transKey);
             if (IsResolvedTranslation(englishSeed, transKey))
                 return englishSeed;
         }
@@ -222,7 +230,7 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     /// <summary>
     /// 按语言代码取已装入的译文。
     /// </summary>
-    /// <param name="languageCode">
+    /// <param name="cultureCode">
     /// 语言代码。
     /// </param>
     /// <param name="transKey">
@@ -234,11 +242,11 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     /// <returns>
     /// 该语言存在可用译文时为 true。
     /// </returns>
-    private bool TryGetLanguageText(string languageCode, string transKey, out string value)
+    private bool TryGetCultureText(string cultureCode, string transKey, out string value)
     {
         lock (_gate)
         {
-            if (_map.TryGetValue(languageCode + "\n" + transKey, out var found)
+            if (_map.TryGetValue(cultureCode + "\n" + transKey, out var found)
                 && IsResolvedTranslation(found, transKey))
             {
                 value = found;
@@ -251,22 +259,22 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     }
 
     /// <summary>
-    /// 翻译列表。languageCode 为空时返回全部。
+    /// 翻译列表。cultureCode 为空时返回全部。
     /// </summary>
-    /// <param name="languageCode">
+    /// <param name="cultureCode">
     /// 语言代码；空则返回全部。
     /// </param>
     /// <returns>
     /// 翻译行。
     /// </returns>
-    private IReadOnlyList<TaktEcnTxtTranslationDto> ListTranslations(string? languageCode)
+    private IReadOnlyList<TaktEcnTxtTranslationDto> ListTranslations(string? cultureCode)
     {
         lock (_gate)
         {
-            if (TaktStringHelper.IsNullOrWhiteSpace(languageCode))
+            if (TaktStringHelper.IsNullOrWhiteSpace(cultureCode))
                 return _rows.Adapt<List<TaktEcnTxtTranslationDto>>();
-            var code = languageCode.Trim();
-            return _rows.Where(x => string.Equals(x.LanguageCode, code, StringComparison.OrdinalIgnoreCase)).Adapt<List<TaktEcnTxtTranslationDto>>();
+            var code = cultureCode.Trim();
+            return _rows.Where(x => string.Equals(x.CultureCode, code, StringComparison.OrdinalIgnoreCase)).Adapt<List<TaktEcnTxtTranslationDto>>();
         }
     }
 
@@ -278,26 +286,26 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     /// </param>
     private void SaveTranslation(TaktEcnTxtTranslationDto translation)
     {
-        var code = translation.LanguageCode.Trim();
+        var code = translation.CultureCode.Trim();
         var key = translation.TransKey.Trim();
         if (code.Length == 0 || key.Length == 0)
-            throw new InvalidOperationException("ui.text.languagecodeandtranslationkeycannotbeempty.required");
-        if (!TaktRegexHelper.IsLanguageCode(code))
-            throw new InvalidOperationException("ui.text.languagecode.invalid");
+            throw new InvalidOperationException("ui.text.culturecodeandtranslationkeycannotbeempty.required");
+        if (!TaktRegexHelper.IsCultureCode(code))
+            throw new InvalidOperationException("ui.text.culturecode.invalid");
         if (!TaktTransKey.IsValid(key))
-            throw new InvalidOperationException("ui.text.text2b9a201b.message");
+            throw new InvalidOperationException("ui.text.translationkeymustbelowercaseenglishwith.message");
         if (!TaktRegexHelper.IsTransValue(translation.TransValue))
             throw new InvalidOperationException("ui.text.transvalue.invalid");
 
         var db = _dbContext;
-        db.EnsureLanguageTables();
-        var existing = _ecnTxtTranslationRepository.GetListAsync(x => x.LanguageCode == code && x.TransKey == key, true).GetAwaiter().GetResult().FirstOrDefault();
-        var currentMax = _ecnTxtTranslationRepository.GetMaxIntAsync(x => true, x => x.SortOrder, true).GetAwaiter().GetResult();
+        db.EnsureCultureTables();
+        var existing = _EcnTxtTranslationRepository.GetListAsync(x => x.CultureCode == code && x.TransKey == key, true).GetAwaiter().GetResult().FirstOrDefault();
+        var currentMax = _EcnTxtTranslationRepository.GetMaxIntAsync(x => true, x => x.SortOrder, true).GetAwaiter().GetResult();
         if (existing is null)
         {
-            _ecnTxtTranslationRepository.CreateAsync(new TaktEcnTxtTranslation
+            _EcnTxtTranslationRepository.CreateAsync(new TaktEcnTxtTranslation
             {
-                LanguageCode = code,
+                CultureCode = code,
                 TransKey = key,
                 TransValue = translation.TransValue ?? string.Empty,
                 Module = TaktStringHelper.IsNullOrWhiteSpace(translation.Module) ? "Frontend" : translation.Module.Trim(),
@@ -320,7 +328,7 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
             existing.ApplyBaseFields(translation.ExtField, translation.Remark);
             existing.UpdatedBy = TaktActor.Stamp(_currentUser);
             existing.UpdatedAt = DateTime.Now;
-            _ecnTxtTranslationRepository.UpdateAsync(existing).GetAwaiter().GetResult();
+            _EcnTxtTranslationRepository.UpdateAsync(existing).GetAwaiter().GetResult();
         }
 
         EnsureAndLoad(_currentUser);
@@ -338,8 +346,8 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
             return ListTranslations(null);
 
         var db = _dbContext;
-        db.EnsureLanguageTables();
-        return _ecnTxtTranslationRepository.GetListAsync(x => x.IsDeleted == 0, x => x.SortOrder, false).GetAwaiter().GetResult()
+        db.EnsureCultureTables();
+        return _EcnTxtTranslationRepository.GetListAsync(x => x.IsDeleted == 0, x => x.SortOrder, false).GetAwaiter().GetResult()
             .Select(item => item.Adapt<TaktEcnTxtTranslationDto>())
             .ToList();
     }
@@ -347,32 +355,32 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     /// <summary>
     /// 软删除一条翻译。
     /// </summary>
-    /// <param name="languageCode">
+    /// <param name="cultureCode">
     /// 语言代码。
     /// </param>
     /// <param name="transKey">
     /// 翻译键。
     /// </param>
-    private void DeleteTranslation(string languageCode, string transKey)
+    private void DeleteTranslation(string cultureCode, string transKey)
     {
-        var code = languageCode.Trim();
+        var code = cultureCode.Trim();
         var key = transKey.Trim();
         if (code.Length == 0 || key.Length == 0)
-            throw new InvalidOperationException("ui.text.languagecodeandtranslationkeycannotbeempty.required");
-        if (!TaktRegexHelper.IsLanguageCode(code))
-            throw new InvalidOperationException("ui.text.languagecode.invalid");
+            throw new InvalidOperationException("ui.text.culturecodeandtranslationkeycannotbeempty.required");
+        if (!TaktRegexHelper.IsCultureCode(code))
+            throw new InvalidOperationException("ui.text.culturecode.invalid");
 
         var db = _dbContext;
-        db.EnsureLanguageTables();
-        var existing = _ecnTxtTranslationRepository.FirstAsync(x => x.IsDeleted == 0 && x.LanguageCode == code && x.TransKey == key).GetAwaiter().GetResult()
-            ?? throw new InvalidOperationException("ui.text.text3b65157.message" + code + " / " + key);
+        db.EnsureCultureTables();
+        var existing = _EcnTxtTranslationRepository.FirstAsync(x => x.IsDeleted == 0 && x.CultureCode == code && x.TransKey == key).GetAwaiter().GetResult()
+            ?? throw new InvalidOperationException("ui.text.translationdoesnotexist.message" + code + " / " + key);
 
         existing.IsDeleted = 1;
         existing.DeletedBy = TaktActor.Stamp(_currentUser);
         existing.DeletedAt = DateTime.Now;
         existing.UpdatedBy = existing.DeletedBy;
         existing.UpdatedAt = existing.DeletedAt;
-        _ecnTxtTranslationRepository.UpdateAsync(existing).GetAwaiter().GetResult();
+        _EcnTxtTranslationRepository.UpdateAsync(existing).GetAwaiter().GetResult();
         EnsureAndLoad(_currentUser);
     }
 
@@ -400,11 +408,11 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
         if (string.Equals(row.TransValue, row.TransKey, StringComparison.Ordinal)
             || row.TransValue.Contains("ui.text.", StringComparison.Ordinal))
             return false;
-        if (string.Equals(row.LanguageCode, TaktEcnTxtLanguageService.FallbackTextLanguage, StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(row.CultureCode, TaktEcnTxtCultureService.SourceTextCulture, StringComparison.OrdinalIgnoreCase))
             return true;
         if (zhSeed.TryGetValue(row.TransKey, out var zh) && string.Equals(row.TransValue, zh, StringComparison.Ordinal))
             return false;
-        if (IsForbiddenEnglishMix(row.LanguageCode, row.TransValue))
+        if (IsForbiddenEnglishMix(row.CultureCode, row.TransValue))
             return false;
         return true;
     }
@@ -412,7 +420,7 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     /// <summary>
     /// 判断英文界面是否夹了中文或日文。
     /// </summary>
-    /// <param name="languageCode">
+    /// <param name="cultureCode">
     /// 语言代码。
     /// </param>
     /// <param name="value">
@@ -424,9 +432,9 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     /// <remarks>
     /// 默认语言是 en-US。中文、日文界面允许夹英文。
     /// </remarks>
-    private static bool IsForbiddenEnglishMix(string languageCode, string? value)
+    private static bool IsForbiddenEnglishMix(string cultureCode, string? value)
     {
-        if (!string.Equals(languageCode, TaktEcnTxtLanguageService.DefaultLanguage, StringComparison.OrdinalIgnoreCase)
+        if (!string.Equals(cultureCode, TaktEcnTxtCultureService.DefaultCulture, StringComparison.OrdinalIgnoreCase)
             || TaktStringHelper.IsNullOrWhiteSpace(value))
             return false;
 
@@ -459,7 +467,7 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     /// <summary>
     /// 通用实体仓储。
     /// </summary>
-    private readonly ITaktRepository<TaktEcnTxtTranslation> _ecnTxtTranslationRepository;
+    private readonly ITaktRepository<TaktEcnTxtTranslation> _EcnTxtTranslationRepository;
 
     /// <summary>
     /// 分页查询。
@@ -494,7 +502,7 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
             }
             query ??= new TaktEcnTxtTranslationQueryDto();
             var dbPredicate = QueryExpression(query);
-            var (dbData, dbTotal) = _ecnTxtTranslationRepository.GetPagedAsync(query.PageIndex, query.PageSize, dbPredicate).GetAwaiter().GetResult();
+            var (dbData, dbTotal) = _EcnTxtTranslationRepository.GetPagedAsync(query.PageIndex, query.PageSize, dbPredicate).GetAwaiter().GetResult();
             var dbPageIndex = query.PageIndex < 1 ? 1 : query.PageIndex;
             var dbPageSize = query.PageSize;
             return new TaktPagedResult<TaktEcnTxtTranslationDto>
@@ -517,7 +525,7 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     /// </returns>
     public async Task<TaktEcnTxtTranslationDto?> GetEcnTxtTranslationByIdAsync(long id)
     {
-        var entity = await _ecnTxtTranslationRepository.GetByIdAsync(id).ConfigureAwait(false);
+        var entity = await _EcnTxtTranslationRepository.GetByIdAsync(id).ConfigureAwait(false);
         return entity?.Adapt<TaktEcnTxtTranslationDto>();
     }
 
@@ -539,7 +547,7 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
             dto.Adapt(translation);
             translation.Id = keptId;
             SaveTranslation(translation);
-            return FindTranslation(translation.LanguageCode, translation.TransKey);
+            return FindTranslation(translation.CultureCode, translation.TransKey);
         });
 
     /// <summary>
@@ -558,7 +566,7 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
             var translation = new TaktEcnTxtTranslationDto();
             dto.Adapt(translation);
             SaveTranslation(translation);
-            return FindTranslation(translation.LanguageCode, translation.TransKey);
+            return FindTranslation(translation.CultureCode, translation.TransKey);
         });
 
     /// <summary>
@@ -570,8 +578,8 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     public Task DeleteEcnTxtTranslationAsync(long id)
         => Task.Run(() =>
         {
-            var row = (_ecnTxtTranslationRepository.GetByIdAsync(id).GetAwaiter().GetResult())?.Adapt<TaktEcnTxtTranslationDto>() ?? throw new InvalidOperationException("ui.text.text4356957f.message");
-            DeleteTranslation(row.LanguageCode, row.TransKey);
+            var row = (_EcnTxtTranslationRepository.GetByIdAsync(id).GetAwaiter().GetResult())?.Adapt<TaktEcnTxtTranslationDto>() ?? throw new InvalidOperationException("ui.text.translationdoesnotexist2.message");
+            DeleteTranslation(row.CultureCode, row.TransKey);
         });
 
     /// <summary>
@@ -629,12 +637,12 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     public async Task<(string fileName, byte[] fileContent)> ExportEcnTxtTranslationAsync(TaktEcnTxtTranslationQueryDto? query = null, string? sheetName = null, string? fileName = null)
     {
         var predicate = QueryExpression(query);
-        var list = await _ecnTxtTranslationRepository.GetListForExportAsync(predicate).ConfigureAwait(false);
+        var list = await _EcnTxtTranslationRepository.GetListForExportAsync(predicate).ConfigureAwait(false);
         return TaktExcelHelper.BuildExport(list.Adapt<List<TaktEcnTxtTranslationExportDto>>(), sheetName, fileName);
     }    /// <summary>
     /// 按语言代码和翻译键读取翻译。
     /// </summary>
-    /// <param name="languageCode">
+    /// <param name="cultureCode">
     /// 语言代码。
     /// </param>
     /// <param name="transKey">
@@ -643,14 +651,14 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
     /// <returns>
     /// 翻译传输对象。
     /// </returns>
-    private TaktEcnTxtTranslationDto FindTranslation(string languageCode, string transKey)
+    private TaktEcnTxtTranslationDto FindTranslation(string cultureCode, string transKey)
     {
-        var code = (languageCode ?? string.Empty).Trim();
+        var code = (cultureCode ?? string.Empty).Trim();
         var key = (transKey ?? string.Empty).Trim();
         return ListAllTranslations().FirstOrDefault(x =>
-                string.Equals(x.LanguageCode, code, StringComparison.OrdinalIgnoreCase)
+                string.Equals(x.CultureCode, code, StringComparison.OrdinalIgnoreCase)
                 && string.Equals(x.TransKey, key, StringComparison.OrdinalIgnoreCase))
-            ?? throw new InvalidOperationException("ui.text.text4356957f.message");
+            ?? throw new InvalidOperationException("ui.text.translationdoesnotexist2.message");
     }
     /// <summary>
     /// 组装查询表达式。
@@ -673,7 +681,7 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
         if (keyword.Length > 0)
         {
             exp = exp.And(x =>
-                (x.LanguageCode != null && x.LanguageCode.Contains(keyword)) ||
+                (x.CultureCode != null && x.CultureCode.Contains(keyword)) ||
                 (x.TransKey != null && x.TransKey.Contains(keyword)) ||
                 (x.TransValue != null && x.TransValue.Contains(keyword)) ||
                 (x.Module != null && x.Module.Contains(keyword)) ||
@@ -683,8 +691,8 @@ public sealed class TaktEcnTxtTranslationService : ITaktEcnTxtTranslationService
                 (x.DeletedBy != null && x.DeletedBy.Contains(keyword)));
         }
 
-        if (!string.IsNullOrWhiteSpace(queryDto.LanguageCode))
-            exp = exp.And(x => x.LanguageCode != null && x.LanguageCode.Contains(queryDto.LanguageCode.Trim()));
+        if (!string.IsNullOrWhiteSpace(queryDto.CultureCode))
+            exp = exp.And(x => x.CultureCode != null && x.CultureCode.Contains(queryDto.CultureCode.Trim()));
 
         if (!string.IsNullOrWhiteSpace(queryDto.TransKey))
             exp = exp.And(x => x.TransKey != null && x.TransKey.Contains(queryDto.TransKey.Trim()));

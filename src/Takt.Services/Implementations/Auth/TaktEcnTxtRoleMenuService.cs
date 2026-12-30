@@ -36,7 +36,7 @@ namespace Takt.Services.Implementations.Auth;
 /// </remarks>
 public sealed class TaktEcnTxtRoleMenuService : ITaktEcnTxtRoleMenuService
 {
-    private readonly ITaktRepository<TaktEcnTxtRoleMenu> _ecnTxtRoleMenuRepository;
+    private readonly ITaktRepository<TaktEcnTxtRoleMenu> _EcnTxtRoleMenuRepository;
     private readonly TaktEcnTxtMenuService _perm;
 
     /// <summary>
@@ -51,7 +51,7 @@ public sealed class TaktEcnTxtRoleMenuService : ITaktEcnTxtRoleMenuService
     public TaktEcnTxtRoleMenuService(ITaktRepository<TaktEcnTxtRoleMenu> repository, TaktEcnTxtMenuService perm)
     {
         _perm = perm ?? throw new ArgumentNullException(nameof(perm));
-        _ecnTxtRoleMenuRepository = repository ?? throw new ArgumentNullException(nameof(repository));
+        _EcnTxtRoleMenuRepository = repository ?? throw new ArgumentNullException(nameof(repository));
     }
 
     /// <summary>
@@ -67,7 +67,7 @@ public sealed class TaktEcnTxtRoleMenuService : ITaktEcnTxtRoleMenuService
     {
         query ??= new TaktEcnTxtRoleMenuQueryDto();
         var predicate = QueryExpression(query);
-        var (data, total) = await _ecnTxtRoleMenuRepository.GetPagedAsync(query.PageIndex, query.PageSize, predicate).ConfigureAwait(false);
+        var (data, total) = await _EcnTxtRoleMenuRepository.GetPagedAsync(query.PageIndex, query.PageSize, predicate).ConfigureAwait(false);
         _perm.FillRoleNames(data);
         var pageIndex = query.PageIndex < 1 ? 1 : query.PageIndex;
         var pageSize = query.PageSize;
@@ -91,7 +91,7 @@ public sealed class TaktEcnTxtRoleMenuService : ITaktEcnTxtRoleMenuService
     /// </returns>
     public async Task<TaktEcnTxtRoleMenuDto?> GetEcnTxtRoleMenuByIdAsync(long id)
     {
-        var entity = await _ecnTxtRoleMenuRepository.GetByIdAsync(id).ConfigureAwait(false);
+        var entity = await _EcnTxtRoleMenuRepository.GetByIdAsync(id).ConfigureAwait(false);
         return entity?.Adapt<TaktEcnTxtRoleMenuDto>();
     }
 
@@ -193,7 +193,7 @@ public sealed class TaktEcnTxtRoleMenuService : ITaktEcnTxtRoleMenuService
     public async Task<(string fileName, byte[] fileContent)> ExportEcnTxtRoleMenuAsync(TaktEcnTxtRoleMenuQueryDto? query = null, string? sheetName = null, string? fileName = null)
     {
         var predicate = QueryExpression(query);
-        var list = await _ecnTxtRoleMenuRepository.GetListForExportAsync(predicate).ConfigureAwait(false);
+        var list = await _EcnTxtRoleMenuRepository.GetListForExportAsync(predicate).ConfigureAwait(false);
         return TaktExcelHelper.BuildExport(list.Adapt<List<TaktEcnTxtRoleMenuExportDto>>(), sheetName, fileName);
     }
 
@@ -228,10 +228,10 @@ public sealed class TaktEcnTxtRoleMenuService : ITaktEcnTxtRoleMenuService
     {
         var role = (roleCode ?? string.Empty).Trim();
         var perm = (menuCode ?? string.Empty).Trim();
-        var entity = _perm.FillRoleNames(_ecnTxtRoleMenuRepository.GetAllAsync().ConfigureAwait(false).GetAwaiter().GetResult()).FirstOrDefault(x =>
+        var entity = _perm.FillRoleNames(_EcnTxtRoleMenuRepository.GetAllAsync().ConfigureAwait(false).GetAwaiter().GetResult()).FirstOrDefault(x =>
                 string.Equals(x.RoleCode, role, StringComparison.OrdinalIgnoreCase)
                 && string.Equals(x.MenuCode, perm, StringComparison.OrdinalIgnoreCase))
-            ?? throw new InvalidOperationException("ui.text.rolepermissionsdonotexist.message");
+            ?? throw new InvalidOperationException("ui.text.rolePermsdonotexist.message");
         return entity.Adapt<TaktEcnTxtRoleMenuDto>();
     }
 
@@ -255,12 +255,12 @@ public sealed class TaktEcnTxtRoleMenuService : ITaktEcnTxtRoleMenuService
         if (extField is null && remark is null)
             return;
 
-        var entity = _ecnTxtRoleMenuRepository.GetListAsync(x => true, true).GetAwaiter().GetResult().FirstOrDefault(match);
+        var entity = _EcnTxtRoleMenuRepository.GetListAsync(x => true, true).GetAwaiter().GetResult().FirstOrDefault(match);
         if (entity is null)
             return;
 
         entity.ApplyBaseFields(extField, remark);
-        _ecnTxtRoleMenuRepository.UpdateAsync(entity).GetAwaiter().GetResult();
+        _EcnTxtRoleMenuRepository.UpdateAsync(entity).GetAwaiter().GetResult();
     }
 
     /// <summary>

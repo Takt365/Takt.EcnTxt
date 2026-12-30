@@ -279,27 +279,5 @@ public class TaktSourceEcHeader : TaktAuditEntityBase
     /// </remarks>
     [SugarColumn(ColumnName = "SourceEcContent", ColumnDescription = "设变内容", Length = 4000, ColumnDataType = "nvarchar", IsNullable = false)]
     public string SourceEcContent { get; set; } = string.Empty;
-
-    /// <summary>
-    /// 创建 IP 地址。
-    /// </summary>
-    [SugarColumn(ColumnName = "CreatedIpAddr", ColumnDescription = "创建IP", Length = 200, ColumnDataType = "nvarchar", IsNullable = false)]
-    public string CreatedIpAddr { get; set; } = string.Empty;
-
-    /// <summary>
-    /// 更新 IP 地址。
-    /// </summary>
-    [SugarColumn(ColumnName = "UpdatedIpAddr", ColumnDescription = "更新IP", Length = 200, ColumnDataType = "nvarchar", IsNullable = true)]
-    public string? UpdatedIpAddr { get; set; }
-
-    /// <summary>
-    /// 删除 IP 地址。
-    /// </summary>
-    /// <remarks>
-    /// 软删除时写入操作 IP；未删除时为空。
-    /// </remarks>
-    [SugarColumn(ColumnName = "DeletedIpAddr", ColumnDescription = "删除IP", Length = 200, ColumnDataType = "nvarchar", IsNullable = true)]
-    public string? DeletedIpAddr { get; set; }
-
 }
 

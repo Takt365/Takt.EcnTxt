@@ -17,7 +17,7 @@
 #endif
 
 #define MyAppPublisher "节拍科技有限公司"
-#define MyAppExeName "Takt.Wpf.exe"
+#define MyAppExeName "Takt.Ec.exe"
 #define MyAppId "{{A7C3E9B1-4D2F-4E8A-9C1B-6F5D8A2E0B73}"
 #define MyUninstallIcon "takt-uninstall.ico"
 
@@ -33,7 +33,7 @@ DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 OutputDir=..\artifacts\setup
 OutputBaseFilename=Takt.EcnTxt-{#MyAppVersion}{#MySetupTag}
-SetupIconFile=..\src\Takt.Wpf\Assets\takt-txt.ico
+SetupIconFile=..\src\Takt.Ec\Assets\takt-txt.ico
 UninstallDisplayIcon={app}\{#MyUninstallIcon}
 Compression=lzma2
 SolidCompression=yes

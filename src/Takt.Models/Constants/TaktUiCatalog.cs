@@ -30,6 +30,11 @@ public static class TaktUiCatalog
     private static readonly TaktUiText[] Texts =
     [
 
+
+        new("en-US", "ui.text.about.hint", "View information about this program"),
+        new("ja-JP", "ui.text.about.hint", "このプログラムの情報を表示"),
+        new("zh-CN", "ui.text.about.hint", "查看关于本程序的信息"),
+        new("zh-HK", "ui.text.about.hint", "查看關於本程式的資訊"),
         new("en-US", "ui.text.about.message", "About"),
         new("ja-JP", "ui.text.about.message", "概要"),
         new("zh-CN", "ui.text.about.message", "关于"),
@@ -55,8 +60,8 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.add.message", "移入"),
         new("zh-HK", "ui.text.add.message", "移入"),
 
-        new("en-US", "ui.text.addedtothemaintableresultheaderinsertedn0.message", "Added to the main table: {result.HeaderInserted:N0}"),
-        new("ja-JP", "ui.text.addedtothemaintableresultheaderinsertedn0.message", "メインテーブルに追加：{result.HeaderInserted:N0}"),
+        new("en-US", "ui.text.addedtothemaintableresultheaderinsertedn0.message", "Added to the Header: {result.HeaderInserted:N0}"),
+        new("ja-JP", "ui.text.addedtothemaintableresultheaderinsertedn0.message", "ヘッダに追加：{result.HeaderInserted:N0}"),
         new("zh-CN", "ui.text.addedtothemaintableresultheaderinsertedn0.message", "主表新增：{result.HeaderInserted:N0}"),
         new("zh-HK", "ui.text.addedtothemaintableresultheaderinsertedn0.message", "主表新增：{result.HeaderInserted:N0}"),
 
@@ -65,35 +70,35 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.addnewnumberchange.message", "新增设变号"),
         new("zh-HK", "ui.text.addnewnumberchange.message", "新增設變號"),
 
-        new("en-US", "ui.text.addnewpermissions.message", "Add system menu"),
-        new("ja-JP", "ui.text.addnewpermissions.message", "システムメニューを追加"),
-        new("zh-CN", "ui.text.addnewpermissions.message", "新增系统菜单"),
-        new("zh-HK", "ui.text.addnewpermissions.message", "新增系統選單"),
+        new("en-US", "ui.text.addnewPerms.message", "Add Menu"),
+        new("ja-JP", "ui.text.addnewPerms.message", "メニュー新規作成"),
+        new("zh-CN", "ui.text.addnewPerms.message", "新增系统菜单"),
+        new("zh-HK", "ui.text.addnewPerms.message", "新增系統選單"),
 
-        new("en-US", "ui.text.addnewrole.message", "Add new role"),
-        new("ja-JP", "ui.text.addnewrole.message", "ロールを追加"),
+        new("en-US", "ui.text.addnewrole.message", "Add role"),
+        new("ja-JP", "ui.text.addnewrole.message", "ロール新規作成"),
         new("zh-CN", "ui.text.addnewrole.message", "新增角色"),
         new("zh-HK", "ui.text.addnewrole.message", "新增角色"),
 
-        new("en-US", "ui.text.addnewuser.message", "Add new user"),
-        new("ja-JP", "ui.text.addnewuser.message", "ユーザーを追加"),
+        new("en-US", "ui.text.addnewuser.message", "Add user"),
+        new("ja-JP", "ui.text.addnewuser.message", "ユーザ新規作成"),
         new("zh-CN", "ui.text.addnewuser.message", "新增用户"),
         new("zh-HK", "ui.text.addnewuser.message", "新增用戶"),
 
-        new("en-US", "ui.text.addnewuserrole.message", "Add new user role"),
-        new("ja-JP", "ui.text.addnewuserrole.message", "ユーザーロールを追加"),
+        new("en-US", "ui.text.addnewuserrole.message", "Add user Roles"),
+        new("ja-JP", "ui.text.addnewuserrole.message", "ユーザーロール新規作成"),
         new("zh-CN", "ui.text.addnewuserrole.message", "新增角色用户"),
         new("zh-HK", "ui.text.addnewuserrole.message", "新增角色用戶"),
 
-        new("en-US", "ui.text.addresultheaderinsertedtothemaintableandb4c13b.message", "Add {result.HeaderInserted} to the main table and update {result.HeaderUpdated};"),
-        new("ja-JP", "ui.text.addresultheaderinsertedtothemaintableandb4c13b.message", "メインテーブルに{result.HeaderInserted}を追加し、{result.HeaderUpdated}を更新します。"),
-        new("zh-CN", "ui.text.addresultheaderinsertedtothemaintableandb4c13b.message", "主表新增 {result.HeaderInserted}，更新 {result.HeaderUpdated}；"),
-        new("zh-HK", "ui.text.addresultheaderinsertedtothemaintableandb4c13b.message", "主表新增 {result.HeaderInserted}，更新 {result.HeaderUpdated}；"),
+        new("en-US", "ui.text.addtotheheaderandupdate.message", "Add {result.HeaderInserted} to the Header and update {result.HeaderUpdated};"),
+        new("ja-JP", "ui.text.addtotheheaderandupdate.message", "ヘッダに{result.HeaderInserted}を追加し、{result.HeaderUpdated}を更新します。"),
+        new("zh-CN", "ui.text.addtotheheaderandupdate.message", "主表新增 {result.HeaderInserted}，更新 {result.HeaderUpdated}；"),
+        new("zh-HK", "ui.text.addtotheheaderandupdate.message", "主表新增 {result.HeaderInserted}，更新 {result.HeaderUpdated}；"),
 
-        new("en-US", "ui.text.addrolepermissions.message", "Add role menus"),
-        new("ja-JP", "ui.text.addrolepermissions.message", "ロールメニューを追加する"),
-        new("zh-CN", "ui.text.addrolepermissions.message", "新增角色菜单"),
-        new("zh-HK", "ui.text.addrolepermissions.message", "新增角色選單"),
+        new("en-US", "ui.text.addrolePerms.message", "Add Role Menuss"),
+        new("ja-JP", "ui.text.addrolePerms.message", "ロールメニュー新規作成"),
+        new("zh-CN", "ui.text.addrolePerms.message", "新增角色菜单"),
+        new("zh-HK", "ui.text.addrolePerms.message", "新增角色選單"),
 
         new("en-US", "ui.text.admincannotbedeleted.message", "Admin cannot be deleted."),
         new("ja-JP", "ui.text.admincannotbedeleted.message", "adminは削除できません。"),
@@ -110,25 +115,25 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.administrator.message", "管理员"),
         new("zh-HK", "ui.text.administrator.message", "管理員"),
 
-        new("en-US", "ui.text.adminmustmaintainthesuperuserrole.message", "Admin must maintain the superuser role."),
+        new("en-US", "ui.text.adminmustmaintainthesuperuserrole.message", "Admin must maintain the superUser Roles."),
         new("ja-JP", "ui.text.adminmustmaintainthesuperuserrole.message", "adminはスーパーユーザーの役割を維持する必要があります。"),
         new("zh-CN", "ui.text.adminmustmaintainthesuperuserrole.message", "admin 必须保持超级角色用户。"),
         new("zh-HK", "ui.text.adminmustmaintainthesuperuserrole.message", "admin 必須保持超級角色用戶。"),
 
-        new("en-US", "ui.text.advancedquery.hint", "Advanced query"),
-        new("ja-JP", "ui.text.advancedquery.hint", "高度なクエリ"),
-        new("zh-CN", "ui.text.advancedquery.hint", "高级查询"),
-        new("zh-HK", "ui.text.advancedquery.hint", "進階查詢"),
+        new("en-US", "ui.text.advancedquery.hint", "Open advanced query conditions"),
+        new("ja-JP", "ui.text.advancedquery.hint", "詳細検索条件を開く"),
+        new("zh-CN", "ui.text.advancedquery.hint", "打开高级查询条件"),
+        new("zh-HK", "ui.text.advancedquery.hint", "開啟進階查詢條件"),
 
-        new("en-US", "ui.text.afterlogginginloadusersrolespermissionsu606ee8.message", "After logging in, load system users, system roles, system menus, user roles and role menus."),
-        new("ja-JP", "ui.text.afterlogginginloadusersrolespermissionsu606ee8.message", "ログイン後、システムユーザー、システムロール、システムメニュー、ユーザーロール、およびロールメニューを読み込みます。"),
-        new("zh-CN", "ui.text.afterlogginginloadusersrolespermissionsu606ee8.message", "登录后加载系统用户、系统角色、系统菜单、用户角色与角色菜单。"),
-        new("zh-HK", "ui.text.afterlogginginloadusersrolespermissionsu606ee8.message", "登入後載入系統用戶、系統角色、系統選單、用戶角色與角色選單。"),
+        new("en-US", "ui.text.afterlogginginloadsystemuserssystemroles.message", "After logging in, load system users, system roles, system menus, User Roless and Role Menuss."),
+        new("ja-JP", "ui.text.afterlogginginloadsystemuserssystemroles.message", "ログイン後、システムユーザー、システムロール、システムメニュー、ユーザーロール、およびロールメニューを読み込みます。"),
+        new("zh-CN", "ui.text.afterlogginginloadsystemuserssystemroles.message", "登录后加载系统用户、系统角色、系统菜单、用户角色与角色菜单。"),
+        new("zh-HK", "ui.text.afterlogginginloadsystemuserssystemroles.message", "登入後載入系統用戶、系統角色、系統選單、用戶角色與角色選單。"),
 
-        new("en-US", "ui.text.all.hint", "All"),
-        new("ja-JP", "ui.text.all.hint", "すべて"),
-        new("zh-CN", "ui.text.all.hint", "全部"),
-        new("zh-HK", "ui.text.all.hint", "全部"),
+        new("en-US", "ui.text.all.hint", "Export all records"),
+        new("ja-JP", "ui.text.all.hint", "すべてのレコードをエクスポート"),
+        new("zh-CN", "ui.text.all.hint", "导出全部记录"),
+        new("zh-HK", "ui.text.all.hint", "匯出全部記錄"),
 
         new("en-US", "ui.text.all.message", "(all)"),
         new("ja-JP", "ui.text.all.message", "(全員)"),
@@ -145,8 +150,13 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.all3.message", "全部("),
         new("zh-HK", "ui.text.all3.message", "全部("),
 
+
+        new("en-US", "ui.text.allocate.label", "Allocate"),
+        new("ja-JP", "ui.text.allocate.label", "割当"),
+        new("zh-CN", "ui.text.allocate.label", "分配"),
+        new("zh-HK", "ui.text.allocate.label", "分配"),
         new("en-US", "ui.text.allocate.message", "Allocate"),
-        new("ja-JP", "ui.text.allocate.message", "割り当てる"),
+        new("ja-JP", "ui.text.allocate.message", "割当"),
         new("zh-CN", "ui.text.allocate.message", "分配"),
         new("zh-HK", "ui.text.allocate.message", "分配"),
 
@@ -155,15 +165,15 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.allow.label", "允许"),
         new("zh-HK", "ui.text.allow.label", "允許"),
 
-        new("en-US", "ui.text.allpermissions.message", "All menus"),
-        new("ja-JP", "ui.text.allpermissions.message", "すべてのメニュー"),
-        new("zh-CN", "ui.text.allpermissions.message", "全部菜单"),
-        new("zh-HK", "ui.text.allpermissions.message", "全部選單"),
+        new("en-US", "ui.text.allPerms.message", "All menus"),
+        new("ja-JP", "ui.text.allPerms.message", "すべてのメニュー"),
+        new("zh-CN", "ui.text.allPerms.message", "全部菜单"),
+        new("zh-HK", "ui.text.allPerms.message", "全部選單"),
 
-        new("en-US", "ui.text.allpermissionscannotbedeleted.message", "All menus cannot be deleted."),
-        new("ja-JP", "ui.text.allpermissionscannotbedeleted.message", "すべてのメニューは削除できません。"),
-        new("zh-CN", "ui.text.allpermissionscannotbedeleted.message", "全部菜单不能删除。"),
-        new("zh-HK", "ui.text.allpermissionscannotbedeleted.message", "全部選單不能刪除。"),
+        new("en-US", "ui.text.allPermscannotbedeleted.message", "All menus cannot be deleted."),
+        new("ja-JP", "ui.text.allPermscannotbedeleted.message", "すべてのメニューは削除できません。"),
+        new("zh-CN", "ui.text.allPermscannotbedeleted.message", "全部菜单不能删除。"),
+        new("zh-HK", "ui.text.allPermscannotbedeleted.message", "全部選單不能刪除。"),
 
         new("en-US", "ui.text.applicationinfo.label", "Application"),
         new("ja-JP", "ui.text.applicationinfo.label", "アプリケーション"),
@@ -171,11 +181,15 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.applicationinfo.label", "程式資訊"),
 
         new("en-US", "ui.text.applicationusernameforpermissionassignment.hint", "Application user code for permission assignment"),
-        new("ja-JP", "ui.text.applicationusernameforpermissionassignment.hint", "権限割り当てに使用するアプリケーションユーザーコード"),
+        new("ja-JP", "ui.text.applicationusernameforpermissionassignment.hint", "権限割当に使用するアプリケーションユーザーコード"),
         new("zh-CN", "ui.text.applicationusernameforpermissionassignment.hint", "应用用户编码，用于权限分配"),
         new("zh-HK", "ui.text.applicationusernameforpermissionassignment.hint", "應用用戶編碼，用於權限分配"),
 
 
+        new("en-US", "ui.text.architecture.label", "Architecture"),
+        new("ja-JP", "ui.text.architecture.label", "構造"),
+        new("zh-CN", "ui.text.architecture.label", "架构"),
+        new("zh-HK", "ui.text.architecture.label", "架構"),
         new("en-US", "ui.text.arrangementinstructions.message", "Arrangement instructions"),
         new("ja-JP", "ui.text.arrangementinstructions.message", "手配指示"),
         new("zh-CN", "ui.text.arrangementinstructions.message", "安排指示"),
@@ -201,63 +215,63 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.articleauthority.fragment", " 条，系统菜单 "),
         new("zh-HK", "ui.text.articleauthority.fragment", " 條，系統選單 "),
 
-        new("en-US", "ui.text.articlerolepermissions.fragment", " records, role menus "),
-        new("ja-JP", "ui.text.articlerolepermissions.fragment", " 件、ロールメニュー "),
-        new("zh-CN", "ui.text.articlerolepermissions.fragment", " 条，角色菜单 "),
-        new("zh-HK", "ui.text.articlerolepermissions.fragment", " 條，角色選單 "),
+        new("en-US", "ui.text.articlerolePerms.fragment", " records, Role Menuss "),
+        new("ja-JP", "ui.text.articlerolePerms.fragment", " 件、ロールメニュー "),
+        new("zh-CN", "ui.text.articlerolePerms.fragment", " 条，角色菜单 "),
+        new("zh-HK", "ui.text.articlerolePerms.fragment", " 條，角色選單 "),
 
-        new("en-US", "ui.text.assignedpermissions.message", "Assigned system menus:"),
-        new("ja-JP", "ui.text.assignedpermissions.message", "割り当て済みシステムメニュー："),
-        new("zh-CN", "ui.text.assignedpermissions.message", "已分配系统菜单："),
-        new("zh-HK", "ui.text.assignedpermissions.message", "已分配系統選單："),
+        new("en-US", "ui.text.assignedPerms.message", "Assigned system menus:"),
+        new("ja-JP", "ui.text.assignedPerms.message", "割当済みシステムメニュー："),
+        new("zh-CN", "ui.text.assignedPerms.message", "已分配系统菜单："),
+        new("zh-HK", "ui.text.assignedPerms.message", "已分配系統選單："),
 
-        new("en-US", "ui.text.assignedrolepermissions.message", "Assigned role menus:"),
-        new("ja-JP", "ui.text.assignedrolepermissions.message", "割り当てられたロールメニュー："),
-        new("zh-CN", "ui.text.assignedrolepermissions.message", "已分配角色菜单："),
-        new("zh-HK", "ui.text.assignedrolepermissions.message", "已分配角色選單："),
+        new("en-US", "ui.text.assignedrolePerms.message", "Assigned Role Menuss:"),
+        new("ja-JP", "ui.text.assignedrolePerms.message", "割当済みロールメニュー："),
+        new("zh-CN", "ui.text.assignedrolePerms.message", "已分配角色菜单："),
+        new("zh-HK", "ui.text.assignedrolePerms.message", "已分配角色選單："),
 
         new("en-US", "ui.text.assignedroles.message", "Assigned roles:"),
-        new("ja-JP", "ui.text.assignedroles.message", "割り当てられたロール："),
+        new("ja-JP", "ui.text.assignedroles.message", "割当済みロール："),
         new("zh-CN", "ui.text.assignedroles.message", "已分配角色："),
         new("zh-HK", "ui.text.assignedroles.message", "已分配角色："),
 
         new("en-US", "ui.text.assignedusers.message", "Assigned users:"),
-        new("ja-JP", "ui.text.assignedusers.message", "割り当て済みユーザー："),
+        new("ja-JP", "ui.text.assignedusers.message", "割当済みユーザー："),
         new("zh-CN", "ui.text.assignedusers.message", "已分配用户："),
         new("zh-HK", "ui.text.assignedusers.message", "已分配用戶："),
 
-        new("en-US", "ui.text.assignpermissions.hint", "Assign system menus"),
-        new("ja-JP", "ui.text.assignpermissions.hint", "システムメニューを割り当てる"),
-        new("zh-CN", "ui.text.assignpermissions.hint", "分配系统菜单"),
-        new("zh-HK", "ui.text.assignpermissions.hint", "分配系統選單"),
+        new("en-US", "ui.text.assignPerms.hint", "Assign system menus to the selected role"),
+        new("ja-JP", "ui.text.assignPerms.hint", "選択したロールにシステムメニューを割り当て"),
+        new("zh-CN", "ui.text.assignPerms.hint", "为所选角色分配系统菜单"),
+        new("zh-HK", "ui.text.assignPerms.hint", "為所選角色分配系統選單"),
 
-        new("en-US", "ui.text.assignpermissions.message", "Assign system menus"),
-        new("ja-JP", "ui.text.assignpermissions.message", "システムメニューを割り当てる"),
-        new("zh-CN", "ui.text.assignpermissions.message", "分配系统菜单"),
-        new("zh-HK", "ui.text.assignpermissions.message", "分配系統選單"),
+        new("en-US", "ui.text.assignPerms.message", "Assign system menus"),
+        new("ja-JP", "ui.text.assignPerms.message", "システムメニュー割当"),
+        new("zh-CN", "ui.text.assignPerms.message", "分配系统菜单"),
+        new("zh-HK", "ui.text.assignPerms.message", "分配系統選單"),
 
-        new("en-US", "ui.text.assignrolepermissions.message", "Assign role menus"),
-        new("ja-JP", "ui.text.assignrolepermissions.message", "ロールメニューを割り当てる"),
-        new("zh-CN", "ui.text.assignrolepermissions.message", "分配角色菜单"),
-        new("zh-HK", "ui.text.assignrolepermissions.message", "分配角色選單"),
+        new("en-US", "ui.text.assignrolePerms.message", "Assign Role Menuss"),
+        new("ja-JP", "ui.text.assignrolePerms.message", "ロールメニュー割当"),
+        new("zh-CN", "ui.text.assignrolePerms.message", "分配角色菜单"),
+        new("zh-HK", "ui.text.assignrolePerms.message", "分配角色選單"),
 
-        new("en-US", "ui.text.assignroles.hint", "Assign roles"),
-        new("ja-JP", "ui.text.assignroles.hint", "役割を割り当てる"),
-        new("zh-CN", "ui.text.assignroles.hint", "分配角色"),
-        new("zh-HK", "ui.text.assignroles.hint", "分配角色"),
+        new("en-US", "ui.text.assignroles.hint", "Assign roles to the selected user"),
+        new("ja-JP", "ui.text.assignroles.hint", "選択したユーザーにロールを割り当て"),
+        new("zh-CN", "ui.text.assignroles.hint", "为所选用户分配角色"),
+        new("zh-HK", "ui.text.assignroles.hint", "為所選用戶分配角色"),
 
         new("en-US", "ui.text.assignroles.message", "Assign roles"),
-        new("ja-JP", "ui.text.assignroles.message", "役割を割り当てる"),
+        new("ja-JP", "ui.text.assignroles.message", "役割割当"),
         new("zh-CN", "ui.text.assignroles.message", "分配角色"),
         new("zh-HK", "ui.text.assignroles.message", "分配角色"),
 
-        new("en-US", "ui.text.assignusers.hint", "Assign users"),
-        new("ja-JP", "ui.text.assignusers.hint", "ユーザーの割り当て"),
-        new("zh-CN", "ui.text.assignusers.hint", "分配用户"),
-        new("zh-HK", "ui.text.assignusers.hint", "分配用戶"),
+        new("en-US", "ui.text.assignusers.hint", "Assign users to the selected role"),
+        new("ja-JP", "ui.text.assignusers.hint", "選択したロールにユーザーを割り当て"),
+        new("zh-CN", "ui.text.assignusers.hint", "为所选角色分配用户"),
+        new("zh-HK", "ui.text.assignusers.hint", "為所選角色分配用戶"),
 
         new("en-US", "ui.text.assignusers.message", "Assign users"),
-        new("ja-JP", "ui.text.assignusers.message", "ユーザーの割り当て"),
+        new("ja-JP", "ui.text.assignusers.message", "ユーザー割当"),
         new("zh-CN", "ui.text.assignusers.message", "分配用户"),
         new("zh-HK", "ui.text.assignusers.message", "分配用戶"),
 
@@ -331,12 +345,8 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.backupskippednotfound.message", "备份跳过：未找到 "),
         new("zh-HK", "ui.text.backupskippednotfound.message", "備份跳過：未找到 "),
 
-        new("en-US", "ui.text.bannednameisonlyusedtosynchronizeexistin6436e1.message", "{banned.Name} is only used to synchronize existing engineering change tables and prohibits InitDb/CodeFirst from creating tables."),
-        new("ja-JP", "ui.text.bannednameisonlyusedtosynchronizeexistin6436e1.message", "{banned.Name} は既存の設計変更テーブルを同期するためにのみ使用され、InitDb/CodeFirst によるテーブルの作成を禁止します。"),
-        new("zh-CN", "ui.text.bannednameisonlyusedtosynchronizeexistin6436e1.message", "{banned.Name} 仅用于同步既有设变表，禁止 InitDb / CodeFirst 建表。"),
-        new("zh-HK", "ui.text.bannednameisonlyusedtosynchronizeexistin6436e1.message", "{banned.Name} 僅用於同步既有設變表，禁止 InitDb / CodeFirst 建表。"),
 
-        new("en-US", "ui.text.baruserrole.fragment", " records, user roles "),
+        new("en-US", "ui.text.baruserrole.fragment", " records, User Roless "),
         new("ja-JP", "ui.text.baruserrole.fragment", " 件、ユーザーロール "),
         new("zh-CN", "ui.text.baruserrole.fragment", " 条，角色用户 "),
         new("zh-HK", "ui.text.baruserrole.fragment", " 條，角色用戶 "),
@@ -352,8 +362,20 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.bindlocalpasswords.hint", "一次輸入目前 Windows 用戶無法解密的全部密碼"),
 
 
+        new("en-US", "ui.text.bindlocalpasswordscancelled.error", "Password re-encryption was cancelled. The current Windows user cannot decrypt the packaged secrets."),
+        new("ja-JP", "ui.text.bindlocalpasswordscancelled.error", "パスワードの再暗号化がキャンセルされました。現在の Windows ユーザーではパッケージ内の暗号文を復号できません。"),
+        new("zh-CN", "ui.text.bindlocalpasswordscancelled.error", "已取消重新加密密码，当前 Windows 用户无法解密安装包中的密文。"),
+        new("zh-HK", "ui.text.bindlocalpasswordscancelled.error", "已取消重新加密密碼，目前 Windows 用戶無法解密安裝包中的密文。"),
 
+        new("en-US", "ui.text.bindlocalpasswords.title", "Bind local passwords"),
+        new("ja-JP", "ui.text.bindlocalpasswords.title", "本機パスワードを登録"),
+        new("zh-CN", "ui.text.bindlocalpasswords.title", "绑定本机密码"),
+        new("zh-HK", "ui.text.bindlocalpasswords.title", "綁定本機密碼"),
 
+        new("en-US", "ui.text.bindlocalpasswords.message", "Passwords in the installer were encrypted under another computer's Windows user, so the current user cannot decrypt them. Enter all required passwords in this dialog. The program will re-encrypt them with the current Windows user and write them back to the configuration. After success, reopen the program."),
+        new("ja-JP", "ui.text.bindlocalpasswords.message", "インストールパッケージ内のパスワードは別のコンピューターの Windows ユーザーで暗号化されているため、現在のユーザーでは復号できません。必要なパスワードをこの画面で一度に入力してください。プログラムは現在の Windows ユーザーで再暗号化して設定に書き戻します。成功したらプログラムを再度開いてください。"),
+        new("zh-CN", "ui.text.bindlocalpasswords.message", "安装包中的密码是在另一台电脑的 Windows 用户下加密的，当前用户无法解密。请在此一次输入需要的密码，程序会用当前 Windows 用户重新加密并写回配置。成功后请重新打开程序。"),
+        new("zh-HK", "ui.text.bindlocalpasswords.message", "安裝包中的密碼是在另一台電腦的 Windows 用戶下加密的，目前用戶無法解密。請在此一次輸入需要的密碼，程式會用目前 Windows 用戶重新加密並寫回設定。成功後請重新開啟程式。"),
         new("en-US", "ui.text.biz.message", "Biz validation DTO is not configured:"),
         new("ja-JP", "ui.text.biz.message", "Biz 検証転送オブジェクトが設定されていません："),
         new("zh-CN", "ui.text.biz.message", "未配置 Biz 校验传输对象："),
@@ -394,10 +416,15 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.bouncycastledecryptionfailedciphertextlengthlen.error", "BouncyCastle 解密失败 密文长度={Len}"),
         new("zh-HK", "ui.text.bouncycastledecryptionfailedciphertextlengthlen.error", "BouncyCastle 解密失敗 密文長度={Len}"),
 
-        new("en-US", "ui.text.browse.hint", "Browse"),
-        new("ja-JP", "ui.text.browse.hint", "参照"),
-        new("zh-CN", "ui.text.browse.hint", "浏览"),
-        new("zh-HK", "ui.text.browse.hint", "瀏覽"),
+
+        new("en-US", "ui.text.brandslogan.label", "Calculate takt · Balance the line · Stabilize production"),
+        new("ja-JP", "ui.text.brandslogan.label", "タクトを算出 · バランスを調整 · 生産ラインを安定化"),
+        new("zh-CN", "ui.text.brandslogan.label", "算节拍 · 调平衡 · 稳产线"),
+        new("zh-HK", "ui.text.brandslogan.label", "算節拍 · 調平衡 · 穩產線"),
+        new("en-US", "ui.text.browse.hint", "Choose the folder that contains the change TXT files"),
+        new("ja-JP", "ui.text.browse.hint", "設変TXTファイルがあるフォルダーを選択"),
+        new("zh-CN", "ui.text.browse.hint", "选择设变 TXT 所在文件夹"),
+        new("zh-HK", "ui.text.browse.hint", "選擇設變 TXT 所在資料夾"),
 
         new("en-US", "ui.text.browse.label", "Browse"),
         new("ja-JP", "ui.text.browse.label", "参照"),
@@ -429,24 +456,81 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.button.message", "按钮"),
         new("zh-HK", "ui.text.button.message", "按鈕"),
 
-        new("en-US", "ui.text.buttonstylekeynotfoundpleaseconfirmthattae5934.message", "Button style `{key}` not found. Please confirm that TaktApp.xaml has been merged with TaktButtonStyles.xaml."),
-        new("ja-JP", "ui.text.buttonstylekeynotfoundpleaseconfirmthattae5934.message", "ボタンのスタイル「{key}」が見つかりません。TaktApp.xamlがTaktButtonStyles.xamlにマージされていることを確認してください。"),
-        new("zh-CN", "ui.text.buttonstylekeynotfoundpleaseconfirmthattae5934.message", "未找到按钮样式 `{key}`。请确认 TaktApp.xaml 已合并 TaktButtonStyles.xaml。"),
-        new("zh-HK", "ui.text.buttonstylekeynotfoundpleaseconfirmthattae5934.message", "未找到按鈕樣式 `{key}`。請確認 TaktApp.xaml 已合並 TaktButtonStyles.xaml。"),
+        new("en-US", "ui.text.buttonstylenotfoundpleaseconfirmthattakt.message", "Button style `{key}` not found. Please confirm that TaktApp.xaml has been merged with TaktButtonStyles.xaml."),
+        new("ja-JP", "ui.text.buttonstylenotfoundpleaseconfirmthattakt.message", "ボタンのスタイル「{key}」が見つかりません。TaktApp.xamlがTaktButtonStyles.xamlにマージされていることを確認してください。"),
+        new("zh-CN", "ui.text.buttonstylenotfoundpleaseconfirmthattakt.message", "未找到按钮样式 `{key}`。请确认 TaktApp.xaml 已合并 TaktButtonStyles.xaml。"),
+        new("zh-HK", "ui.text.buttonstylenotfoundpleaseconfirmthattakt.message", "未找到按鈕樣式 `{key}`。請確認 TaktApp.xaml 已合並 TaktButtonStyles.xaml。"),
 
-        new("en-US", "ui.text.byusingthissoftwareyouagreetoabidebythef67d199.message", "By using this software, you agree to abide by the following terms of service:"),
-        new("ja-JP", "ui.text.byusingthissoftwareyouagreetoabidebythef67d199.message", "本ソフトウェアを使用することにより、以下のサービス利用規約に同意したものとみなされます。"),
-        new("zh-CN", "ui.text.byusingthissoftwareyouagreetoabidebythef67d199.message", "使用本软件即表示您同意遵守以下服务条款："),
-        new("zh-HK", "ui.text.byusingthissoftwareyouagreetoabidebythef67d199.message", "使用本軟件即表示您同意遵守以下服務條款："),
+        new("en-US", "ui.text.byusingthissoftwareyouagreetoabidebythef.message", "By using this software, you agree to abide by the following terms of service:"),
+        new("ja-JP", "ui.text.byusingthissoftwareyouagreetoabidebythef.message", "本ソフトウェアを使用することにより、以下のサービス利用規約に同意したものとみなされます。"),
+        new("zh-CN", "ui.text.byusingthissoftwareyouagreetoabidebythef.message", "使用本软件即表示您同意遵守以下服务条款："),
+        new("zh-HK", "ui.text.byusingthissoftwareyouagreetoabidebythef.message", "使用本軟件即表示您同意遵守以下服務條款："),
 
         new("en-US", "ui.text.cache.label", "Cache "),
         new("ja-JP", "ui.text.cache.label", "キャッシュ "),
         new("zh-CN", "ui.text.cache.label", "缓存 "),
         new("zh-HK", "ui.text.cache.label", "緩存 "),
 
+        new("en-US", "ui.text.calendar.hint", "Calendar used by this culture"),
+        new("ja-JP", "ui.text.calendar.hint", "このカルチャで使う暦法"),
+        new("zh-CN", "ui.text.calendar.hint", "该 Culture 使用的历法"),
+        new("zh-HK", "ui.text.calendar.hint", "該 Culture 使用的曆法"),
+        new("en-US", "ui.text.calendar.invalid", "Calendar is invalid."),
+        new("ja-JP", "ui.text.calendar.invalid", "暦法が正しくありません。"),
+        new("zh-CN", "ui.text.calendar.invalid", "历法不正确。"),
+        new("zh-HK", "ui.text.calendar.invalid", "曆法不正確。"),
+        new("en-US", "ui.text.calendar.label", "Calendar"),
+        new("ja-JP", "ui.text.calendar.label", "暦法"),
+        new("zh-CN", "ui.text.calendar.label", "历法"),
+        new("zh-HK", "ui.text.calendar.label", "曆法"),
+        new("en-US", "ui.text.calendar.placeholder", "Calendar"),
+        new("ja-JP", "ui.text.calendar.placeholder", "暦法"),
+        new("zh-CN", "ui.text.calendar.placeholder", "历法"),
+        new("zh-HK", "ui.text.calendar.placeholder", "曆法"),
+        new("en-US", "ui.text.calendar.required", "Calendar is required."),
+        new("ja-JP", "ui.text.calendar.required", "暦法は必須です。"),
+        new("zh-CN", "ui.text.calendar.required", "历法不能为空。"),
+        new("zh-HK", "ui.text.calendar.required", "曆法不能為空。"),
+        new("en-US", "ui.text.calendarcontainsspecialcharacter.invalid", "Calendar contains special characters. Please revise and try again."),
+        new("ja-JP", "ui.text.calendarcontainsspecialcharacter.invalid", "暦法に特殊文字が含まれています。修正してから再試行してください。"),
+        new("zh-CN", "ui.text.calendarcontainsspecialcharacter.invalid", "历法包含特殊字符，请修改后重试。"),
+        new("zh-HK", "ui.text.calendarcontainsspecialcharacter.invalid", "曆法包含特殊字元，請修改後重試。"),
 
 
+        new("en-US", "ui.text.cancel.label", "Cancel"),
+        new("ja-JP", "ui.text.cancel.label", "キャンセル"),
+        new("zh-CN", "ui.text.cancel.label", "取消"),
+        new("zh-HK", "ui.text.cancel.label", "取消"),
 
+        new("en-US", "ui.text.cancel.hint", "Discard the current action and close"),
+        new("ja-JP", "ui.text.cancel.hint", "現在の操作を破棄して閉じる"),
+        new("zh-CN", "ui.text.cancel.hint", "放弃当前操作并关闭"),
+        new("zh-HK", "ui.text.cancel.hint", "放棄目前操作並關閉"),
+
+        new("en-US", "ui.text.cancellogin.hint", "Discard sign-in and close"),
+        new("ja-JP", "ui.text.cancellogin.hint", "ログインを破棄して閉じる"),
+        new("zh-CN", "ui.text.cancellogin.hint", "放弃登录并关闭"),
+        new("zh-HK", "ui.text.cancellogin.hint", "放棄登入並關閉"),
+
+        new("en-US", "ui.text.create.fragment", "the new record"),
+        new("ja-JP", "ui.text.create.fragment", "新規作成"),
+        new("zh-CN", "ui.text.create.fragment", "新增"),
+        new("zh-HK", "ui.text.create.fragment", "新增"),
+
+        new("en-US", "ui.text.changes.fragment", "the changes"),
+        new("ja-JP", "ui.text.changes.fragment", "変更"),
+        new("zh-CN", "ui.text.changes.fragment", "更改"),
+        new("zh-HK", "ui.text.changes.fragment", "變更"),
+
+        new("en-US", "ui.text.discardandclose.hint", "Discard {Action} and close"),
+        new("ja-JP", "ui.text.discardandclose.hint", "{Action}を破棄して閉じる"),
+        new("zh-CN", "ui.text.discardandclose.hint", "放弃{Action}并关闭"),
+        new("zh-HK", "ui.text.discardandclose.hint", "放棄{Action}並關閉"),
+
+        new("en-US", "ui.text.cancelandclose.hint", "Cancel {Action} and close"),
+        new("ja-JP", "ui.text.cancelandclose.hint", "{Action}をキャンセルして閉じる"),
+        new("zh-CN", "ui.text.cancelandclose.hint", "取消{Action}并关闭"),
+        new("zh-HK", "ui.text.cancelandclose.hint", "取消{Action}並關閉"),
         new("en-US", "ui.text.cannotbeblank.required", "Cannot be blank."),
         new("ja-JP", "ui.text.cannotbeblank.required", "空白にすることはできません。"),
         new("zh-CN", "ui.text.cannotbeblank.required", "不可空白。"),
@@ -483,13 +567,185 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.clearavatar.message", "清除頭像"),
 
 
+        new("en-US", "ui.text.collectiontime.label", "Collection time"),
+        new("ja-JP", "ui.text.collectiontime.label", "収集時間"),
+        new("zh-CN", "ui.text.collectiontime.label", "采集时间"),
+        new("zh-HK", "ui.text.collectiontime.label", "采集時間"),
 
+        new("en-US", "ui.text.closetheloginwindowandtheloginisnotcompleted.error", "Closing the login window cancels login."),
+        new("ja-JP", "ui.text.closetheloginwindowandtheloginisnotcompleted.error", "ログイン画面を閉じるとログインは完了しません。"),
+        new("zh-CN", "ui.text.closetheloginwindowandtheloginisnotcompleted.error", "关闭登录窗，未完成登录。"),
+        new("zh-HK", "ui.text.closetheloginwindowandtheloginisnotcompleted.error", "關閉登入窗，未完成登入。"),
 
+        new("en-US", "ui.text.close.message", "Close"),
+        new("ja-JP", "ui.text.close.message", "閉じる"),
+        new("zh-CN", "ui.text.close.message", "关闭"),
+        new("zh-HK", "ui.text.close.message", "關閉"),
         new("en-US", "ui.text.column.label", "Column"),
         new("ja-JP", "ui.text.column.label", "列"),
         new("zh-CN", "ui.text.column.label", "列"),
         new("zh-HK", "ui.text.column.label", "列"),
 
+
+
+        new("en-US", "ui.text.Ecntxthelpabout.menu", "About Ec Data"),
+        new("ja-JP", "ui.text.Ecntxthelpabout.menu", "設変データについて"),
+        new("zh-CN", "ui.text.Ecntxthelpabout.menu", "关于设变数据"),
+        new("zh-HK", "ui.text.Ecntxthelpabout.menu", "關於設變資料"),
+        new("en-US", "ui.text.osandprocessarchitecture.message", "{Os} / process {Process}"),
+        new("ja-JP", "ui.text.osandprocessarchitecture.message", "{Os} / プロセス {Process}"),
+        new("zh-CN", "ui.text.osandprocessarchitecture.message", "{Os} / 进程 {Process}"),
+        new("zh-HK", "ui.text.osandprocessarchitecture.message", "{Os} / 進程 {Process}"),
+
+        new("en-US", "ui.text.oracle.label", "Oracle"),
+        new("ja-JP", "ui.text.oracle.label", "Oracle"),
+        new("zh-CN", "ui.text.oracle.label", "Oracle"),
+        new("zh-HK", "ui.text.oracle.label", "Oracle"),
+
+        new("en-US", "ui.text.ok.message", "OK"),
+        new("ja-JP", "ui.text.ok.message", "確定"),
+        new("zh-CN", "ui.text.ok.message", "确定"),
+        new("zh-HK", "ui.text.ok.message", "確定"),
+
+        new("en-US", "ui.text.ok.hint", "Confirm and close this dialog"),
+        new("ja-JP", "ui.text.ok.hint", "確認してこのダイアログを閉じる"),
+        new("zh-CN", "ui.text.ok.hint", "确认并关闭当前对话框"),
+        new("zh-HK", "ui.text.ok.hint", "確認並關閉目前對話方塊"),
+
+        new("en-US", "ui.text.none.label", "None"),
+        new("ja-JP", "ui.text.none.label", "なし"),
+        new("zh-CN", "ui.text.none.label", "无"),
+        new("zh-HK", "ui.text.none.label", "無"),
+
+        new("en-US", "ui.text.mysql.label", "MySql"),
+        new("ja-JP", "ui.text.mysql.label", "MySql"),
+        new("zh-CN", "ui.text.mysql.label", "MySql"),
+        new("zh-HK", "ui.text.mysql.label", "MySql"),
+
+        new("en-US", "ui.text.loginfailed.error", "Login failed"),
+        new("ja-JP", "ui.text.loginfailed.error", "ログインに失敗しました"),
+        new("zh-CN", "ui.text.loginfailed.error", "登录失败"),
+        new("zh-HK", "ui.text.loginfailed.error", "登入失敗"),
+
+        new("en-US", "ui.text.light.message", "Light"),
+        new("ja-JP", "ui.text.light.message", "ライト"),
+        new("zh-CN", "ui.text.light.message", "明亮"),
+        new("zh-HK", "ui.text.light.message", "明亮"),
+
+        new("en-US", "ui.text.lettheproductionlinefollowthecustomersrhythm.label", "Keep the production line on the customer's takt."),
+        new("ja-JP", "ui.text.lettheproductionlinefollowthecustomersrhythm.label", "生産ラインを顧客のタクトに合わせる。"),
+        new("zh-CN", "ui.text.lettheproductionlinefollowthecustomersrhythm.label", "让产线，踩准客户的节拍。"),
+        new("zh-HK", "ui.text.lettheproductionlinefollowthecustomersrhythm.label", "讓產線，踩準客戶的節拍。"),
+
+        new("en-US", "ui.text.ipv4.label", "IPv4"),
+        new("ja-JP", "ui.text.ipv4.label", "IPv4"),
+        new("zh-CN", "ui.text.ipv4.label", "IPv4"),
+        new("zh-HK", "ui.text.ipv4.label", "IPv4"),
+
+        new("en-US", "ui.text.hostphysicalcores.label", "Physical cores"),
+        new("ja-JP", "ui.text.hostphysicalcores.label", "物理コア"),
+        new("zh-CN", "ui.text.hostphysicalcores.label", "物理核心"),
+        new("zh-HK", "ui.text.hostphysicalcores.label", "實體核心"),
+
+        new("en-US", "ui.text.hostpackages.label", "CPU packages"),
+        new("ja-JP", "ui.text.hostpackages.label", "CPU ソケット数"),
+        new("zh-CN", "ui.text.hostpackages.label", "CPU 颗数"),
+        new("zh-HK", "ui.text.hostpackages.label", "CPU 顆數"),
+
+        new("en-US", "ui.text.hostname.label", "Hostname"),
+        new("ja-JP", "ui.text.hostname.label", "ホスト名"),
+        new("zh-CN", "ui.text.hostname.label", "主机名"),
+        new("zh-HK", "ui.text.hostname.label", "主機名"),
+
+        new("en-US", "ui.text.hostlogicalprocessors.label", "Logical processors"),
+        new("ja-JP", "ui.text.hostlogicalprocessors.label", "論理プロセッサ"),
+        new("zh-CN", "ui.text.hostlogicalprocessors.label", "逻辑处理器"),
+        new("zh-HK", "ui.text.hostlogicalprocessors.label", "邏輯處理器"),
+
+        new("en-US", "ui.text.error.error", "Error"),
+        new("ja-JP", "ui.text.error.error", "エラー"),
+        new("zh-CN", "ui.text.error.error", "错误"),
+        new("zh-HK", "ui.text.error.error", "錯誤"),
+
+        new("en-US", "ui.text.dm.label", "Dm"),
+        new("ja-JP", "ui.text.dm.label", "Dm"),
+        new("zh-CN", "ui.text.dm.label", "Dm"),
+        new("zh-HK", "ui.text.dm.label", "Dm"),
+
+        new("en-US", "ui.text.details.label", "Details"),
+        new("ja-JP", "ui.text.details.label", "明細"),
+        new("zh-CN", "ui.text.details.label", "明细"),
+        new("zh-HK", "ui.text.details.label", "明細"),
+
+        new("en-US", "ui.text.databasepassword.required", "Enter the database password."),
+        new("ja-JP", "ui.text.databasepassword.required", "データベースパスワードを入力してください。"),
+        new("zh-CN", "ui.text.databasepassword.required", "请输入数据库密码。"),
+        new("zh-HK", "ui.text.databasepassword.required", "請輸入資料庫密碼。"),
+
+        new("en-US", "ui.text.databasepassword.placeholder", "Enter the database password"),
+        new("ja-JP", "ui.text.databasepassword.placeholder", "データベースパスワードを入力"),
+        new("zh-CN", "ui.text.databasepassword.placeholder", "请输入数据库密码"),
+        new("zh-HK", "ui.text.databasepassword.placeholder", "請輸入資料庫密碼"),
+
+        new("en-US", "ui.text.databasepassword.label", "Database password"),
+        new("ja-JP", "ui.text.databasepassword.label", "データベースパスワード"),
+        new("zh-CN", "ui.text.databasepassword.label", "数据库密码"),
+        new("zh-HK", "ui.text.databasepassword.label", "資料庫密碼"),
+
+        new("en-US", "ui.text.databasepassword.hint", "Enter the database password to re-encrypt with the current Windows user"),
+        new("ja-JP", "ui.text.databasepassword.hint", "現在の Windows ユーザーで再暗号化するデータベースパスワードを入力"),
+        new("zh-CN", "ui.text.databasepassword.hint", "输入要用当前 Windows 用户重新加密的数据库密码"),
+        new("zh-HK", "ui.text.databasepassword.hint", "輸入要用目前 Windows 用戶重新加密的資料庫密碼"),
+
+        new("en-US", "ui.text.databaseinitializationfailed.error", "Database initialization failed."),
+        new("ja-JP", "ui.text.databaseinitializationfailed.error", "データベースの初期化に失敗しました"),
+        new("zh-CN", "ui.text.databaseinitializationfailed.error", "数据库初始化失败"),
+        new("zh-HK", "ui.text.databaseinitializationfailed.error", "資料庫初始化失敗"),
+
+        new("en-US", "ui.text.databaseconnectionfailed.error", "Database connection failed."),
+        new("ja-JP", "ui.text.databaseconnectionfailed.error", "データベースへの接続に失敗しました。"),
+        new("zh-CN", "ui.text.databaseconnectionfailed.error", "数据库连接失败。"),
+        new("zh-HK", "ui.text.databaseconnectionfailed.error", "資料庫連線失敗。"),
+
+        new("en-US", "ui.text.dark.message", "Dark"),
+        new("ja-JP", "ui.text.dark.message", "ダーク"),
+        new("zh-CN", "ui.text.dark.message", "暗黑"),
+        new("zh-HK", "ui.text.dark.message", "暗黑"),
+
+        new("en-US", "ui.text.culturesloaded.success", "Languages loaded"),
+        new("ja-JP", "ui.text.culturesloaded.success", "言語の読み込みが完了しました"),
+        new("zh-CN", "ui.text.culturesloaded.success", "语言加载完成"),
+        new("zh-HK", "ui.text.culturesloaded.success", "語言載入完成"),
+
+        new("en-US", "ui.text.culture.label", "Language"),
+        new("ja-JP", "ui.text.culture.label", "言語"),
+        new("zh-CN", "ui.text.culture.label", "语言"),
+        new("zh-HK", "ui.text.culture.label", "語言"),
+
+        new("en-US", "ui.text.culture.hint", "Choose the interface language"),
+        new("ja-JP", "ui.text.culture.hint", "画面の表示言語を選択"),
+        new("zh-CN", "ui.text.culture.hint", "选择界面显示语言"),
+        new("zh-HK", "ui.text.culture.hint", "選擇介面顯示語言"),
+
+        new("en-US", "ui.text.cpuid.label", "CPU ID"),
+        new("ja-JP", "ui.text.cpuid.label", "CPU ID"),
+        new("zh-CN", "ui.text.cpuid.label", "CPU ID"),
+        new("zh-HK", "ui.text.cpuid.label", "CPU ID"),
+
+        new("en-US", "ui.text.cpu.label", "CPU"),
+        new("ja-JP", "ui.text.cpu.label", "CPU"),
+        new("zh-CN", "ui.text.cpu.label", "CPU"),
+        new("zh-HK", "ui.text.cpu.label", "CPU"),
+
+        new("en-US", "ui.text.copyright.message", "Copyright (c) 2025-{DateTime.Now:yyyy} Takt Technologies Co., Ltd. All rights reserved."),
+        new("ja-JP", "ui.text.copyright.message", "Copyright (c) 2025-{DateTime.Now:yyyy} 節拍科技有限公司。All rights reserved."),
+        new("zh-CN", "ui.text.copyright.message", "Copyright (c) 2025-{DateTime.Now:yyyy} 节拍科技有限公司。保留所有权利。"),
+        new("zh-HK", "ui.text.copyright.message", "Copyright (c) 2025-{DateTime.Now:yyyy} 節拍科技有限公司。保留所有權利。"),
+
+        new("en-US", "ui.text.computername.label", "Computer Name"),
+        new("ja-JP", "ui.text.computername.label", "コンピュータ名"),
+        new("zh-CN", "ui.text.computername.label", "计算机名"),
+        new("zh-HK", "ui.text.computername.label", "計算機名"),
         new("en-US", "ui.text.parsemessage.label", "Parse message"),
         new("ja-JP", "ui.text.parsemessage.label", "解析メッセージ"),
         new("zh-CN", "ui.text.parsemessage.label", "解析消息"),
@@ -500,31 +756,30 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.columnshouldbe.fragment", " 列应为 "),
         new("zh-HK", "ui.text.columnshouldbe.fragment", " 列應為 "),
 
-        new("en-US", "ui.text.columnvisibilitysettings.hint", "Column visibility settings"),
-        new("ja-JP", "ui.text.columnvisibilitysettings.hint", "列の表示/非表示設定"),
-        new("zh-CN", "ui.text.columnvisibilitysettings.hint", "列显隐设置"),
-        new("zh-HK", "ui.text.columnvisibilitysettings.hint", "列顯隱設定"),
+        new("en-US", "ui.text.columnvisibilitysettings.hint", "Show or hide table columns"),
+        new("ja-JP", "ui.text.columnvisibilitysettings.hint", "テーブル列の表示/非表示を設定"),
+        new("zh-CN", "ui.text.columnvisibilitysettings.hint", "设置表格列显示或隐藏"),
+        new("zh-HK", "ui.text.columnvisibilitysettings.hint", "設定表格欄顯示或隱藏"),
 
-        new("en-US", "ui.text.completedproductrowsourcerootmaterialcod90110d.success", "Completed product={row.SourceRootMaterialCode}; Parent={row.SourceParentMaterialCode}; Old product={row.SourceOldMaterialCode}; New product={row.SourceNewMaterialCode}"),
-        new("ja-JP", "ui.text.completedproductrowsourcerootmaterialcod90110d.success", "完成品={row.SourceRootMaterialCode}；上階={row.SourceParentMaterialCode}；旧品={row.SourceOldMaterialCode}；新品={row.SourceNewMaterialCode}"),
-        new("zh-CN", "ui.text.completedproductrowsourcerootmaterialcod90110d.success", "完成品={row.SourceRootMaterialCode}; 上阶={row.SourceParentMaterialCode}; 旧品={row.SourceOldMaterialCode}; 新品={row.SourceNewMaterialCode}"),
-        new("zh-HK", "ui.text.completedproductrowsourcerootmaterialcod90110d.success", "完成品={row.SourceRootMaterialCode}; 上階={row.SourceParentMaterialCode}; 舊品={row.SourceOldMaterialCode}; 新品={row.SourceNewMaterialCode}"),
+        new("en-US", "ui.text.completedproductparentoldproductnewprodu.success", "Completed product={row.SourceRootMaterialCode}; Parent={row.SourceParentMaterialCode}; Old product={row.SourceOldMaterialCode}; New product={row.SourceNewMaterialCode}"),
+        new("ja-JP", "ui.text.completedproductparentoldproductnewprodu.success", "完成品={row.SourceRootMaterialCode}；上階={row.SourceParentMaterialCode}；旧品={row.SourceOldMaterialCode}；新品={row.SourceNewMaterialCode}"),
+        new("zh-CN", "ui.text.completedproductparentoldproductnewprodu.success", "完成品={row.SourceRootMaterialCode}; 上阶={row.SourceParentMaterialCode}; 旧品={row.SourceOldMaterialCode}; 新品={row.SourceNewMaterialCode}"),
+        new("zh-HK", "ui.text.completedproductparentoldproductnewprodu.success", "完成品={row.SourceRootMaterialCode}; 上階={row.SourceParentMaterialCode}; 舊品={row.SourceOldMaterialCode}; 新品={row.SourceNewMaterialCode}"),
 
         new("en-US", "ui.text.compression.message", "Compression"),
         new("ja-JP", "ui.text.compression.message", "圧縮"),
         new("zh-CN", "ui.text.compression.message", "压缩"),
         new("zh-HK", "ui.text.compression.message", "壓縮"),
 
-
         new("en-US", "ui.text.confirm.confirm", "Confirm"),
         new("ja-JP", "ui.text.confirm.confirm", "確認"),
         new("zh-CN", "ui.text.confirm.confirm", "确认"),
         new("zh-HK", "ui.text.confirm.confirm", "確認"),
 
-        new("en-US", "ui.text.confirm.hint", "Confirm"),
-        new("ja-JP", "ui.text.confirm.hint", "確認"),
-        new("zh-CN", "ui.text.confirm.hint", "确认"),
-        new("zh-HK", "ui.text.confirm.hint", "確認"),
+        new("en-US", "ui.text.confirm.hint", "Confirm and continue this action"),
+        new("ja-JP", "ui.text.confirm.hint", "確認してこの操作を続行"),
+        new("zh-CN", "ui.text.confirm.hint", "确认并继续本次操作"),
+        new("zh-HK", "ui.text.confirm.hint", "確認並繼續本次操作"),
 
         new("en-US", "ui.text.confirmationdialogfailedtodisplaytitle.error", "Confirmation dialog failed to display: {Title}"),
         new("ja-JP", "ui.text.confirmationdialogfailedtodisplaytitle.error", "確認ダイアログの表示に失敗しました：{Title}"),
@@ -541,12 +796,12 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.confirmdeleteselected.confirm", "确认删除选中的 "),
         new("zh-HK", "ui.text.confirmdeleteselected.confirm", "確認刪除選中的 "),
 
-        new("en-US", "ui.text.confirmdeletionlanguage.confirm", "Confirm deletionLanguage "),
-        new("ja-JP", "ui.text.confirmdeletionlanguage.confirm", "言語の削除を確認 "),
-        new("zh-CN", "ui.text.confirmdeletionlanguage.confirm", "确认删除语言 "),
-        new("zh-HK", "ui.text.confirmdeletionlanguage.confirm", "確認刪除語言 "),
+        new("en-US", "ui.text.confirmdeletionculture.confirm", "Confirm deletionCulture "),
+        new("ja-JP", "ui.text.confirmdeletionculture.confirm", "言語の削除を確認 "),
+        new("zh-CN", "ui.text.confirmdeletionculture.confirm", "确认删除语言 "),
+        new("zh-HK", "ui.text.confirmdeletionculture.confirm", "確認刪除語言 "),
 
-        new("en-US", "ui.text.confirmdeletionofuserrole.confirm", "Confirm deletion of user role"),
+        new("en-US", "ui.text.confirmdeletionofuserrole.confirm", "Confirm deletion of User Roles"),
         new("ja-JP", "ui.text.confirmdeletionofuserrole.confirm", "ユーザーロールの削除を確認する"),
         new("zh-CN", "ui.text.confirmdeletionofuserrole.confirm", "确认删除角色用户 "),
         new("zh-HK", "ui.text.confirmdeletionofuserrole.confirm", "確認刪除角色用戶 "),
@@ -576,10 +831,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.confirmsynchronizationtosettingdb.confirm", "确认同步到设变数据库"),
         new("zh-HK", "ui.text.confirmsynchronizationtosettingdb.confirm", "確認同步到設變資料庫"),
 
-        new("en-US", "ui.text.confirmtodeleterolepermissions.confirm", "Confirm to delete role menus"),
-        new("ja-JP", "ui.text.confirmtodeleterolepermissions.confirm", "ロールメニューの削除を確認する"),
-        new("zh-CN", "ui.text.confirmtodeleterolepermissions.confirm", "确认删除角色菜单 "),
-        new("zh-HK", "ui.text.confirmtodeleterolepermissions.confirm", "確認刪除角色選單 "),
+        new("en-US", "ui.text.confirmtodeleterolePerms.confirm", "Confirm to delete Role Menuss"),
+        new("ja-JP", "ui.text.confirmtodeleterolePerms.confirm", "ロールメニューの削除を確認する"),
+        new("zh-CN", "ui.text.confirmtodeleterolePerms.confirm", "确认删除角色菜单 "),
+        new("zh-HK", "ui.text.confirmtodeleterolePerms.confirm", "確認刪除角色選單 "),
 
         new("en-US", "ui.text.confirmuserdeletion.confirm", "Confirm user deletion"),
         new("ja-JP", "ui.text.confirmuserdeletion.confirm", "ユーザーの削除を確認する"),
@@ -646,7 +901,6 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.copy.label", "复制"),
         new("zh-HK", "ui.text.copy.label", "複製"),
 
-
         new("en-US", "ui.text.costchanges.message", "Cost changes"),
         new("ja-JP", "ui.text.costchanges.message", "原価変動"),
         new("zh-CN", "ui.text.costchanges.message", "成本变动"),
@@ -682,10 +936,21 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.cpuusage.label", "CPU使用率"),
         new("zh-HK", "ui.text.cpuusage.label", "CPU使用率"),
 
-        new("en-US", "ui.text.createdatabaseisnotcompletedcontinuetocra82d14.error", "CreateDatabase did not finish. Continuing to create the EcnTxt application tables."),
-        new("ja-JP", "ui.text.createdatabaseisnotcompletedcontinuetocra82d14.error", "CreateDatabase が未完了のため、EcnTxt アプリテーブルの作成を続行します"),
-        new("zh-CN", "ui.text.createdatabaseisnotcompletedcontinuetocra82d14.error", "CreateDatabase 未完成，继续创建 EcnTxt 应用表"),
-        new("zh-HK", "ui.text.createdatabaseisnotcompletedcontinuetocra82d14.error", "CreateDatabase 未完成，繼續建立 EcnTxt 應用表"),
+        new("en-US", "ui.text.createdat.label", "Created at"),
+        new("ja-JP", "ui.text.createdat.label", "作成日時"),
+        new("zh-CN", "ui.text.createdat.label", "创建时间"),
+        new("zh-HK", "ui.text.createdat.label", "建立時間"),
+
+        new("en-US", "ui.text.createdby.label", "Created by"),
+        new("ja-JP", "ui.text.createdby.label", "作成者"),
+        new("zh-CN", "ui.text.createdby.label", "创建人"),
+        new("zh-HK", "ui.text.createdby.label", "建立人"),
+
+        new("en-US", "ui.text.createdipaddr.label", "Created IP"),
+        new("ja-JP", "ui.text.createdipaddr.label", "作成IP"),
+        new("zh-CN", "ui.text.createdipaddr.label", "创建 IP"),
+        new("zh-HK", "ui.text.createdipaddr.label", "建立 IP"),
+
 
         new("en-US", "ui.text.createip.message", "Created IP"),
         new("ja-JP", "ui.text.createip.message", "作成IP"),
@@ -712,10 +977,35 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.csvfile.message", "CSV 文件"),
         new("zh-HK", "ui.text.csvfile.message", "CSV 檔案"),
 
-        new("en-US", "ui.text.current.hint", "Current"),
-        new("ja-JP", "ui.text.current.hint", "現在"),
-        new("zh-CN", "ui.text.current.hint", "当前"),
-        new("zh-HK", "ui.text.current.hint", "目前"),
+        new("en-US", "ui.text.current.hint", "Export records on the current page"),
+        new("ja-JP", "ui.text.current.hint", "現在のページのレコードをエクスポート"),
+        new("zh-CN", "ui.text.current.hint", "导出当前页记录"),
+        new("zh-HK", "ui.text.current.hint", "匯出目前頁記錄"),
+
+        new("en-US", "ui.text.currencycode.hint", "ISO 4217 currency code"),
+        new("ja-JP", "ui.text.currencycode.hint", "ISO 4217 通貨コード"),
+        new("zh-CN", "ui.text.currencycode.hint", "ISO 4217 货币代码"),
+        new("zh-HK", "ui.text.currencycode.hint", "ISO 4217 貨幣代碼"),
+        new("en-US", "ui.text.currencycode.invalid", "Currency code is invalid."),
+        new("ja-JP", "ui.text.currencycode.invalid", "通貨コードが正しくありません。"),
+        new("zh-CN", "ui.text.currencycode.invalid", "货币代码不正确。"),
+        new("zh-HK", "ui.text.currencycode.invalid", "貨幣代碼不正確。"),
+        new("en-US", "ui.text.currencycode.label", "Currency"),
+        new("ja-JP", "ui.text.currencycode.label", "通貨"),
+        new("zh-CN", "ui.text.currencycode.label", "货币"),
+        new("zh-HK", "ui.text.currencycode.label", "貨幣"),
+        new("en-US", "ui.text.currencycode.placeholder", "Currency"),
+        new("ja-JP", "ui.text.currencycode.placeholder", "通貨"),
+        new("zh-CN", "ui.text.currencycode.placeholder", "货币"),
+        new("zh-HK", "ui.text.currencycode.placeholder", "貨幣"),
+        new("en-US", "ui.text.currencycode.required", "Currency is required."),
+        new("ja-JP", "ui.text.currencycode.required", "通貨は必須です。"),
+        new("zh-CN", "ui.text.currencycode.required", "货币不能为空。"),
+        new("zh-HK", "ui.text.currencycode.required", "貨幣不能為空。"),
+        new("en-US", "ui.text.currencycodecontainsspecialcharacter.invalid", "Currency contains special characters. Please revise and try again."),
+        new("ja-JP", "ui.text.currencycodecontainsspecialcharacter.invalid", "通貨に特殊文字が含まれています。修正してから再試行してください。"),
+        new("zh-CN", "ui.text.currencycodecontainsspecialcharacter.invalid", "货币包含特殊字符，请修改后重试。"),
+        new("zh-HK", "ui.text.currencycodecontainsspecialcharacter.invalid", "貨幣包含特殊字元，請修改後重試。"),
 
         new("en-US", "ui.text.current.message", "Current ("),
         new("ja-JP", "ui.text.current.message", "現在("),
@@ -752,11 +1042,35 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.danglingreference.message", "悬挂引用"),
         new("zh-HK", "ui.text.danglingreference.message", "懸掛引用"),
 
-
         new("en-US", "ui.text.database.message", "Database"),
         new("ja-JP", "ui.text.database.message", "データベース"),
         new("zh-CN", "ui.text.database.message", "数据库"),
         new("zh-HK", "ui.text.database.message", "資料庫"),
+
+        new("en-US", "ui.text.dateformat.hint", "Date format used by this culture"),
+        new("ja-JP", "ui.text.dateformat.hint", "このカルチャで使う日付形式"),
+        new("zh-CN", "ui.text.dateformat.hint", "该 Culture 使用的日期格式"),
+        new("zh-HK", "ui.text.dateformat.hint", "該 Culture 使用的日期格式"),
+        new("en-US", "ui.text.dateformat.invalid", "Date format is invalid."),
+        new("ja-JP", "ui.text.dateformat.invalid", "日付形式が正しくありません。"),
+        new("zh-CN", "ui.text.dateformat.invalid", "日期格式不正确。"),
+        new("zh-HK", "ui.text.dateformat.invalid", "日期格式不正確。"),
+        new("en-US", "ui.text.dateformat.label", "Date format"),
+        new("ja-JP", "ui.text.dateformat.label", "日付形式"),
+        new("zh-CN", "ui.text.dateformat.label", "日期格式"),
+        new("zh-HK", "ui.text.dateformat.label", "日期格式"),
+        new("en-US", "ui.text.dateformat.placeholder", "Date format"),
+        new("ja-JP", "ui.text.dateformat.placeholder", "日付形式"),
+        new("zh-CN", "ui.text.dateformat.placeholder", "日期格式"),
+        new("zh-HK", "ui.text.dateformat.placeholder", "日期格式"),
+        new("en-US", "ui.text.dateformat.required", "Date format is required."),
+        new("ja-JP", "ui.text.dateformat.required", "日付形式は必須です。"),
+        new("zh-CN", "ui.text.dateformat.required", "日期格式不能为空。"),
+        new("zh-HK", "ui.text.dateformat.required", "日期格式不能為空。"),
+        new("en-US", "ui.text.dateformatcontainsspecialcharacter.invalid", "Date format contains special characters. Please revise and try again."),
+        new("ja-JP", "ui.text.dateformatcontainsspecialcharacter.invalid", "日付形式に特殊文字が含まれています。修正してから再試行してください。"),
+        new("zh-CN", "ui.text.dateformatcontainsspecialcharacter.invalid", "日期格式包含特殊字符，请修改后重试。"),
+        new("zh-HK", "ui.text.dateformatcontainsspecialcharacter.invalid", "日期格式包含特殊字元，請修改後重試。"),
 
         new("en-US", "ui.text.databaseconfig.label", "Database settings"),
         new("ja-JP", "ui.text.databaseconfig.label", "データベース設定"),
@@ -773,7 +1087,6 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.databaseconnectiondatabase.message", "数据库：{Connection.Database}"),
         new("zh-HK", "ui.text.databaseconnectiondatabase.message", "資料庫：{Connection.Database}"),
 
-
         new("en-US", "ui.text.databaseconnectivityprobefailed.error", "Database connectivity probe failed"),
         new("ja-JP", "ui.text.databaseconnectivityprobefailed.error", "データベースの接続性検出に失敗しました"),
         new("zh-CN", "ui.text.databaseconnectivityprobefailed.error", "数据库连通性探测失败"),
@@ -783,19 +1096,6 @@ public static class TaktUiCatalog
         new("ja-JP", "ui.text.databasedatabase.message", "データベース：{database}"),
         new("zh-CN", "ui.text.databasedatabase.message", "数据库：{database}"),
         new("zh-HK", "ui.text.databasedatabase.message", "資料庫：{database}"),
-
-        new("en-US", "ui.text.databasedbtypeonlysupportssqlservermysql64c0e1.message", "Database:DbType only supports SqlServer, MySql, PostgreSQL, Oracle, Dm, currently"),
-        new("ja-JP", "ui.text.databasedbtypeonlysupportssqlservermysql64c0e1.message", "Database:DbType は SqlServer、MySql、PostgreSQL、Oracle、Dm のみ対応しています。現在は "),
-        new("zh-CN", "ui.text.databasedbtypeonlysupportssqlservermysql64c0e1.message", "Database:DbType 只支持 SqlServer、MySql、PostgreSQL、Oracle、Dm，当前是 "),
-        new("zh-HK", "ui.text.databasedbtypeonlysupportssqlservermysql64c0e1.message", "Database:DbType 只支援 SqlServer、MySql、PostgreSQL、Oracle、Dm，目前是 "),
-
-
-        new("en-US", "ui.text.databasesqlsugardbtypeonlysupportssqlser472950.message", "Database:SqlSugar.DbType only supports SqlServer, MySql, PostgreSQL, Oracle, Dm, currently"),
-        new("ja-JP", "ui.text.databasesqlsugardbtypeonlysupportssqlser472950.message", "Database:SqlSugar.DbType は SqlServer、MySql、PostgreSQL、Oracle、Dm のみ対応しています。現在は "),
-        new("zh-CN", "ui.text.databasesqlsugardbtypeonlysupportssqlser472950.message", "Database:SqlSugar.DbType 只支持 SqlServer、MySql、PostgreSQL、Oracle、Dm，当前是 "),
-        new("zh-HK", "ui.text.databasesqlsugardbtypeonlysupportssqlser472950.message", "Database:SqlSugar.DbType 只支援 SqlServer、MySql、PostgreSQL、Oracle、Dm，目前是 "),
-
-
 
 
 
@@ -829,15 +1129,30 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.defaultprinter.label", "默认打印机"),
         new("zh-HK", "ui.text.defaultprinter.label", "預設印表機"),
 
-        new("en-US", "ui.text.delete.hint", "Delete"),
-        new("ja-JP", "ui.text.delete.hint", "削除"),
-        new("zh-CN", "ui.text.delete.hint", "删除"),
-        new("zh-HK", "ui.text.delete.hint", "刪除"),
+        new("en-US", "ui.text.delete.hint", "Delete the selected records"),
+        new("ja-JP", "ui.text.delete.hint", "選択したレコードを削除"),
+        new("zh-CN", "ui.text.delete.hint", "删除所选记录"),
+        new("zh-HK", "ui.text.delete.hint", "刪除所選記錄"),
 
         new("en-US", "ui.text.delete.label", "Delete"),
         new("ja-JP", "ui.text.delete.label", "削除"),
         new("zh-CN", "ui.text.delete.label", "删除"),
         new("zh-HK", "ui.text.delete.label", "刪除"),
+
+        new("en-US", "ui.text.deletedat.label", "Deleted at"),
+        new("ja-JP", "ui.text.deletedat.label", "削除日時"),
+        new("zh-CN", "ui.text.deletedat.label", "删除时间"),
+        new("zh-HK", "ui.text.deletedat.label", "刪除時間"),
+
+        new("en-US", "ui.text.deletedby.label", "Deleted by"),
+        new("ja-JP", "ui.text.deletedby.label", "削除者"),
+        new("zh-CN", "ui.text.deletedby.label", "删除人"),
+        new("zh-HK", "ui.text.deletedby.label", "刪除人"),
+
+        new("en-US", "ui.text.deletedipaddr.label", "Deleted IP"),
+        new("ja-JP", "ui.text.deletedipaddr.label", "削除IP"),
+        new("zh-CN", "ui.text.deletedipaddr.label", "删除 IP"),
+        new("zh-HK", "ui.text.deletedipaddr.label", "刪除 IP"),
 
         new("en-US", "ui.text.deleted.confirm", "Deleted"),
         new("ja-JP", "ui.text.deleted.confirm", "削除済み"),
@@ -864,25 +1179,25 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.deleteip.message", "删除IP"),
         new("zh-HK", "ui.text.deleteip.message", "刪除IP"),
 
-        new("en-US", "ui.text.deletelanguage.label", "DeleteLanguage"),
-        new("ja-JP", "ui.text.deletelanguage.label", "言語を削除"),
-        new("zh-CN", "ui.text.deletelanguage.label", "删除语言"),
-        new("zh-HK", "ui.text.deletelanguage.label", "刪除語言"),
+        new("en-US", "ui.text.deleteculture.label", "DeleteCulture"),
+        new("ja-JP", "ui.text.deleteculture.label", "言語を削除"),
+        new("zh-CN", "ui.text.deleteculture.label", "删除语言"),
+        new("zh-HK", "ui.text.deleteculture.label", "刪除語言"),
 
-        new("en-US", "ui.text.deletelanguagefailed.error", "DeleteLanguagefailed"),
-        new("ja-JP", "ui.text.deletelanguagefailed.error", "言語の削除に失敗しました"),
-        new("zh-CN", "ui.text.deletelanguagefailed.error", "删除语言失败"),
-        new("zh-HK", "ui.text.deletelanguagefailed.error", "刪除語言失敗"),
+        new("en-US", "ui.text.deleteculturefailed.error", "DeleteCulturefailed"),
+        new("ja-JP", "ui.text.deleteculturefailed.error", "言語の削除に失敗しました"),
+        new("zh-CN", "ui.text.deleteculturefailed.error", "删除语言失败"),
+        new("zh-HK", "ui.text.deleteculturefailed.error", "刪除語言失敗"),
 
         new("en-US", "ui.text.deletemark.message", "Delete mark"),
         new("ja-JP", "ui.text.deletemark.message", "削除フラグ"),
         new("zh-CN", "ui.text.deletemark.message", "删除标记"),
         new("zh-HK", "ui.text.deletemark.message", "刪除標記"),
 
-        new("en-US", "ui.text.deletepermissions.message", "Delete system menus"),
-        new("ja-JP", "ui.text.deletepermissions.message", "システムメニューを削除する"),
-        new("zh-CN", "ui.text.deletepermissions.message", "删除系统菜单"),
-        new("zh-HK", "ui.text.deletepermissions.message", "刪除系統選單"),
+        new("en-US", "ui.text.deletePerms.message", "Delete system menus"),
+        new("ja-JP", "ui.text.deletePerms.message", "システムメニューを削除する"),
+        new("zh-CN", "ui.text.deletePerms.message", "删除系统菜单"),
+        new("zh-HK", "ui.text.deletePerms.message", "刪除系統選單"),
 
         new("en-US", "ui.text.deleteperson.message", "Deleted by"),
         new("ja-JP", "ui.text.deleteperson.message", "削除者"),
@@ -914,7 +1229,7 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.deleteuser.message", "删除用户"),
         new("zh-HK", "ui.text.deleteuser.message", "刪除用戶"),
 
-        new("en-US", "ui.text.deleteuserrole.message", "Delete user role"),
+        new("en-US", "ui.text.deleteuserrole.message", "Delete User Roles"),
         new("ja-JP", "ui.text.deleteuserrole.message", "ユーザーの役割を削除"),
         new("zh-CN", "ui.text.deleteuserrole.message", "删除角色用户"),
         new("zh-HK", "ui.text.deleteuserrole.message", "刪除角色用戶"),
@@ -934,20 +1249,20 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.descriptionsynchronizationwillnotexecuteinitdb.message", "说明：同步不会执行 InitDb"),
         new("zh-HK", "ui.text.descriptionsynchronizationwillnotexecuteinitdb.message", "說明：同步不會執行 InitDb"),
 
-        new("en-US", "ui.text.details.hint", "Details"),
-        new("ja-JP", "ui.text.details.hint", "明細"),
-        new("zh-CN", "ui.text.details.hint", "明细"),
-        new("zh-HK", "ui.text.details.hint", "明細"),
+        new("en-US", "ui.text.details.hint", "View details of the selected record"),
+        new("ja-JP", "ui.text.details.hint", "選択したレコードの明細を表示"),
+        new("zh-CN", "ui.text.details.hint", "查看所选记录明细"),
+        new("zh-HK", "ui.text.details.hint", "查看所選記錄明細"),
 
         new("en-US", "ui.text.developer.message", "Developer:"),
         new("ja-JP", "ui.text.developer.message", "開発者："),
         new("zh-CN", "ui.text.developer.message", "开发者："),
         new("zh-HK", "ui.text.developer.message", "開發者："),
 
-        new("en-US", "ui.text.developersmayupdatethesetermswhennecessa0e81e2.message", "5. Developers may update these terms when necessary; continued use shall be deemed acceptance of the updated terms."),
-        new("ja-JP", "ui.text.developersmayupdatethesetermswhennecessa0e81e2.message", "5. 開発者は必要に応じてこれらの規約を更新できます。継続して使用すると、更新された規約に同意したものとみなされます。"),
-        new("zh-CN", "ui.text.developersmayupdatethesetermswhennecessa0e81e2.message", "5. 开发者可在必要时更新本条款；继续使用即视为接受更新后的条款。"),
-        new("zh-HK", "ui.text.developersmayupdatethesetermswhennecessa0e81e2.message", "5. 開發者可在必要時更新本條款；繼續使用即視為接受更新後的條款。"),
+        new("en-US", "ui.text.n5developersmayupdatethesetermswhenneces.message", "5. Developers may update these terms when necessary; continued use shall be deemed acceptance of the updated terms."),
+        new("ja-JP", "ui.text.n5developersmayupdatethesetermswhenneces.message", "5. 開発者は必要に応じてこれらの規約を更新できます。継続して使用すると、更新された規約に同意したものとみなされます。"),
+        new("zh-CN", "ui.text.n5developersmayupdatethesetermswhenneces.message", "5. 开发者可在必要时更新本条款；继续使用即视为接受更新后的条款。"),
+        new("zh-HK", "ui.text.n5developersmayupdatethesetermswhenneces.message", "5. 開發者可在必要時更新本條款；繼續使用即視為接受更新後的條款。"),
 
         new("en-US", "ui.text.directory.label", "Directory"),
         new("ja-JP", "ui.text.directory.label", "ディレクトリ"),
@@ -1024,7 +1339,6 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.displaynamecontainsspecialcharacters.invalid", "显示名称包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.displaynamecontainsspecialcharacters.invalid", "顯示名稱包含特殊字元，請修改後重試。"),
 
-
         new("en-US", "ui.text.disposalofoldparts.message", "Disposal of old parts"),
         new("ja-JP", "ui.text.disposalofoldparts.message", "旧部品処理"),
         new("zh-CN", "ui.text.disposalofoldparts.message", "旧部品处理"),
@@ -1065,30 +1379,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.downloadprevieweddatatoexcel.hint", "将预览到的数据下载到Excel"),
         new("zh-HK", "ui.text.downloadprevieweddatatoexcel.hint", "將預覽到的資料下載到Excel"),
 
-        new("en-US", "ui.text.dpapidecryptionciphertextisnotlegalbase64ec765.message", "DPAPI decryption: ciphertext is not legal Base64 ciphertext length={Len}"),
-        new("ja-JP", "ui.text.dpapidecryptionciphertextisnotlegalbase64ec765.message", "DPAPI 復号：暗号文が有効な Base64 ではありません 暗号文長={Len}"),
-        new("zh-CN", "ui.text.dpapidecryptionciphertextisnotlegalbase64ec765.message", "DPAPI 解密：密文不是合法 Base64 密文长度={Len}"),
-        new("zh-HK", "ui.text.dpapidecryptionciphertextisnotlegalbase64ec765.message", "DPAPI 解密：密文不是合法 Base64 密文長度={Len}"),
 
-        new("en-US", "ui.text.dpapidecryptionfailedthecurrentwindowsus9545a0.error", "DPAPI decryption failed (the current Windows user cannot decrypt the ciphertext) ciphertext length={Len}"),
-        new("ja-JP", "ui.text.dpapidecryptionfailedthecurrentwindowsus9545a0.error", "DPAPI 復号失敗（現在の Windows ユーザーでは暗号文を解除できません）暗号文長={Len}"),
-        new("zh-CN", "ui.text.dpapidecryptionfailedthecurrentwindowsus9545a0.error", "DPAPI 解密失败（当前 Windows 用户解不开密文）密文长度={Len}"),
-        new("zh-HK", "ui.text.dpapidecryptionfailedthecurrentwindowsus9545a0.error", "DPAPI 解密失敗（目前 Windows 用戶解不開密文）密文長度={Len}"),
 
-        new("en-US", "ui.text.dpapidecryptionissuccessfulbuttheplainte9123f6.success", "DPAPI decryption is successful but the plaintext is empty. Ciphertext length={Len}"),
-        new("ja-JP", "ui.text.dpapidecryptionissuccessfulbuttheplainte9123f6.success", "DPAPI 復号成功ですが平文が空です 暗号文長={Len}"),
-        new("zh-CN", "ui.text.dpapidecryptionissuccessfulbuttheplainte9123f6.success", "DPAPI 解密成功但明文为空 密文长度={Len}"),
-        new("zh-HK", "ui.text.dpapidecryptionissuccessfulbuttheplainte9123f6.success", "DPAPI 解密成功但明文為空 密文長度={Len}"),
 
-        new("en-US", "ui.text.dpapidecryptionsuccessfulciphertextlengtebb9a2.success", "DPAPI decryption successful Ciphertext length={CipherLen} Plaintext length={PlainLen}"),
-        new("ja-JP", "ui.text.dpapidecryptionsuccessfulciphertextlengtebb9a2.success", "DPAPI 復号成功 暗号文長={CipherLen} 平文長={PlainLen}"),
-        new("zh-CN", "ui.text.dpapidecryptionsuccessfulciphertextlengtebb9a2.success", "DPAPI 解密成功 密文长度={CipherLen} 明文长度={PlainLen}"),
-        new("zh-HK", "ui.text.dpapidecryptionsuccessfulciphertextlengtebb9a2.success", "DPAPI 解密成功 密文長度={CipherLen} 明文長度={PlainLen}"),
 
-        new("en-US", "ui.text.dpapidecryptiontheciphertextisemptyandth5223e6.message", "DPAPI decryption: the ciphertext is empty and the configuration password cannot be obtained"),
-        new("ja-JP", "ui.text.dpapidecryptiontheciphertextisemptyandth5223e6.message", "DPAPI 復号：暗号文が空のため設定パスワードを取得できません"),
-        new("zh-CN", "ui.text.dpapidecryptiontheciphertextisemptyandth5223e6.message", "DPAPI 解密：密文为空，无法得到配置密码"),
-        new("zh-HK", "ui.text.dpapidecryptiontheciphertextisemptyandth5223e6.message", "DPAPI 解密：密文為空，無法得到設定密碼"),
 
         new("en-US", "ui.text.draft.message", "Draft"),
         new("ja-JP", "ui.text.draft.message", "ドラフト"),
@@ -1110,65 +1404,65 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.driverversion.label", "驱动版本"),
         new("zh-HK", "ui.text.driverversion.label", "驅動版本"),
 
-        new("en-US", "ui.text.ecnexclusionfile.message", "Ecn exclusion list"),
-        new("ja-JP", "ui.text.ecnexclusionfile.message", "Ecn除外リスト"),
-        new("zh-CN", "ui.text.ecnexclusionfile.message", "Ecn排除清单"),
-        new("zh-HK", "ui.text.ecnexclusionfile.message", "Ecn排除清單"),
+        new("en-US", "ui.text.Ecnexclusionfile.message", "Ecn exclusion list"),
+        new("ja-JP", "ui.text.Ecnexclusionfile.message", "Ecn除外リスト"),
+        new("zh-CN", "ui.text.Ecnexclusionfile.message", "Ecn排除清单"),
+        new("zh-HK", "ui.text.Ecnexclusionfile.message", "Ecn排除清單"),
 
-        new("en-US", "ui.text.ecnexclusionlistdatetimenowyyyymmddhhmmssxlsx.message", "Ecn exclusion list_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
-        new("ja-JP", "ui.text.ecnexclusionlistdatetimenowyyyymmddhhmmssxlsx.message", "Ecn除外リスト_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
-        new("zh-CN", "ui.text.ecnexclusionlistdatetimenowyyyymmddhhmmssxlsx.message", "Ecn排除清单_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
-        new("zh-HK", "ui.text.ecnexclusionlistdatetimenowyyyymmddhhmmssxlsx.message", "Ecn排除清單_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
+        new("en-US", "ui.text.Ecnexclusionlistdatetimenowyyyymmddhhmmssxlsx.message", "Ecn exclusion list_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
+        new("ja-JP", "ui.text.Ecnexclusionlistdatetimenowyyyymmddhhmmssxlsx.message", "Ecn除外リスト_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
+        new("zh-CN", "ui.text.Ecnexclusionlistdatetimenowyyyymmddhhmmssxlsx.message", "Ecn排除清单_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
+        new("zh-HK", "ui.text.Ecnexclusionlistdatetimenowyyyymmddhhmmssxlsx.message", "Ecn排除清單_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
 
-        new("en-US", "ui.text.ecnmaster.message", "ECN master"),
-        new("ja-JP", "ui.text.ecnmaster.message", "設計変更マスター"),
-        new("zh-CN", "ui.text.ecnmaster.message", "设变主表"),
-        new("zh-HK", "ui.text.ecnmaster.message", "設變主表"),
+        new("en-US", "ui.text.Ecnmaster.message", "EcHeader"),
+        new("ja-JP", "ui.text.Ecnmaster.message", "設変ヘッダ"),
+        new("zh-CN", "ui.text.Ecnmaster.message", "设变主表"),
+        new("zh-HK", "ui.text.Ecnmaster.message", "設變主表"),
 
-        new("en-US", "ui.text.ecnmeeting.message", "ECN meeting"),
-        new("ja-JP", "ui.text.ecnmeeting.message", "設変会議"),
-        new("zh-CN", "ui.text.ecnmeeting.message", "设变会议"),
-        new("zh-HK", "ui.text.ecnmeeting.message", "設變會議"),
+        new("en-US", "ui.text.Ecnmeeting.message", "Ecn meeting"),
+        new("ja-JP", "ui.text.Ecnmeeting.message", "設変会議"),
+        new("zh-CN", "ui.text.Ecnmeeting.message", "设变会议"),
+        new("zh-HK", "ui.text.Ecnmeeting.message", "設變會議"),
 
-        new("en-US", "ui.text.ecnmeetingcontainsspecialcharactersp.invalid", "ECN meeting contains special characters. Please revise and try again."),
-        new("ja-JP", "ui.text.ecnmeetingcontainsspecialcharactersp.invalid", "設変会議に特殊文字が含まれています。修正してから再試行してください。"),
-        new("zh-CN", "ui.text.ecnmeetingcontainsspecialcharactersp.invalid", "设变会议包含特殊字符，请修改后重试。"),
-        new("zh-HK", "ui.text.ecnmeetingcontainsspecialcharactersp.invalid", "設變會議包含特殊字元，請修改後重試。"),
+        new("en-US", "ui.text.Ecnmeetingcontainsspecialcharactersp.invalid", "Ecn meeting contains special characters. Please revise and try again."),
+        new("ja-JP", "ui.text.Ecnmeetingcontainsspecialcharactersp.invalid", "設変会議に特殊文字が含まれています。修正してから再試行してください。"),
+        new("zh-CN", "ui.text.Ecnmeetingcontainsspecialcharactersp.invalid", "设变会议包含特殊字符，请修改后重试。"),
+        new("zh-HK", "ui.text.Ecnmeetingcontainsspecialcharactersp.invalid", "設變會議包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.ecnno.label", "ECN No."),
-        new("ja-JP", "ui.text.ecnno.label", "設計変更番号"),
-        new("zh-CN", "ui.text.ecnno.label", "设变号"),
-        new("zh-HK", "ui.text.ecnno.label", "設變號"),
+        new("en-US", "ui.text.Ecnno.label", "Ecn No."),
+        new("ja-JP", "ui.text.Ecnno.label", "設計変更番号"),
+        new("zh-CN", "ui.text.Ecnno.label", "设变号"),
+        new("zh-HK", "ui.text.Ecnno.label", "設變號"),
 
-        new("en-US", "ui.text.ecnnumber.message", "ECN number"),
-        new("ja-JP", "ui.text.ecnnumber.message", "設変番号"),
-        new("zh-CN", "ui.text.ecnnumber.message", "设变号码"),
-        new("zh-HK", "ui.text.ecnnumber.message", "設變號碼"),
+        new("en-US", "ui.text.Ecnnumber.message", "Ecn number"),
+        new("ja-JP", "ui.text.Ecnnumber.message", "設変番号"),
+        new("zh-CN", "ui.text.Ecnnumber.message", "设变号码"),
+        new("zh-HK", "ui.text.Ecnnumber.message", "設變號碼"),
 
-        new("en-US", "ui.text.ecnnumbercontainsspecialcharacterspl.invalid", "ECN number contains special characters. Please revise and try again."),
-        new("ja-JP", "ui.text.ecnnumbercontainsspecialcharacterspl.invalid", "設変番号に特殊文字が含まれています。修正してから再試行してください。"),
-        new("zh-CN", "ui.text.ecnnumbercontainsspecialcharacterspl.invalid", "设变号码包含特殊字符，请修改后重试。"),
-        new("zh-HK", "ui.text.ecnnumbercontainsspecialcharacterspl.invalid", "設變號碼包含特殊字元，請修改後重試。"),
+        new("en-US", "ui.text.Ecnnumbercontainsspecialcharacterspl.invalid", "Ecn number contains special characters. Please revise and try again."),
+        new("ja-JP", "ui.text.Ecnnumbercontainsspecialcharacterspl.invalid", "設変番号に特殊文字が含まれています。修正してから再試行してください。"),
+        new("zh-CN", "ui.text.Ecnnumbercontainsspecialcharacterspl.invalid", "设变号码包含特殊字符，请修改后重试。"),
+        new("zh-HK", "ui.text.Ecnnumbercontainsspecialcharacterspl.invalid", "設變號碼包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.ecnpreviewdatetimenowyyyymmddhhmmssxlsx.message", "Ecn preview_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
-        new("ja-JP", "ui.text.ecnpreviewdatetimenowyyyymmddhhmmssxlsx.message", "Ecnプレビュー_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
-        new("zh-CN", "ui.text.ecnpreviewdatetimenowyyyymmddhhmmssxlsx.message", "Ecn预览_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
-        new("zh-HK", "ui.text.ecnpreviewdatetimenowyyyymmddhhmmssxlsx.message", "Ecn預覽_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
+        new("en-US", "ui.text.Ecnpreviewdatetimenowyyyymmddhhmmssxlsx.message", "Ecn preview_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
+        new("ja-JP", "ui.text.Ecnpreviewdatetimenowyyyymmddhhmmssxlsx.message", "Ecnプレビュー_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
+        new("zh-CN", "ui.text.Ecnpreviewdatetimenowyyyymmddhhmmssxlsx.message", "Ecn预览_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
+        new("zh-HK", "ui.text.Ecnpreviewdatetimenowyyyymmddhhmmssxlsx.message", "Ecn預覽_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx"),
 
-        new("en-US", "ui.text.ecnpreviewfile.message", "Ecn preview"),
-        new("ja-JP", "ui.text.ecnpreviewfile.message", "Ecnプレビュー"),
-        new("zh-CN", "ui.text.ecnpreviewfile.message", "Ecn预览"),
-        new("zh-HK", "ui.text.ecnpreviewfile.message", "Ecn預覽"),
+        new("en-US", "ui.text.Ecnpreviewfile.message", "Ecn preview"),
+        new("ja-JP", "ui.text.Ecnpreviewfile.message", "Ecnプレビュー"),
+        new("zh-CN", "ui.text.Ecnpreviewfile.message", "Ecn预览"),
+        new("zh-HK", "ui.text.Ecnpreviewfile.message", "Ecn預覽"),
 
-        new("en-US", "ui.text.ecnquery.hint", "Engineering change query"),
-        new("ja-JP", "ui.text.ecnquery.hint", "設変検索"),
-        new("zh-CN", "ui.text.ecnquery.hint", "设变查询"),
-        new("zh-HK", "ui.text.ecnquery.hint", "設變查詢"),
+        new("en-US", "ui.text.Ecnquery.hint", "Open engineering change query"),
+        new("ja-JP", "ui.text.Ecnquery.hint", "設変検索を開く"),
+        new("zh-CN", "ui.text.Ecnquery.hint", "打开设变查询"),
+        new("zh-HK", "ui.text.Ecnquery.hint", "開啟設變查詢"),
 
-        new("en-US", "ui.text.ecnquery.menu", "Engineering change query"),
-        new("ja-JP", "ui.text.ecnquery.menu", "設変検索"),
-        new("zh-CN", "ui.text.ecnquery.menu", "设变查询"),
-        new("zh-HK", "ui.text.ecnquery.menu", "設變查詢"),
+        new("en-US", "ui.text.Ecnquery.menu", "Ec Query"),
+        new("ja-JP", "ui.text.Ecnquery.menu", "設変検索"),
+        new("zh-CN", "ui.text.Ecnquery.menu", "设变查询"),
+        new("zh-HK", "ui.text.Ecnquery.menu", "設變查詢"),
 
         new("en-US", "ui.text.ecsubtxtnotfound.message", "Ec-sub.txt not found."),
         new("ja-JP", "ui.text.ecsubtxtnotfound.message", "ec-sub.txtが見つかりません。"),
@@ -1180,38 +1474,38 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.ectxtnotfound.message", "未找到 ec.txt。"),
         new("zh-HK", "ui.text.ectxtnotfound.message", "未找到 ec.txt。"),
 
-        new("en-US", "ui.text.edit.hint", "Edit"),
-        new("ja-JP", "ui.text.edit.hint", "編集"),
-        new("zh-CN", "ui.text.edit.hint", "编辑"),
-        new("zh-HK", "ui.text.edit.hint", "編輯"),
+        new("en-US", "ui.text.edit.hint", "Edit the selected record"),
+        new("ja-JP", "ui.text.edit.hint", "選択したレコードを編集"),
+        new("zh-CN", "ui.text.edit.hint", "编辑所选记录"),
+        new("zh-HK", "ui.text.edit.hint", "編輯所選記錄"),
 
         new("en-US", "ui.text.edit.label", "Edit"),
         new("ja-JP", "ui.text.edit.label", "編集"),
         new("zh-CN", "ui.text.edit.label", "编辑"),
         new("zh-HK", "ui.text.edit.label", "編輯"),
 
-        new("en-US", "ui.text.editlanguage.label", "EditLanguage"),
-        new("ja-JP", "ui.text.editlanguage.label", "言語を編集"),
-        new("zh-CN", "ui.text.editlanguage.label", "编辑语言"),
-        new("zh-HK", "ui.text.editlanguage.label", "編輯語言"),
+        new("en-US", "ui.text.editculture.label", "Edit Culture"),
+        new("ja-JP", "ui.text.editculture.label", "言語編集"),
+        new("zh-CN", "ui.text.editculture.label", "编辑语言"),
+        new("zh-HK", "ui.text.editculture.label", "編輯語言"),
 
-        new("en-US", "ui.text.editpermissions.message", "Edit system menus"),
-        new("ja-JP", "ui.text.editpermissions.message", "システムメニューの編集"),
-        new("zh-CN", "ui.text.editpermissions.message", "编辑系统菜单"),
-        new("zh-HK", "ui.text.editpermissions.message", "編輯系統選單"),
+        new("en-US", "ui.text.editPerms.message", "Edit Menus"),
+        new("ja-JP", "ui.text.editPerms.message", "メニュー編集"),
+        new("zh-CN", "ui.text.editPerms.message", "编辑系统菜单"),
+        new("zh-HK", "ui.text.editPerms.message", "編輯系統選單"),
 
         new("en-US", "ui.text.editrole.message", "Edit role"),
-        new("ja-JP", "ui.text.editrole.message", "役割の編集"),
+        new("ja-JP", "ui.text.editrole.message", "役割編集"),
         new("zh-CN", "ui.text.editrole.message", "编辑角色"),
         new("zh-HK", "ui.text.editrole.message", "編輯角色"),
 
-        new("en-US", "ui.text.editrolepermissions.message", "Edit role menus"),
-        new("ja-JP", "ui.text.editrolepermissions.message", "ロールメニューの編集"),
-        new("zh-CN", "ui.text.editrolepermissions.message", "编辑角色菜单"),
-        new("zh-HK", "ui.text.editrolepermissions.message", "編輯角色選單"),
+        new("en-US", "ui.text.editrolePerms.message", "Edit Role Menuss"),
+        new("ja-JP", "ui.text.editrolePerms.message", "ロールメニュー編集"),
+        new("zh-CN", "ui.text.editrolePerms.message", "编辑角色菜单"),
+        new("zh-HK", "ui.text.editrolePerms.message", "編輯角色選單"),
 
-        new("en-US", "ui.text.edittranslation.label", "EditTranslation"),
-        new("ja-JP", "ui.text.edittranslation.label", "翻訳を編集"),
+        new("en-US", "ui.text.edittranslation.label", "Edit Translation"),
+        new("ja-JP", "ui.text.edittranslation.label", "翻訳編集"),
         new("zh-CN", "ui.text.edittranslation.label", "编辑翻译"),
         new("zh-HK", "ui.text.edittranslation.label", "編輯翻譯"),
 
@@ -1220,8 +1514,8 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.edituser.message", "编辑用户"),
         new("zh-HK", "ui.text.edituser.message", "編輯用戶"),
 
-        new("en-US", "ui.text.edituserrole.message", "Edit user role"),
-        new("ja-JP", "ui.text.edituserrole.message", "ユーザー役割の編集"),
+        new("en-US", "ui.text.edituserrole.message", "Edit User Roles"),
+        new("ja-JP", "ui.text.edituserrole.message", "ユーザー役割編集"),
         new("zh-CN", "ui.text.edituserrole.message", "编辑角色用户"),
         new("zh-HK", "ui.text.edituserrole.message", "編輯角色用戶"),
 
@@ -1229,6 +1523,11 @@ public static class TaktUiCatalog
         new("ja-JP", "ui.text.enabled.label", "有効かどうか"),
         new("zh-CN", "ui.text.enabled.label", "是否启用"),
         new("zh-HK", "ui.text.enabled.label", "是否啟用"),
+
+        new("en-US", "ui.text.isdeleted.label", "Deleted"),
+        new("ja-JP", "ui.text.isdeleted.label", "削除済み"),
+        new("zh-CN", "ui.text.isdeleted.label", "是否删除"),
+        new("zh-HK", "ui.text.isdeleted.label", "是否刪除"),
 
         new("en-US", "ui.text.enddate.placeholder", "End date"),
         new("ja-JP", "ui.text.enddate.placeholder", "終了日"),
@@ -1259,7 +1558,6 @@ public static class TaktUiCatalog
         new("ja-JP", "ui.text.enterthepagenumberandpressenterorclickjump.message", "ページ番号を入力してからEnterキーを押すか、ジャンプをクリックしてください"),
         new("zh-CN", "ui.text.enterthepagenumberandpressenterorclickjump.message", "输入页码后回车或点跳转"),
         new("zh-HK", "ui.text.enterthepagenumberandpressenterorclickjump.message", "輸入頁碼後回車或點跳轉"),
-
 
         new("en-US", "ui.text.errordetails.error", "Error details"),
         new("ja-JP", "ui.text.errordetails.error", "エラーの詳細"),
@@ -1306,10 +1604,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.exclusioncountn0items.message", "{exclusionCount:N0} 条"),
         new("zh-HK", "ui.text.exclusioncountn0items.message", "{exclusionCount:N0} 條"),
 
-        new("en-US", "ui.text.exclusionlist.hint", "Exclusion List"),
-        new("ja-JP", "ui.text.exclusionlist.hint", "除外リスト"),
-        new("zh-CN", "ui.text.exclusionlist.hint", "排除清单"),
-        new("zh-HK", "ui.text.exclusionlist.hint", "排除清單"),
+        new("en-US", "ui.text.exclusionlist.hint", "View change orders excluded from this import"),
+        new("ja-JP", "ui.text.exclusionlist.hint", "今回の取込から除外された設変を表示"),
+        new("zh-CN", "ui.text.exclusionlist.hint", "查看本次导入排除的设变清单"),
+        new("zh-HK", "ui.text.exclusionlist.hint", "查看本次匯入排除的設變清單"),
 
         new("en-US", "ui.text.exclusionlist.label", "Exclusion List"),
         new("ja-JP", "ui.text.exclusionlist.label", "除外リスト"),
@@ -1326,25 +1624,26 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.execute.message", "执行"),
         new("zh-HK", "ui.text.execute.message", "執行"),
 
-        new("en-US", "ui.text.exitoperationlogfailedtoobtainconnection708d72.error", "Exit operation log: Failed to obtain connection information"),
-        new("ja-JP", "ui.text.exitoperationlogfailedtoobtainconnection708d72.error", "操作ログからログアウト：接続情報の取得に失敗しました"),
-        new("zh-CN", "ui.text.exitoperationlogfailedtoobtainconnection708d72.error", "退出操作日志：获取连接信息失败"),
-        new("zh-HK", "ui.text.exitoperationlogfailedtoobtainconnection708d72.error", "退出操作日誌：獲取連線資訊失敗"),
 
-        new("en-US", "ui.text.exitprogram.hint", "Exit program"),
-        new("ja-JP", "ui.text.exitprogram.hint", "プログラムを終了する"),
-        new("zh-CN", "ui.text.exitprogram.hint", "退出程序"),
-        new("zh-HK", "ui.text.exitprogram.hint", "退出程式"),
+        new("en-US", "ui.text.exitprogram.hint", "Exit the current program"),
+        new("ja-JP", "ui.text.exitprogram.hint", "現在のプログラムを終了"),
+        new("zh-CN", "ui.text.exitprogram.hint", "退出当前程序"),
+        new("zh-HK", "ui.text.exitprogram.hint", "退出目前程式"),
 
-        new("en-US", "ui.text.export.hint", "Export"),
-        new("ja-JP", "ui.text.export.hint", "エクスポート"),
-        new("zh-CN", "ui.text.export.hint", "导出"),
-        new("zh-HK", "ui.text.export.hint", "匯出"),
+        new("en-US", "ui.text.export.hint", "Export the current list"),
+        new("ja-JP", "ui.text.export.hint", "現在の一覧をエクスポート"),
+        new("zh-CN", "ui.text.export.hint", "导出当前列表"),
+        new("zh-HK", "ui.text.export.hint", "匯出目前清單"),
 
         new("en-US", "ui.text.export.label", "Export"),
         new("ja-JP", "ui.text.export.label", "エクスポート"),
         new("zh-CN", "ui.text.export.label", "导出"),
         new("zh-HK", "ui.text.export.label", "匯出"),
+
+        new("en-US", "ui.text.extfield.label", "Extra field"),
+        new("ja-JP", "ui.text.extfield.label", "拡張フィールド"),
+        new("zh-CN", "ui.text.extfield.label", "扩展字段"),
+        new("zh-HK", "ui.text.extfield.label", "擴展欄位"),
 
         new("en-US", "ui.text.exportcanceled.message", "Export canceled"),
         new("ja-JP", "ui.text.exportcanceled.message", "エクスポートがキャンセルされました"),
@@ -1356,10 +1655,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.exportcanceledlabel.message", "已取消导出{label}。"),
         new("zh-HK", "ui.text.exportcanceledlabel.message", "已取消匯出{label}。"),
 
-        new("en-US", "ui.text.exportcanceledlanguage.success", "Export canceledLanguage。"),
-        new("ja-JP", "ui.text.exportcanceledlanguage.success", "言語のエクスポートをキャンセルしました。"),
-        new("zh-CN", "ui.text.exportcanceledlanguage.success", "已取消导出语言。"),
-        new("zh-HK", "ui.text.exportcanceledlanguage.success", "已取消匯出語言。"),
+        new("en-US", "ui.text.exportcanceledculture.success", "Export canceledCulture。"),
+        new("ja-JP", "ui.text.exportcanceledculture.success", "言語のエクスポートをキャンセルしました。"),
+        new("zh-CN", "ui.text.exportcanceledculture.success", "已取消导出语言。"),
+        new("zh-HK", "ui.text.exportcanceledculture.success", "已取消匯出語言。"),
 
         new("en-US", "ui.text.exportcanceledtranslation.success", "Export canceledTranslation。"),
         new("ja-JP", "ui.text.exportcanceledtranslation.success", "翻訳のエクスポートをキャンセルしました。"),
@@ -1386,10 +1685,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.exportfailed.error", "导出失败"),
         new("zh-HK", "ui.text.exportfailed.error", "匯出失敗"),
 
-        new("en-US", "ui.text.exportlanguagefailed.error", "ExportLanguagefailed"),
-        new("ja-JP", "ui.text.exportlanguagefailed.error", "言語のエクスポートに失敗しました"),
-        new("zh-CN", "ui.text.exportlanguagefailed.error", "导出语言失败"),
-        new("zh-HK", "ui.text.exportlanguagefailed.error", "匯出語言失敗"),
+        new("en-US", "ui.text.exportculturefailed.error", "ExportCulturefailed"),
+        new("ja-JP", "ui.text.exportculturefailed.error", "言語のエクスポートに失敗しました"),
+        new("zh-CN", "ui.text.exportculturefailed.error", "导出语言失败"),
+        new("zh-HK", "ui.text.exportculturefailed.error", "匯出語言失敗"),
 
         new("en-US", "ui.text.exportpreview.message", "Export preview"),
         new("ja-JP", "ui.text.exportpreview.message", "プレビューのエクスポート"),
@@ -1421,22 +1720,22 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.failedtoaddcharacter.error", "新增角色失败"),
         new("zh-HK", "ui.text.failedtoaddcharacter.error", "新增角色失敗"),
 
-        new("en-US", "ui.text.failedtoaddpermission.error", "Failed to add system menu"),
+        new("en-US", "ui.text.failedtoaddpermission.error", "Failed to Add Menu"),
         new("ja-JP", "ui.text.failedtoaddpermission.error", "システムメニューの追加に失敗しました"),
         new("zh-CN", "ui.text.failedtoaddpermission.error", "新增系统菜单失败"),
         new("zh-HK", "ui.text.failedtoaddpermission.error", "新增系統選單失敗"),
 
-        new("en-US", "ui.text.failedtoaddrolepermissions.error", "Failed to add role menus"),
-        new("ja-JP", "ui.text.failedtoaddrolepermissions.error", "ロールメニューの追加に失敗しました"),
-        new("zh-CN", "ui.text.failedtoaddrolepermissions.error", "新增角色菜单失败"),
-        new("zh-HK", "ui.text.failedtoaddrolepermissions.error", "新增角色選單失敗"),
+        new("en-US", "ui.text.failedtoaddrolePerms.error", "Failed to add Role Menuss"),
+        new("ja-JP", "ui.text.failedtoaddrolePerms.error", "ロールメニューの追加に失敗しました"),
+        new("zh-CN", "ui.text.failedtoaddrolePerms.error", "新增角色菜单失败"),
+        new("zh-HK", "ui.text.failedtoaddrolePerms.error", "新增角色選單失敗"),
 
         new("en-US", "ui.text.failedtoadduser.error", "Failed to add user"),
         new("ja-JP", "ui.text.failedtoadduser.error", "ユーザーの追加に失敗しました"),
         new("zh-CN", "ui.text.failedtoadduser.error", "新增用户失败"),
         new("zh-HK", "ui.text.failedtoadduser.error", "新增用戶失敗"),
 
-        new("en-US", "ui.text.failedtoadduserrole.error", "Failed to add user role"),
+        new("en-US", "ui.text.failedtoadduserrole.error", "Failed to Add user Roles"),
         new("ja-JP", "ui.text.failedtoadduserrole.error", "ユーザーロールの追加に失敗しました"),
         new("zh-CN", "ui.text.failedtoadduserrole.error", "新增角色用户失败"),
         new("zh-HK", "ui.text.failedtoadduserrole.error", "新增角色用戶失敗"),
@@ -1451,23 +1750,23 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.failedtoapplythemetohelppagemodemode.error", "帮助页套用主题失败 Mode={Mode}"),
         new("zh-HK", "ui.text.failedtoapplythemetohelppagemodemode.error", "幫助頁套用主題失敗 Mode={Mode}"),
 
-        new("en-US", "ui.text.failedtoassignpermissions.error", "Failed to assign system menus"),
-        new("ja-JP", "ui.text.failedtoassignpermissions.error", "システムメニューの割り当てに失敗しました"),
-        new("zh-CN", "ui.text.failedtoassignpermissions.error", "分配系统菜单失败"),
-        new("zh-HK", "ui.text.failedtoassignpermissions.error", "分配系統選單失敗"),
+        new("en-US", "ui.text.failedtoassignPerms.error", "Failed to assign system menus"),
+        new("ja-JP", "ui.text.failedtoassignPerms.error", "システムメニューの割当に失敗しました"),
+        new("zh-CN", "ui.text.failedtoassignPerms.error", "分配系统菜单失败"),
+        new("zh-HK", "ui.text.failedtoassignPerms.error", "分配系統選單失敗"),
 
         new("en-US", "ui.text.failedtoassignrole.error", "Failed to assign role"),
-        new("ja-JP", "ui.text.failedtoassignrole.error", "役割の割り当てに失敗しました"),
+        new("ja-JP", "ui.text.failedtoassignrole.error", "役割の割当に失敗しました"),
         new("zh-CN", "ui.text.failedtoassignrole.error", "分配角色失败"),
         new("zh-HK", "ui.text.failedtoassignrole.error", "分配角色失敗"),
 
-        new("en-US", "ui.text.failedtoassignrolepermissions.error", "Failed to assign role menus"),
-        new("ja-JP", "ui.text.failedtoassignrolepermissions.error", "ロールメニューの割り当てに失敗しました"),
-        new("zh-CN", "ui.text.failedtoassignrolepermissions.error", "分配角色菜单失败"),
-        new("zh-HK", "ui.text.failedtoassignrolepermissions.error", "分配角色選單失敗"),
+        new("en-US", "ui.text.failedtoassignrolePerms.error", "Failed to assign Role Menuss"),
+        new("ja-JP", "ui.text.failedtoassignrolePerms.error", "ロールメニューの割当に失敗しました"),
+        new("zh-CN", "ui.text.failedtoassignrolePerms.error", "分配角色菜单失败"),
+        new("zh-HK", "ui.text.failedtoassignrolePerms.error", "分配角色選單失敗"),
 
         new("en-US", "ui.text.failedtoassignuser.error", "Failed to assign user"),
-        new("ja-JP", "ui.text.failedtoassignuser.error", "ユーザーの割り当てに失敗しました"),
+        new("ja-JP", "ui.text.failedtoassignuser.error", "ユーザー割当に失敗しました"),
         new("zh-CN", "ui.text.failedtoassignuser.error", "分配用户失败"),
         new("zh-HK", "ui.text.failedtoassignuser.error", "分配用戶失敗"),
 
@@ -1481,17 +1780,17 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.failedtodeleterole.error", "删除角色失败"),
         new("zh-HK", "ui.text.failedtodeleterole.error", "刪除角色失敗"),
 
-        new("en-US", "ui.text.failedtodeleterolepermissions.error", "Failed to delete role menus"),
-        new("ja-JP", "ui.text.failedtodeleterolepermissions.error", "ロールメニューの削除に失敗しました"),
-        new("zh-CN", "ui.text.failedtodeleterolepermissions.error", "删除角色菜单失败"),
-        new("zh-HK", "ui.text.failedtodeleterolepermissions.error", "刪除角色選單失敗"),
+        new("en-US", "ui.text.failedtodeleterolePerms.error", "Failed to delete Role Menuss"),
+        new("ja-JP", "ui.text.failedtodeleterolePerms.error", "ロールメニューの削除に失敗しました"),
+        new("zh-CN", "ui.text.failedtodeleterolePerms.error", "删除角色菜单失败"),
+        new("zh-HK", "ui.text.failedtodeleterolePerms.error", "刪除角色選單失敗"),
 
         new("en-US", "ui.text.failedtodeleteuser.error", "Failed to delete user"),
         new("ja-JP", "ui.text.failedtodeleteuser.error", "ユーザーの削除に失敗しました"),
         new("zh-CN", "ui.text.failedtodeleteuser.error", "删除用户失败"),
         new("zh-HK", "ui.text.failedtodeleteuser.error", "刪除用戶失敗"),
 
-        new("en-US", "ui.text.failedtodeleteuserrole.error", "Failed to delete user role"),
+        new("en-US", "ui.text.failedtodeleteuserrole.error", "Failed to delete User Roles"),
         new("ja-JP", "ui.text.failedtodeleteuserrole.error", "ユーザーロールの削除に失敗しました"),
         new("zh-CN", "ui.text.failedtodeleteuserrole.error", "删除角色用户失败"),
         new("zh-HK", "ui.text.failedtodeleteuserrole.error", "刪除角色用戶失敗"),
@@ -1501,23 +1800,23 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.failedtoloadhelppathpath.error", "加载帮助失败 Path={Path}"),
         new("zh-HK", "ui.text.failedtoloadhelppathpath.error", "載入幫助失敗 Path={Path}"),
 
-        new("en-US", "ui.text.failedtoloadmultiplelanguagesafterloggingin.error", "Failed to load multiple languages after logging in"),
-        new("ja-JP", "ui.text.failedtoloadmultiplelanguagesafterloggingin.error", "ログイン後に複数の言語をロードできませんでした"),
-        new("zh-CN", "ui.text.failedtoloadmultiplelanguagesafterloggingin.error", "登录后加载多语言失败"),
-        new("zh-HK", "ui.text.failedtoloadmultiplelanguagesafterloggingin.error", "登入後載入多語言失敗"),
+        new("en-US", "ui.text.failedtoloadmultipleculturesafterloggingin.error", "Failed to load multiple cultures after logging in"),
+        new("ja-JP", "ui.text.failedtoloadmultipleculturesafterloggingin.error", "ログイン後に複数の言語をロードできませんでした"),
+        new("zh-CN", "ui.text.failedtoloadmultipleculturesafterloggingin.error", "登录后加载多语言失败"),
+        new("zh-HK", "ui.text.failedtoloadmultipleculturesafterloggingin.error", "登入後載入多語言失敗"),
 
-        new("en-US", "ui.text.failedtoloadpermissions.error", "Failed to load system menus:"),
-        new("ja-JP", "ui.text.failedtoloadpermissions.error", "システムメニューの読み込みに失敗しました："),
-        new("zh-CN", "ui.text.failedtoloadpermissions.error", "加载系统菜单失败："),
-        new("zh-HK", "ui.text.failedtoloadpermissions.error", "載入系統選單失敗："),
+        new("en-US", "ui.text.failedtoloadPerms.error", "Failed to load system menus:"),
+        new("ja-JP", "ui.text.failedtoloadPerms.error", "システムメニューの読み込みに失敗しました："),
+        new("zh-CN", "ui.text.failedtoloadPerms.error", "加载系统菜单失败："),
+        new("zh-HK", "ui.text.failedtoloadPerms.error", "載入系統選單失敗："),
 
-        new("en-US", "ui.text.failedtoloadsubtable.error", "Failed to load subtable"),
-        new("ja-JP", "ui.text.failedtoloadsubtable.error", "サブテーブルの読み込みに失敗しました"),
+        new("en-US", "ui.text.failedtoloadsubtable.error", "Failed to load Line"),
+        new("ja-JP", "ui.text.failedtoloadsubtable.error", "明細行の読み込みに失敗しました"),
         new("zh-CN", "ui.text.failedtoloadsubtable.error", "加载子表失败"),
         new("zh-HK", "ui.text.failedtoloadsubtable.error", "載入子表失敗"),
 
-        new("en-US", "ui.text.failedtoloadsubtable2.error", "Failed to load subtable:"),
-        new("ja-JP", "ui.text.failedtoloadsubtable2.error", "サブテーブルの読み込みに失敗しました："),
+        new("en-US", "ui.text.failedtoloadsubtable2.error", "Failed to load Line:"),
+        new("ja-JP", "ui.text.failedtoloadsubtable2.error", "明細行の読み込みに失敗しました："),
         new("zh-CN", "ui.text.failedtoloadsubtable2.error", "加载子表失败："),
         new("zh-HK", "ui.text.failedtoloadsubtable2.error", "載入子表失敗："),
 
@@ -1536,10 +1835,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.failedtoreaddirectoryconfigurationpathpath.error", "读取目录配置失败 Path={Path}"),
         new("zh-HK", "ui.text.failedtoreaddirectoryconfigurationpathpath.error", "讀取目錄設定失敗 Path={Path}"),
 
-        new("en-US", "ui.text.failedtoreadlanguagepathpath.error", "Failed to read language Path={Path}"),
-        new("ja-JP", "ui.text.failedtoreadlanguagepathpath.error", "言語の読み取りに失敗しました Path={Path}"),
-        new("zh-CN", "ui.text.failedtoreadlanguagepathpath.error", "读取语言失败 Path={Path}"),
-        new("zh-HK", "ui.text.failedtoreadlanguagepathpath.error", "讀取語言失敗 Path={Path}"),
+        new("en-US", "ui.text.failedtoreadculturepathpath.error", "Failed to read culture Path={Path}"),
+        new("ja-JP", "ui.text.failedtoreadculturepathpath.error", "言語の読み取りに失敗しました Path={Path}"),
+        new("zh-CN", "ui.text.failedtoreadculturepathpath.error", "读取语言失败 Path={Path}"),
+        new("zh-HK", "ui.text.failedtoreadculturepathpath.error", "讀取語言失敗 Path={Path}"),
 
         new("en-US", "ui.text.failedtoreadtopicpathpath.error", "Failed to read topic Path={Path}"),
         new("ja-JP", "ui.text.failedtoreadtopicpathpath.error", "テーマの読み取りに失敗しました Path={Path}"),
@@ -1551,20 +1850,20 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.failedtosavecharacter.error", "保存角色失败"),
         new("zh-HK", "ui.text.failedtosavecharacter.error", "儲存角色失敗"),
 
-        new("en-US", "ui.text.failedtosavelanguagepathpath.error", "Failed to save language Path={Path}"),
-        new("ja-JP", "ui.text.failedtosavelanguagepathpath.error", "言語パス={Path}の保存に失敗しました"),
-        new("zh-CN", "ui.text.failedtosavelanguagepathpath.error", "保存语言失败 Path={Path}"),
-        new("zh-HK", "ui.text.failedtosavelanguagepathpath.error", "儲存語言失敗 Path={Path}"),
+        new("en-US", "ui.text.failedtosaveculturepathpath.error", "Failed to save culture Path={Path}"),
+        new("ja-JP", "ui.text.failedtosaveculturepathpath.error", "言語パス={Path}の保存に失敗しました"),
+        new("zh-CN", "ui.text.failedtosaveculturepathpath.error", "保存语言失败 Path={Path}"),
+        new("zh-HK", "ui.text.failedtosaveculturepathpath.error", "儲存語言失敗 Path={Path}"),
 
-        new("en-US", "ui.text.failedtosavepermissions.error", "Failed to save system menus"),
-        new("ja-JP", "ui.text.failedtosavepermissions.error", "システムメニューを保存できませんでした"),
-        new("zh-CN", "ui.text.failedtosavepermissions.error", "保存系统菜单失败"),
-        new("zh-HK", "ui.text.failedtosavepermissions.error", "儲存系統選單失敗"),
+        new("en-US", "ui.text.failedtosavePerms.error", "Failed to save system menus"),
+        new("ja-JP", "ui.text.failedtosavePerms.error", "システムメニューを保存できませんでした"),
+        new("zh-CN", "ui.text.failedtosavePerms.error", "保存系统菜单失败"),
+        new("zh-HK", "ui.text.failedtosavePerms.error", "儲存系統選單失敗"),
 
-        new("en-US", "ui.text.failedtosaverolepermissions.error", "Failed to save role menus"),
-        new("ja-JP", "ui.text.failedtosaverolepermissions.error", "ロールメニューを保存できませんでした"),
-        new("zh-CN", "ui.text.failedtosaverolepermissions.error", "保存角色菜单失败"),
-        new("zh-HK", "ui.text.failedtosaverolepermissions.error", "儲存角色選單失敗"),
+        new("en-US", "ui.text.failedtosaverolePerms.error", "Failed to save Role Menuss"),
+        new("ja-JP", "ui.text.failedtosaverolePerms.error", "ロールメニューを保存できませんでした"),
+        new("zh-CN", "ui.text.failedtosaverolePerms.error", "保存角色菜单失败"),
+        new("zh-HK", "ui.text.failedtosaverolePerms.error", "儲存角色選單失敗"),
 
         new("en-US", "ui.text.failedtosavetopicpathpath.error", "Failed to save topic Path={Path}"),
         new("ja-JP", "ui.text.failedtosavetopicpathpath.error", "トピックのパス={Path}を保存できませんでした"),
@@ -1576,15 +1875,15 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.failedtosaveuser.error", "保存用户失败"),
         new("zh-HK", "ui.text.failedtosaveuser.error", "儲存用戶失敗"),
 
-        new("en-US", "ui.text.failedtosaveuserrole.error", "Failed to save user role"),
+        new("en-US", "ui.text.failedtosaveuserrole.error", "Failed to save User Roles"),
         new("ja-JP", "ui.text.failedtosaveuserrole.error", "ユーザー役割の保存に失敗しました"),
         new("zh-CN", "ui.text.failedtosaveuserrole.error", "保存角色用户失败"),
         new("zh-HK", "ui.text.failedtosaveuserrole.error", "儲存角色用戶失敗"),
 
-        new("en-US", "ui.text.failedtoswitchlanguagecodecode.error", "Failed to switch language Code={Code}"),
-        new("ja-JP", "ui.text.failedtoswitchlanguagecodecode.error", "言語の切り替えに失敗しました Code={Code}"),
-        new("zh-CN", "ui.text.failedtoswitchlanguagecodecode.error", "切换语言失败 Code={Code}"),
-        new("zh-HK", "ui.text.failedtoswitchlanguagecodecode.error", "切換語言失敗 Code={Code}"),
+        new("en-US", "ui.text.failedtoswitchculturecodecode.error", "Failed to switch culture Code={Code}"),
+        new("ja-JP", "ui.text.failedtoswitchculturecodecode.error", "言語の切り替えに失敗しました Code={Code}"),
+        new("zh-CN", "ui.text.failedtoswitchculturecodecode.error", "切换语言失败 Code={Code}"),
+        new("zh-HK", "ui.text.failedtoswitchculturecodecode.error", "切換語言失敗 Code={Code}"),
 
         new("en-US", "ui.text.failure.error", "Failure:"),
         new("ja-JP", "ui.text.failure.error", "失敗："),
@@ -1596,10 +1895,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.fielddialogdisplayfailedtitle.error", "字段对话框显示失败：{Title}"),
         new("zh-HK", "ui.text.fielddialogdisplayfailedtitle.error", "字段對話框顯示失敗：{Title}"),
 
-        new("en-US", "ui.text.fieldnamecontainsillegalcharactersandcon82cc81.message", "{fieldName} contains illegal characters (; ' \" and control characters are prohibited)."),
-        new("ja-JP", "ui.text.fieldnamecontainsillegalcharactersandcon82cc81.message", "{fieldName} には不正な文字が含まれています (; ' \" および制御文字は禁止されています)。"),
-        new("zh-CN", "ui.text.fieldnamecontainsillegalcharactersandcon82cc81.message", "{fieldName}含非法字符（禁止 ; ' \" 与控制符）。"),
-        new("zh-HK", "ui.text.fieldnamecontainsillegalcharactersandcon82cc81.message", "{fieldName}含非法字元（禁止 ; ' \" 與控制符）。"),
+        new("en-US", "ui.text.containsillegalcharactersandcontrolchara.message", "{fieldName} contains illegal characters (; ' \" and control characters are prohibited)."),
+        new("ja-JP", "ui.text.containsillegalcharactersandcontrolchara.message", "{fieldName} には不正な文字が含まれています (; ' \" および制御文字は禁止されています)。"),
+        new("zh-CN", "ui.text.containsillegalcharactersandcontrolchara.message", "{fieldName}含非法字符（禁止 ; ' \" 与控制符）。"),
+        new("zh-HK", "ui.text.containsillegalcharactersandcontrolchara.message", "{fieldName}含非法字元（禁止 ; ' \" 與控制符）。"),
 
         new("en-US", "ui.text.fieldcontainssqldsnippet.error", "{field} contains a disallowed database statement fragment: {snippet} ({codes}). Context: {context}"),
         new("ja-JP", "ui.text.fieldcontainssqldsnippet.error", "{field}に許可されていないデータベース文の断片が含まれています：{snippet}（{codes}）。前後：{context}"),
@@ -1616,10 +1915,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.filesystem.label", "文件系统"),
         new("zh-HK", "ui.text.filesystem.label", "檔案系統"),
 
-        new("en-US", "ui.text.filetoolargelengthn0bytesupperlimitmaxbyb703e0.message", "File too large ({length:N0} bytes), upper limit {maxBytes:N0} bytes: {Path.GetFileName(path)}"),
-        new("ja-JP", "ui.text.filetoolargelengthn0bytesupperlimitmaxbyb703e0.message", "ファイルが大きすぎます（{length:N0}バイト）、上限は{maxBytes:N0}バイトです：{Path.GetFileName(path)}"),
-        new("zh-CN", "ui.text.filetoolargelengthn0bytesupperlimitmaxbyb703e0.message", "文件过大（{length:N0} 字节），上限 {maxBytes:N0} 字节：{Path.GetFileName(path)}"),
-        new("zh-HK", "ui.text.filetoolargelengthn0bytesupperlimitmaxbyb703e0.message", "檔案過大（{length:N0} 位元組），上限 {maxBytes:N0} 位元組：{Path.GetFileName(path)}"),
+        new("en-US", "ui.text.filetoolargebytesupperlimitbytes.message", "File too large ({length:N0} bytes), upper limit {maxBytes:N0} bytes: {Path.GetFileName(path)}"),
+        new("ja-JP", "ui.text.filetoolargebytesupperlimitbytes.message", "ファイルが大きすぎます（{length:N0}バイト）、上限は{maxBytes:N0}バイトです：{Path.GetFileName(path)}"),
+        new("zh-CN", "ui.text.filetoolargebytesupperlimitbytes.message", "文件过大（{length:N0} 字节），上限 {maxBytes:N0} 字节：{Path.GetFileName(path)}"),
+        new("zh-HK", "ui.text.filetoolargebytesupperlimitbytes.message", "檔案過大（{length:N0} 位元組），上限 {maxBytes:N0} 位元組：{Path.GetFileName(path)}"),
 
         new("en-US", "ui.text.filter.message", "Filter"),
         new("ja-JP", "ui.text.filter.message", "絞り込み"),
@@ -1636,10 +1935,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.finishedproductcontainsspecialcharac.invalid", "完成品包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.finishedproductcontainsspecialcharac.invalid", "完成品包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.firstpage.hint", "Home page"),
-        new("ja-JP", "ui.text.firstpage.hint", "ホーム"),
-        new("zh-CN", "ui.text.firstpage.hint", "首页"),
-        new("zh-HK", "ui.text.firstpage.hint", "首頁"),
+        new("en-US", "ui.text.firstpage.hint", "Go to the first page"),
+        new("ja-JP", "ui.text.firstpage.hint", "最初のページへ移動"),
+        new("zh-CN", "ui.text.firstpage.hint", "转到第一页"),
+        new("zh-HK", "ui.text.firstpage.hint", "轉到第一頁"),
 
         new("en-US", "ui.text.flightmanagement.message", "Flight management"),
         new("ja-JP", "ui.text.flightmanagement.message", "機番管理"),
@@ -1671,12 +1970,12 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.gpuinfo.label", "显卡信息"),
         new("zh-HK", "ui.text.gpuinfo.label", "顯卡資訊"),
 
-        new("en-US", "ui.text.grantrecords.fragment", " role menu records."),
+        new("en-US", "ui.text.grantrecords.fragment", " Role Menus records."),
         new("ja-JP", "ui.text.grantrecords.fragment", " 件のロールメニュー。"),
         new("zh-CN", "ui.text.grantrecords.fragment", " 条角色菜单。"),
         new("zh-HK", "ui.text.grantrecords.fragment", " 條角色選單。"),
 
-        new("en-US", "ui.text.grantrecordsirreversible.fragment", " role menu records? They cannot be recovered after deletion."),
+        new("en-US", "ui.text.grantrecordsirreversible.fragment", " Role Menus records? They cannot be recovered after deletion."),
         new("ja-JP", "ui.text.grantrecordsirreversible.fragment", " 件のロールメニューを削除しますか？削除後は復元できません。"),
         new("zh-CN", "ui.text.grantrecordsirreversible.fragment", " 条角色菜单？删除后不可恢复。"),
         new("zh-HK", "ui.text.grantrecordsirreversible.fragment", " 條角色選單？刪除後不可恢復。"),
@@ -1731,12 +2030,12 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.homeauth.message", "管理系统用户、系统角色与系统菜单"),
         new("zh-HK", "ui.text.homeauth.message", "管理系統用戶、系統角色與系統選單"),
 
-        new("en-US", "ui.text.homeimport.message", "Import ECN TXT files into the ECN database."),
+        new("en-US", "ui.text.homeimport.message", "Import Ecn TXT files into the Ecn database."),
         new("ja-JP", "ui.text.homeimport.message", "設変 TXT ファイルを設変データベースへ取り込みます。"),
         new("zh-CN", "ui.text.homeimport.message", "导入设变 TXT 文件到设变数据库"),
         new("zh-HK", "ui.text.homeimport.message", "匯入設變 TXT 檔案到設變資料庫"),
 
-        new("en-US", "ui.text.homelocalization.message", "Maintain languages and UI translations."),
+        new("en-US", "ui.text.homelocalization.message", "Maintain cultures and UI translations."),
         new("ja-JP", "ui.text.homelocalization.message", "言語と画面の翻訳を管理します。"),
         new("zh-CN", "ui.text.homelocalization.message", "维护语言与界面翻译"),
         new("zh-HK", "ui.text.homelocalization.message", "維護語言與界面翻譯"),
@@ -1751,7 +2050,7 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.homemanual.message", "查看系统使用手册"),
         new("zh-HK", "ui.text.homemanual.message", "查看系統使用手冊"),
 
-        new("en-US", "ui.text.homequery.message", "Search ECN records by condition."),
+        new("en-US", "ui.text.homequery.message", "Search Ecn records by condition."),
         new("ja-JP", "ui.text.homequery.message", "条件で設変記録を検索します。"),
         new("zh-CN", "ui.text.homequery.message", "按条件查询设变记录"),
         new("zh-HK", "ui.text.homequery.message", "按條件查詢設變記錄"),
@@ -1911,7 +2210,6 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.hostcores.label", "核心数"),
         new("zh-HK", "ui.text.hostcores.label", "核心數"),
 
-
         new("en-US", "ui.text.hostperformancecores.label", "Performance cores"),
         new("ja-JP", "ui.text.hostperformancecores.label", "高性能コア"),
         new("zh-CN", "ui.text.hostperformancecores.label", "性能核心"),
@@ -1926,7 +2224,6 @@ public static class TaktUiCatalog
         new("ja-JP", "ui.text.hostthreadspercore.label", "コアあたりスレッド"),
         new("zh-CN", "ui.text.hostthreadspercore.label", "每核线程"),
         new("zh-HK", "ui.text.hostthreadspercore.label", "每核線程"),
-
 
         new("en-US", "ui.text.hostcpucache.label", "Processor cache"),
         new("ja-JP", "ui.text.hostcpucache.label", "プロセッサキャッシュ"),
@@ -1948,10 +2245,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.hostcurrentclock.label", "当前频率"),
         new("zh-HK", "ui.text.hostcurrentclock.label", "目前頻率"),
 
-        new("en-US", "ui.text.hostcurrentlanguage.label", "Current language"),
-        new("ja-JP", "ui.text.hostcurrentlanguage.label", "現在の言語"),
-        new("zh-CN", "ui.text.hostcurrentlanguage.label", "当前语言"),
-        new("zh-HK", "ui.text.hostcurrentlanguage.label", "目前語言"),
+        new("en-US", "ui.text.hostcurrentculture.label", "Current culture"),
+        new("ja-JP", "ui.text.hostcurrentculture.label", "現在の言語"),
+        new("zh-CN", "ui.text.hostcurrentculture.label", "当前语言"),
+        new("zh-HK", "ui.text.hostcurrentculture.label", "目前語言"),
 
         new("en-US", "ui.text.hostdesignvoltage.label", "Design voltage"),
         new("ja-JP", "ui.text.hostdesignvoltage.label", "設計電圧"),
@@ -2183,7 +2480,6 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.hostlogicalprocessorcount.label", "逻辑处理器数量"),
         new("zh-HK", "ui.text.hostlogicalprocessorcount.label", "邏輯處理器數量"),
 
-
         new("en-US", "ui.text.hostmanufacturer.label", "Manufacturer"),
         new("ja-JP", "ui.text.hostmanufacturer.label", "メーカー"),
         new("zh-CN", "ui.text.hostmanufacturer.label", "制造商"),
@@ -2263,7 +2559,6 @@ public static class TaktUiCatalog
         new("ja-JP", "ui.text.hostmouse.label", "マウス"),
         new("zh-CN", "ui.text.hostmouse.label", "鼠标"),
         new("zh-HK", "ui.text.hostmouse.label", "滑鼠"),
-
 
         new("en-US", "ui.text.hostnamefield.label", "Name"),
         new("ja-JP", "ui.text.hostnamefield.label", "名前"),
@@ -2610,7 +2905,7 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.hosttype.label", "类型"),
         new("zh-HK", "ui.text.hosttype.label", "類型"),
 
-        new("en-US", "ui.text.hostuilanguage.label", "UI language"),
+        new("en-US", "ui.text.hostuilanguage.label", "UI culture"),
         new("ja-JP", "ui.text.hostuilanguage.label", "UI 言語"),
         new("zh-CN", "ui.text.hostuilanguage.label", "界面语言"),
         new("zh-HK", "ui.text.hostuilanguage.label", "界面語言"),
@@ -2735,10 +3030,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.implementcontainsspecialcharacterspl.invalid", "实施包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.implementcontainsspecialcharacterspl.invalid", "實施包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.import.hint", "Import"),
-        new("ja-JP", "ui.text.import.hint", "インポート"),
-        new("zh-CN", "ui.text.import.hint", "导入"),
-        new("zh-HK", "ui.text.import.hint", "匯入"),
+        new("en-US", "ui.text.import.hint", "Import records from a file"),
+        new("ja-JP", "ui.text.import.hint", "ファイルからレコードをインポート"),
+        new("zh-CN", "ui.text.import.hint", "从文件导入记录"),
+        new("zh-HK", "ui.text.import.hint", "從檔案匯入記錄"),
 
         new("en-US", "ui.text.import.label", "Import"),
         new("ja-JP", "ui.text.import.label", "インポート"),
@@ -2760,10 +3055,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.importcanceled.message", "已取消导入"),
         new("zh-HK", "ui.text.importcanceled.message", "已取消匯入"),
 
-        new("en-US", "ui.text.importcanceledlanguage.success", "Import canceledLanguage。"),
-        new("ja-JP", "ui.text.importcanceledlanguage.success", "言語のインポートをキャンセルしました。"),
-        new("zh-CN", "ui.text.importcanceledlanguage.success", "已取消导入语言。"),
-        new("zh-HK", "ui.text.importcanceledlanguage.success", "已取消匯入語言。"),
+        new("en-US", "ui.text.importcanceledculture.success", "Import canceledCulture。"),
+        new("ja-JP", "ui.text.importcanceledculture.success", "言語のインポートをキャンセルしました。"),
+        new("zh-CN", "ui.text.importcanceledculture.success", "已取消导入语言。"),
+        new("zh-HK", "ui.text.importcanceledculture.success", "已取消匯入語言。"),
 
         new("en-US", "ui.text.importcanceledtranslation.success", "Import canceledTranslation。"),
         new("ja-JP", "ui.text.importcanceledtranslation.success", "翻訳のインポートをキャンセルしました。"),
@@ -2815,15 +3110,15 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.importingdatabase.status", "正在导入数据库..."),
         new("zh-HK", "ui.text.importingdatabase.status", "正在匯入資料庫..."),
 
-        new("en-US", "ui.text.importlanguage.label", "ImportLanguage"),
-        new("ja-JP", "ui.text.importlanguage.label", "言語をインポート"),
-        new("zh-CN", "ui.text.importlanguage.label", "导入语言"),
-        new("zh-HK", "ui.text.importlanguage.label", "匯入語言"),
+        new("en-US", "ui.text.importculture.label", "ImportCulture"),
+        new("ja-JP", "ui.text.importculture.label", "言語をインポート"),
+        new("zh-CN", "ui.text.importculture.label", "导入语言"),
+        new("zh-HK", "ui.text.importculture.label", "匯入語言"),
 
-        new("en-US", "ui.text.importlanguagefailed.error", "ImportLanguagefailed"),
-        new("ja-JP", "ui.text.importlanguagefailed.error", "言語のインポートに失敗しました"),
-        new("zh-CN", "ui.text.importlanguagefailed.error", "导入语言失败"),
-        new("zh-HK", "ui.text.importlanguagefailed.error", "匯入語言失敗"),
+        new("en-US", "ui.text.importculturefailed.error", "ImportCulturefailed"),
+        new("ja-JP", "ui.text.importculturefailed.error", "言語のインポートに失敗しました"),
+        new("zh-CN", "ui.text.importculturefailed.error", "导入语言失败"),
+        new("zh-HK", "ui.text.importculturefailed.error", "匯入語言失敗"),
 
         new("en-US", "ui.text.importmaxfilebytesconfigurationisinvalid.invalid", "Import:MaxFileBytes configuration is invalid."),
         new("ja-JP", "ui.text.importmaxfilebytesconfigurationisinvalid.invalid", "Import:MaxFileBytes の設定が無効です。"),
@@ -2910,30 +3205,30 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.instructionscontainsspecialcharacter.invalid", "指示包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.instructionscontainsspecialcharacter.invalid", "指示包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.insufficientbytesforsubtablerowlinebytes55b331.message", "Insufficient bytes for subtable row: {lineBytes.Length} actual, {TaktEcTxtLayout.LineTotalLen} required."),
-        new("ja-JP", "ui.text.insufficientbytesforsubtablerowlinebytes55b331.message", "サブテーブルの行のバイト数が不足しています：実際 {lineBytes.Length}、必要 {TaktEcTxtLayout.LineTotalLen}。"),
-        new("zh-CN", "ui.text.insufficientbytesforsubtablerowlinebytes55b331.message", "子表行字节不足：实际 {lineBytes.Length}，需要 {TaktEcTxtLayout.LineTotalLen}。"),
-        new("zh-HK", "ui.text.insufficientbytesforsubtablerowlinebytes55b331.message", "子表行位元組不足：實際 {lineBytes.Length}，需要 {TaktEcTxtLayout.LineTotalLen}。"),
+        new("en-US", "ui.text.insufficientbytesforlinerowactualrequire.message", "Insufficient bytes for Line row: {lineBytes.Length} actual, {TaktEcTxtLayout.LineTotalLen} required."),
+        new("ja-JP", "ui.text.insufficientbytesforlinerowactualrequire.message", "明細行の行のバイト数が不足しています：実際 {lineBytes.Length}、必要 {TaktEcTxtLayout.LineTotalLen}。"),
+        new("zh-CN", "ui.text.insufficientbytesforlinerowactualrequire.message", "子表行字节不足：实际 {lineBytes.Length}，需要 {TaktEcTxtLayout.LineTotalLen}。"),
+        new("zh-HK", "ui.text.insufficientbytesforlinerowactualrequire.message", "子表行位元組不足：實際 {lineBytes.Length}，需要 {TaktEcTxtLayout.LineTotalLen}。"),
 
-        new("en-US", "ui.text.insufficientmemoryavailablepreflightrequ2f6e9a.message", "Insufficient memory available (preflight requires ~{megabytes} MiB), aborted to prevent memory overflow."),
-        new("ja-JP", "ui.text.insufficientmemoryavailablepreflightrequ2f6e9a.message", "使用可能なメモリが不足しています（プレチェックには約{megabytes} MiBが必要です）。メモリオーバーフローを防ぐために中止されました。"),
-        new("zh-CN", "ui.text.insufficientmemoryavailablepreflightrequ2f6e9a.message", "可用内存不足（预检需要约 {megabytes} MiB），已中止以防内存溢出。"),
-        new("zh-HK", "ui.text.insufficientmemoryavailablepreflightrequ2f6e9a.message", "可用記憶體不足（預檢需要約 {megabytes} MiB），已中止以防記憶體溢出。"),
+        new("en-US", "ui.text.insufficientmemoryavailablepreflightrequ.message", "Insufficient memory available (preflight requires ~{megabytes} MiB), aborted to prevent memory overflow."),
+        new("ja-JP", "ui.text.insufficientmemoryavailablepreflightrequ.message", "使用可能なメモリが不足しています（プレチェックには約{megabytes} MiBが必要です）。メモリオーバーフローを防ぐために中止されました。"),
+        new("zh-CN", "ui.text.insufficientmemoryavailablepreflightrequ.message", "可用内存不足（预检需要约 {megabytes} MiB），已中止以防内存溢出。"),
+        new("zh-HK", "ui.text.insufficientmemoryavailablepreflightrequ.message", "可用記憶體不足（預檢需要約 {megabytes} MiB），已中止以防記憶體溢出。"),
 
-        new("en-US", "ui.text.insufficientmemoryoperationabortedplease4eddf8.message", "Insufficient memory, operation aborted. Please close other programs and try again, or reduce the amount of TXT data before operating again."),
-        new("ja-JP", "ui.text.insufficientmemoryoperationabortedplease4eddf8.message", "メモリ不足のため、操作が中止されました。他のプログラムを終了してからもう一度お試しいただくか、TXTデータの量を減らしてから操作してください。"),
-        new("zh-CN", "ui.text.insufficientmemoryoperationabortedplease4eddf8.message", "内存不足，操作已中止。请关闭其他程序后重试，或减少 TXT 数据量后再操作。"),
-        new("zh-HK", "ui.text.insufficientmemoryoperationabortedplease4eddf8.message", "記憶體不足，操作已中止。請關閉其他程式後重試，或減少 TXT 資料量後再操作。"),
+        new("en-US", "ui.text.insufficientmemoryoperationabortedplease.message", "Insufficient memory, operation aborted. Please close other programs and try again, or reduce the amount of TXT data before operating again."),
+        new("ja-JP", "ui.text.insufficientmemoryoperationabortedplease.message", "メモリ不足のため、操作が中止されました。他のプログラムを終了してからもう一度お試しいただくか、TXTデータの量を減らしてから操作してください。"),
+        new("zh-CN", "ui.text.insufficientmemoryoperationabortedplease.message", "内存不足，操作已中止。请关闭其他程序后重试，或减少 TXT 数据量后再操作。"),
+        new("zh-HK", "ui.text.insufficientmemoryoperationabortedplease.message", "記憶體不足，操作已中止。請關閉其他程式後重試，或減少 TXT 資料量後再操作。"),
 
         new("en-US", "ui.text.insufficientnumberofrowsandcolumns.fragment", "Insufficient number of rows and columns."),
         new("ja-JP", "ui.text.insufficientnumberofrowsandcolumns.fragment", "行と列の数が不十分です。"),
         new("zh-CN", "ui.text.insufficientnumberofrowsandcolumns.fragment", " 行列数不足。"),
         new("zh-HK", "ui.text.insufficientnumberofrowsandcolumns.fragment", " 行列數不足。"),
 
-        new("en-US", "ui.text.insufficientpermissions.message", "Insufficient permissions"),
-        new("ja-JP", "ui.text.insufficientpermissions.message", "権限が不足しています"),
-        new("zh-CN", "ui.text.insufficientpermissions.message", "权限不足"),
-        new("zh-HK", "ui.text.insufficientpermissions.message", "權限不足"),
+        new("en-US", "ui.text.insufficientPerms.message", "Insufficient Perms"),
+        new("ja-JP", "ui.text.insufficientPerms.message", "権限が不足しています"),
+        new("zh-CN", "ui.text.insufficientPerms.message", "权限不足"),
+        new("zh-HK", "ui.text.insufficientPerms.message", "權限不足"),
 
         new("en-US", "ui.text.interchangeability.message", "Interchangeability"),
         new("ja-JP", "ui.text.interchangeability.message", "互換性"),
@@ -2950,10 +3245,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.interfacedisplayalllinetotaln0lines.message", "界面显示：全部 {lineTotal:N0} 行"),
         new("zh-HK", "ui.text.interfacedisplayalllinetotaln0lines.message", "界面顯示：全部 {lineTotal:N0} 行"),
 
-        new("en-US", "ui.text.interfacedisplayfirstuicapn0rowtotallinec23445.message", "Interface display: first {uiCap:N0} row (total {lineTotal:N0} row)"),
-        new("ja-JP", "ui.text.interfacedisplayfirstuicapn0rowtotallinec23445.message", "画面表示：最初の{uiCap:N0}行（合計{lineTotal:N0}行）"),
-        new("zh-CN", "ui.text.interfacedisplayfirstuicapn0rowtotallinec23445.message", "界面显示：前 {uiCap:N0} 行（共 {lineTotal:N0} 行）"),
-        new("zh-HK", "ui.text.interfacedisplayfirstuicapn0rowtotallinec23445.message", "界面顯示：前 {uiCap:N0} 行（共 {lineTotal:N0} 行）"),
+        new("en-US", "ui.text.interfacedisplayfirstrowtotalrow.message", "Interface display: first {uiCap:N0} row (total {lineTotal:N0} row)"),
+        new("ja-JP", "ui.text.interfacedisplayfirstrowtotalrow.message", "画面表示：最初の{uiCap:N0}行（合計{lineTotal:N0}行）"),
+        new("zh-CN", "ui.text.interfacedisplayfirstrowtotalrow.message", "界面显示：前 {uiCap:N0} 行（共 {lineTotal:N0} 行）"),
+        new("zh-HK", "ui.text.interfacedisplayfirstrowtotalrow.message", "界面顯示：前 {uiCap:N0} 行（共 {lineTotal:N0} 行）"),
 
         new("en-US", "ui.text.interfacenotcaptured.message", "Interface not captured"),
         new("ja-JP", "ui.text.interfacenotcaptured.message", "画面がキャプチャされていません"),
@@ -2995,15 +3290,15 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.issue.message", "发行"),
         new("zh-HK", "ui.text.issue.message", "發行"),
 
-        new("en-US", "ui.text.itisabouttobewrittenintothebusinesstablec2c8c9.message", "It is about to be written into the business table, please confirm that the target is correct."),
-        new("ja-JP", "ui.text.itisabouttobewrittenintothebusinesstablec2c8c9.message", "まもなく業務表に書き込まれます。対象が正しいことをご確認ください。"),
-        new("zh-CN", "ui.text.itisabouttobewrittenintothebusinesstablec2c8c9.message", "即将写入业务表，请确认目标无误。"),
-        new("zh-HK", "ui.text.itisabouttobewrittenintothebusinesstablec2c8c9.message", "即將寫入業務表，請確認目標無誤。"),
+        new("en-US", "ui.text.itisabouttobewrittenintothebusinesstable.message", "It is about to be written into the business table, please confirm that the target is correct."),
+        new("ja-JP", "ui.text.itisabouttobewrittenintothebusinesstable.message", "まもなく業務表に書き込まれます。対象が正しいことをご確認ください。"),
+        new("zh-CN", "ui.text.itisabouttobewrittenintothebusinesstable.message", "即将写入业务表，请确认目标无误。"),
+        new("zh-HK", "ui.text.itisabouttobewrittenintothebusinesstable.message", "即將寫入業務表，請確認目標無誤。"),
 
-        new("en-US", "ui.text.itwillbewrittenintotheofficialdesignchan7c36e5.message", "This will write to the official engineering change tables. Confirm the target is correct."),
-        new("ja-JP", "ui.text.itwillbewrittenintotheofficialdesignchan7c36e5.message", "まもなく正式な設計変更表に書き込まれます。対象が正しいことを確認してください。"),
-        new("zh-CN", "ui.text.itwillbewrittenintotheofficialdesignchan7c36e5.message", "即将写入正式设变表，请确认目标无误。"),
-        new("zh-HK", "ui.text.itwillbewrittenintotheofficialdesignchan7c36e5.message", "即將寫入正式設變表，請確認目標無誤。"),
+        new("en-US", "ui.text.thiswillwritetotheofficialengineeringcha.message", "This will write to the official engineering change tables. Confirm the target is correct."),
+        new("ja-JP", "ui.text.thiswillwritetotheofficialengineeringcha.message", "まもなく正式な設計変更表に書き込まれます。対象が正しいことを確認してください。"),
+        new("zh-CN", "ui.text.thiswillwritetotheofficialengineeringcha.message", "即将写入正式设变表，请确认目标无误。"),
+        new("zh-HK", "ui.text.thiswillwritetotheofficialengineeringcha.message", "即將寫入正式設變表，請確認目標無誤。"),
 
         new("en-US", "ui.text.japanese.message", "Japanese"),
         new("ja-JP", "ui.text.japanese.message", "日本語"),
@@ -3035,155 +3330,146 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.labelexportsuccessful.success", "{label}导出成功"),
         new("zh-HK", "ui.text.labelexportsuccessful.success", "{label}匯出成功"),
 
+        new("en-US", "ui.text.culture.title", "Localization culture"),
+        new("ja-JP", "ui.text.culture.title", "ローカライズ言語"),
+        new("zh-CN", "ui.text.culture.title", "本地化语言"),
+        new("zh-HK", "ui.text.culture.title", "本地化語言"),
+
+        new("en-US", "ui.text.culture2.message", "Culture:"),
+        new("ja-JP", "ui.text.culture2.message", "言語："),
+        new("zh-CN", "ui.text.culture2.message", "语言："),
+        new("zh-HK", "ui.text.culture2.message", "語言："),
+
+        new("en-US", "ui.text.cultureandtranslation.hint", "Open localization and translation"),
+        new("ja-JP", "ui.text.cultureandtranslation.hint", "ローカライズと言語翻訳を開く"),
+        new("zh-CN", "ui.text.cultureandtranslation.hint", "打开本地化与翻译"),
+        new("zh-HK", "ui.text.cultureandtranslation.hint", "開啟本地化與翻譯"),
+
+        new("en-US", "ui.text.cultureandtranslation.menu", "Localization"),
+        new("ja-JP", "ui.text.cultureandtranslation.menu", "ローカライズ"),
+        new("zh-CN", "ui.text.cultureandtranslation.menu", "本地化"),
+        new("zh-HK", "ui.text.cultureandtranslation.menu", "本地化"),
+
+        new("en-US", "ui.text.culturecode.invalid", "Culture code format is invalid."),
+        new("ja-JP", "ui.text.culturecode.invalid", "言語コードの形式が正しくありません。"),
+        new("zh-CN", "ui.text.culturecode.invalid", "语言代码格式不正确。"),
+        new("zh-HK", "ui.text.culturecode.invalid", "語言代碼格式不正確。"),
+
+        new("en-US", "ui.text.culturecode.label", "Culture Code"),
+        new("ja-JP", "ui.text.culturecode.label", "言語コード"),
+        new("zh-CN", "ui.text.culturecode.label", "语言代码"),
+        new("zh-HK", "ui.text.culturecode.label", "語言代碼"),
+
+        new("en-US", "ui.text.culturecode.placeholder", "Culture code"),
+        new("ja-JP", "ui.text.culturecode.placeholder", "言語コード"),
+        new("zh-CN", "ui.text.culturecode.placeholder", "语言代码"),
+        new("zh-HK", "ui.text.culturecode.placeholder", "語言代碼"),
+
+        new("en-US", "ui.text.culturecodeandnamecannotbeempty.required", "Culture code and name cannot be empty."),
+        new("ja-JP", "ui.text.culturecodeandnamecannotbeempty.required", "言語コードと名称は空にできません。"),
+        new("zh-CN", "ui.text.culturecodeandnamecannotbeempty.required", "语言代码和名称不能为空。"),
+        new("zh-HK", "ui.text.culturecodeandnamecannotbeempty.required", "語言代碼和名稱不能為空。"),
+
+        new("en-US", "ui.text.culturecodeandtranslationkeycannotbeempty.required", "Culture code and translation key cannot be empty."),
+        new("ja-JP", "ui.text.culturecodeandtranslationkeycannotbeempty.required", "言語コードと翻訳キーは空にできません。"),
+        new("zh-CN", "ui.text.culturecodeandtranslationkeycannotbeempty.required", "语言代码和翻译键不能为空。"),
+        new("zh-HK", "ui.text.culturecodeandtranslationkeycannotbeempty.required", "語言代碼和翻譯鍵不能為空。"),
+
+        new("en-US", "ui.text.culturecodecontainsspecialcharacter.invalid", "Culture code contains special characters. Please revise and try again."),
+        new("ja-JP", "ui.text.culturecodecontainsspecialcharacter.invalid", "言語コードに特殊文字が含まれています。修正してから再試行してください。"),
+        new("zh-CN", "ui.text.culturecodecontainsspecialcharacter.invalid", "语言代码包含特殊字符，请修改后重试。"),
+        new("zh-HK", "ui.text.culturecodecontainsspecialcharacter.invalid", "語言代碼包含特殊字元，請修改後重試。"),
+
+        new("en-US", "ui.text.cultureicon.label", "Culture Icon"),
+        new("ja-JP", "ui.text.cultureicon.label", "言語アイコン"),
+        new("zh-CN", "ui.text.cultureicon.label", "语言图标"),
+        new("zh-HK", "ui.text.cultureicon.label", "語言圖示"),
+
+        new("en-US", "ui.text.cultureiconcontainsspecialcharacter.invalid", "Culture icon contains special characters. Please revise and try again."),
+        new("ja-JP", "ui.text.cultureiconcontainsspecialcharacter.invalid", "言語アイコンに特殊文字が含まれています。修正してから再試行してください。"),
+        new("zh-CN", "ui.text.cultureiconcontainsspecialcharacter.invalid", "语言图标包含特殊字符，请修改后重试。"),
+        new("zh-HK", "ui.text.cultureiconcontainsspecialcharacter.invalid", "語言圖示包含特殊字元，請修改後重試。"),
+
+        new("en-US", "ui.text.cultureinformationtable.message", "Culture information table"),
+        new("ja-JP", "ui.text.cultureinformationtable.message", "言語情報表"),
+        new("zh-CN", "ui.text.cultureinformationtable.message", "语言信息表"),
+        new("zh-HK", "ui.text.cultureinformationtable.message", "語言資訊表"),
+
+        new("en-US", "ui.text.culturename.invalid", "Culture name format is invalid."),
+        new("ja-JP", "ui.text.culturename.invalid", "言語名の形式が正しくありません。"),
+        new("zh-CN", "ui.text.culturename.invalid", "语言名称格式不正确。"),
+        new("zh-HK", "ui.text.culturename.invalid", "語言名稱格式不正確。"),
+
+        new("en-US", "ui.text.culturename.label", "Culture name"),
+        new("ja-JP", "ui.text.culturename.label", "言語名"),
+        new("zh-CN", "ui.text.culturename.label", "语言名称"),
+        new("zh-HK", "ui.text.culturename.label", "語言名稱"),
+
+        new("en-US", "ui.text.culturenamecontainsspecialcharacter.invalid", "Culture name contains special characters. Please revise and try again."),
+        new("ja-JP", "ui.text.culturenamecontainsspecialcharacter.invalid", "言語名に特殊文字が含まれています。修正してから再試行してください。"),
+        new("zh-CN", "ui.text.culturenamecontainsspecialcharacter.invalid", "语言名称包含特殊字符，请修改后重试。"),
+        new("zh-HK", "ui.text.culturenamecontainsspecialcharacter.invalid", "語言名稱包含特殊字元，請修改後重試。"),
+
+        new("en-US", "ui.text.culturenotavailable.message", "Culture not available:"),
+        new("ja-JP", "ui.text.culturenotavailable.message", "利用できない言語："),
+        new("zh-CN", "ui.text.culturenotavailable.message", "语言不可用："),
+        new("zh-HK", "ui.text.culturenotavailable.message", "語言不可用："),
+
+        new("en-US", "ui.text.culturerecords.fragment", " culture records."),
+        new("ja-JP", "ui.text.culturerecords.fragment", " 件の言語。"),
+        new("zh-CN", "ui.text.culturerecords.fragment", " 条语言。"),
+        new("zh-HK", "ui.text.culturerecords.fragment", " 條語言。"),
+
+        new("en-US", "ui.text.culturerecordsirreversible.fragment", " culture records? They cannot be recovered after deletion."),
+        new("ja-JP", "ui.text.culturerecordsirreversible.fragment", " 件の言語を削除しますか？削除後は復元できません。"),
+        new("zh-CN", "ui.text.culturerecordsirreversible.fragment", " 条语言？删除后不可恢复。"),
+        new("zh-HK", "ui.text.culturerecordsirreversible.fragment", " 條語言？刪除後不可恢復。"),
 
 
-        new("en-US", "ui.text.language.title", "Localization language"),
-        new("ja-JP", "ui.text.language.title", "ローカライズ言語"),
-        new("zh-CN", "ui.text.language.title", "本地化语言"),
-        new("zh-HK", "ui.text.language.title", "本地化語言"),
+        new("en-US", "ui.text.culturetemplate.message", "Culture template"),
+        new("ja-JP", "ui.text.culturetemplate.message", "言語テンプレート"),
+        new("zh-CN", "ui.text.culturetemplate.message", "语言模板"),
+        new("zh-HK", "ui.text.culturetemplate.message", "語言模板"),
 
-        new("en-US", "ui.text.language2.message", "Language:"),
-        new("ja-JP", "ui.text.language2.message", "言語："),
-        new("zh-CN", "ui.text.language2.message", "语言："),
-        new("zh-HK", "ui.text.language2.message", "語言："),
+        new("en-US", "ui.text.lastpage.hint", "Go to the last page"),
+        new("ja-JP", "ui.text.lastpage.hint", "最後のページへ移動"),
+        new("zh-CN", "ui.text.lastpage.hint", "转到最后一页"),
+        new("zh-HK", "ui.text.lastpage.hint", "轉到最後一頁"),
 
-        new("en-US", "ui.text.languageandtranslation.hint", "Localization"),
-        new("ja-JP", "ui.text.languageandtranslation.hint", "ローカライズ"),
-        new("zh-CN", "ui.text.languageandtranslation.hint", "本地化"),
-        new("zh-HK", "ui.text.languageandtranslation.hint", "本地化"),
+        new("en-US", "ui.text.engineeringchangecolumnschanged.message", "Engineering change {x.SourceEcCode}: {x.ChangedFieldCount:N0} columns changed"),
+        new("ja-JP", "ui.text.engineeringchangecolumnschanged.message", "設計変更{x.SourceEcCode}：{x.ChangedFieldCount:N0}列を変更"),
+        new("zh-CN", "ui.text.engineeringchangecolumnschanged.message", "设变 {x.SourceEcCode}：变更 {x.ChangedFieldCount:N0} 列"),
+        new("zh-HK", "ui.text.engineeringchangecolumnschanged.message", "設變 {x.SourceEcCode}：變更 {x.ChangedFieldCount:N0} 列"),
 
-        new("en-US", "ui.text.languageandtranslation.menu", "Localization"),
-        new("ja-JP", "ui.text.languageandtranslation.menu", "ローカライズ"),
-        new("zh-CN", "ui.text.languageandtranslation.menu", "本地化"),
-        new("zh-HK", "ui.text.languageandtranslation.menu", "本地化"),
-
-        new("en-US", "ui.text.languagecode.invalid", "Language code format is invalid."),
-        new("ja-JP", "ui.text.languagecode.invalid", "言語コードの形式が正しくありません。"),
-        new("zh-CN", "ui.text.languagecode.invalid", "语言代码格式不正确。"),
-        new("zh-HK", "ui.text.languagecode.invalid", "語言代碼格式不正確。"),
-
-        new("en-US", "ui.text.languagecode.label", "Language Code"),
-        new("ja-JP", "ui.text.languagecode.label", "言語コード"),
-        new("zh-CN", "ui.text.languagecode.label", "语言代码"),
-        new("zh-HK", "ui.text.languagecode.label", "語言代碼"),
-
-        new("en-US", "ui.text.languagecode.placeholder", "Language code"),
-        new("ja-JP", "ui.text.languagecode.placeholder", "言語コード"),
-        new("zh-CN", "ui.text.languagecode.placeholder", "语言代码"),
-        new("zh-HK", "ui.text.languagecode.placeholder", "語言代碼"),
-
-        new("en-US", "ui.text.languagecodeandnamecannotbeempty.required", "Language code and name cannot be empty."),
-        new("ja-JP", "ui.text.languagecodeandnamecannotbeempty.required", "言語コードと名称は空にできません。"),
-        new("zh-CN", "ui.text.languagecodeandnamecannotbeempty.required", "语言代码和名称不能为空。"),
-        new("zh-HK", "ui.text.languagecodeandnamecannotbeempty.required", "語言代碼和名稱不能為空。"),
-
-        new("en-US", "ui.text.languagecodeandtranslationkeycannotbeempty.required", "Language code and translation key cannot be empty."),
-        new("ja-JP", "ui.text.languagecodeandtranslationkeycannotbeempty.required", "言語コードと翻訳キーは空にできません。"),
-        new("zh-CN", "ui.text.languagecodeandtranslationkeycannotbeempty.required", "语言代码和翻译键不能为空。"),
-        new("zh-HK", "ui.text.languagecodeandtranslationkeycannotbeempty.required", "語言代碼和翻譯鍵不能為空。"),
-
-        new("en-US", "ui.text.languagecodecontainsspecialcharacter.invalid", "Language code contains special characters. Please revise and try again."),
-        new("ja-JP", "ui.text.languagecodecontainsspecialcharacter.invalid", "言語コードに特殊文字が含まれています。修正してから再試行してください。"),
-        new("zh-CN", "ui.text.languagecodecontainsspecialcharacter.invalid", "语言代码包含特殊字符，请修改后重试。"),
-        new("zh-HK", "ui.text.languagecodecontainsspecialcharacter.invalid", "語言代碼包含特殊字元，請修改後重試。"),
-
-        new("en-US", "ui.text.languageicon.label", "Language Icon"),
-        new("ja-JP", "ui.text.languageicon.label", "言語アイコン"),
-        new("zh-CN", "ui.text.languageicon.label", "语言图标"),
-        new("zh-HK", "ui.text.languageicon.label", "語言圖示"),
-
-        new("en-US", "ui.text.languageiconcontainsspecialcharacter.invalid", "Language icon contains special characters. Please revise and try again."),
-        new("ja-JP", "ui.text.languageiconcontainsspecialcharacter.invalid", "言語アイコンに特殊文字が含まれています。修正してから再試行してください。"),
-        new("zh-CN", "ui.text.languageiconcontainsspecialcharacter.invalid", "语言图标包含特殊字符，请修改后重试。"),
-        new("zh-HK", "ui.text.languageiconcontainsspecialcharacter.invalid", "語言圖示包含特殊字元，請修改後重試。"),
-
-        new("en-US", "ui.text.languageinformationtable.message", "Language information table"),
-        new("ja-JP", "ui.text.languageinformationtable.message", "言語情報表"),
-        new("zh-CN", "ui.text.languageinformationtable.message", "语言信息表"),
-        new("zh-HK", "ui.text.languageinformationtable.message", "語言資訊表"),
-
-        new("en-US", "ui.text.languagename.invalid", "Language name format is invalid."),
-        new("ja-JP", "ui.text.languagename.invalid", "言語名の形式が正しくありません。"),
-        new("zh-CN", "ui.text.languagename.invalid", "语言名称格式不正确。"),
-        new("zh-HK", "ui.text.languagename.invalid", "語言名稱格式不正確。"),
-
-        new("en-US", "ui.text.languagename.label", "Language name"),
-        new("ja-JP", "ui.text.languagename.label", "言語名"),
-        new("zh-CN", "ui.text.languagename.label", "语言名称"),
-        new("zh-HK", "ui.text.languagename.label", "語言名稱"),
-
-        new("en-US", "ui.text.languagenamecontainsspecialcharacter.invalid", "Language name contains special characters. Please revise and try again."),
-        new("ja-JP", "ui.text.languagenamecontainsspecialcharacter.invalid", "言語名に特殊文字が含まれています。修正してから再試行してください。"),
-        new("zh-CN", "ui.text.languagenamecontainsspecialcharacter.invalid", "语言名称包含特殊字符，请修改后重试。"),
-        new("zh-HK", "ui.text.languagenamecontainsspecialcharacter.invalid", "語言名稱包含特殊字元，請修改後重試。"),
-
-        new("en-US", "ui.text.languagenotavailable.message", "Language not available:"),
-        new("ja-JP", "ui.text.languagenotavailable.message", "利用できない言語："),
-        new("zh-CN", "ui.text.languagenotavailable.message", "语言不可用："),
-        new("zh-HK", "ui.text.languagenotavailable.message", "語言不可用："),
-
-        new("en-US", "ui.text.languagerecords.fragment", " language records."),
-        new("ja-JP", "ui.text.languagerecords.fragment", " 件の言語。"),
-        new("zh-CN", "ui.text.languagerecords.fragment", " 条语言。"),
-        new("zh-HK", "ui.text.languagerecords.fragment", " 條語言。"),
-
-        new("en-US", "ui.text.languagerecordsirreversible.fragment", " language records? They cannot be recovered after deletion."),
-        new("ja-JP", "ui.text.languagerecordsirreversible.fragment", " 件の言語を削除しますか？削除後は復元できません。"),
-        new("zh-CN", "ui.text.languagerecordsirreversible.fragment", " 条语言？删除后不可恢复。"),
-        new("zh-HK", "ui.text.languagerecordsirreversible.fragment", " 條語言？刪除後不可恢復。"),
-
-
-        new("en-US", "ui.text.languagetableloadingfailedthissessionrem42c32c.error", "Language table loading failed, this session remains the default language en-US"),
-        new("ja-JP", "ui.text.languagetableloadingfailedthissessionrem42c32c.error", "言語リストの読み込みに失敗しました。このセッションでは既定言語のen-USが維持されます。"),
-        new("zh-CN", "ui.text.languagetableloadingfailedthissessionrem42c32c.error", "语言表加载失败，本次会话保持默认语言 en-US"),
-        new("zh-HK", "ui.text.languagetableloadingfailedthissessionrem42c32c.error", "語言表載入失敗，本次會話保持預設語言 en-US"),
-
-        new("en-US", "ui.text.languagetemplate.message", "Language template"),
-        new("ja-JP", "ui.text.languagetemplate.message", "言語テンプレート"),
-        new("zh-CN", "ui.text.languagetemplate.message", "语言模板"),
-        new("zh-HK", "ui.text.languagetemplate.message", "語言模板"),
-
-        new("en-US", "ui.text.lastpage.hint", "Last page"),
-        new("ja-JP", "ui.text.lastpage.hint", "最終ページ"),
-        new("zh-CN", "ui.text.lastpage.hint", "末页"),
-        new("zh-HK", "ui.text.lastpage.hint", "末頁"),
-
-
-        new("en-US", "ui.text.letxsourceeccodechangechangethexchangedff93231.message", "Engineering change {x.SourceEcCode}: {x.ChangedFieldCount:N0} columns changed"),
-        new("ja-JP", "ui.text.letxsourceeccodechangechangethexchangedff93231.message", "設計変更{x.SourceEcCode}：{x.ChangedFieldCount:N0}列を変更"),
-        new("zh-CN", "ui.text.letxsourceeccodechangechangethexchangedff93231.message", "设变 {x.SourceEcCode}：变更 {x.ChangedFieldCount:N0} 列"),
-        new("zh-HK", "ui.text.letxsourceeccodechangechangethexchangedff93231.message", "設變 {x.SourceEcCode}：變更 {x.ChangedFieldCount:N0} 列"),
-
-        new("en-US", "ui.text.licensestatus.hint", "License status"),
-        new("ja-JP", "ui.text.licensestatus.hint", "ライセンス状態"),
-        new("zh-CN", "ui.text.licensestatus.hint", "许可状态"),
-        new("zh-HK", "ui.text.licensestatus.hint", "許可狀態"),
+        new("en-US", "ui.text.licensestatus.hint", "View the current license status"),
+        new("ja-JP", "ui.text.licensestatus.hint", "現在のライセンス状態を表示"),
+        new("zh-CN", "ui.text.licensestatus.hint", "查看当前许可状态"),
+        new("zh-HK", "ui.text.licensestatus.hint", "查看目前許可狀態"),
 
         new("en-US", "ui.text.licensestatus.message", "License status"),
         new("ja-JP", "ui.text.licensestatus.message", "ライセンス状態"),
         new("zh-CN", "ui.text.licensestatus.message", "许可状态"),
         new("zh-HK", "ui.text.licensestatus.message", "許可狀態"),
 
-        new("en-US", "ui.text.licensestatusauthorizedforlocalinstallatef139d.message", "License status: Authorized (for local installation and use)"),
-        new("ja-JP", "ui.text.licensestatusauthorizedforlocalinstallatef139d.message", "ライセンス状態：ライセンス供与済み（本機にインストールして使用）"),
-        new("zh-CN", "ui.text.licensestatusauthorizedforlocalinstallatef139d.message", "许可状态：已授权（本机安装使用）"),
-        new("zh-HK", "ui.text.licensestatusauthorizedforlocalinstallatef139d.message", "許可狀態：已授權（本機安裝使用）"),
+        new("en-US", "ui.text.licensestatusauthorizedforlocalinstallat.message", "License status: Authorized (for local installation and use)"),
+        new("ja-JP", "ui.text.licensestatusauthorizedforlocalinstallat.message", "ライセンス状態：ライセンス供与済み（本機にインストールして使用）"),
+        new("zh-CN", "ui.text.licensestatusauthorizedforlocalinstallat.message", "许可状态：已授权（本机安装使用）"),
+        new("zh-HK", "ui.text.licensestatusauthorizedforlocalinstallat.message", "許可狀態：已授權（本機安裝使用）"),
 
         new("en-US", "ui.text.licensetypeproprietarylicense.message", "License Type: Proprietary License"),
         new("ja-JP", "ui.text.licensetypeproprietarylicense.message", "ライセンスの種類：独占的ライセンス"),
         new("zh-CN", "ui.text.licensetypeproprietarylicense.message", "许可类型：专有许可"),
         new("zh-HK", "ui.text.licensetypeproprietarylicense.message", "許可類型：專有許可"),
 
-
-        new("en-US", "ui.text.linenumber.message", "Line #"),
-        new("ja-JP", "ui.text.linenumber.message", "行番号"),
+        new("en-US", "ui.text.linenumber.message", "Row"),
+        new("ja-JP", "ui.text.linenumber.message", "Row"),
         new("zh-CN", "ui.text.linenumber.message", "行号"),
         new("zh-HK", "ui.text.linenumber.message", "行號"),
 
-        new("en-US", "ui.text.loadedrolepermissions.message", "Loaded role menus:"),
-        new("ja-JP", "ui.text.loadedrolepermissions.message", "ロールメニューが読み込まれました："),
-        new("zh-CN", "ui.text.loadedrolepermissions.message", "已载入角色菜单："),
-        new("zh-HK", "ui.text.loadedrolepermissions.message", "已載入角色選單："),
+        new("en-US", "ui.text.loadedrolePerms.message", "Loaded Role Menuss:"),
+        new("ja-JP", "ui.text.loadedrolePerms.message", "ロールメニューが読み込まれました："),
+        new("zh-CN", "ui.text.loadedrolePerms.message", "已载入角色菜单："),
+        new("zh-HK", "ui.text.loadedrolePerms.message", "已載入角色選單："),
 
         new("en-US", "ui.text.loaddatabaseconfigfailed.error", "Failed to load database settings"),
         new("ja-JP", "ui.text.loaddatabaseconfigfailed.error", "データベース設定の読み込みに失敗しました"),
@@ -3215,11 +3501,6 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.logfile.label", "日志文件"),
         new("zh-HK", "ui.text.logfile.label", "日誌檔案"),
 
-
-        new("en-US", "ui.text.loginoperationlogfailedtobuildconnectionbb682b.error", "Login operation log: Failed to build connection string, no connection string will be attached"),
-        new("ja-JP", "ui.text.loginoperationlogfailedtobuildconnectionbb682b.error", "ログイン操作ログ: 接続文字列の構築に失敗しました。接続文字列は付加されません"),
-        new("zh-CN", "ui.text.loginoperationlogfailedtobuildconnectionbb682b.error", "登录操作日志：构建连接串失败，将不附带连接串"),
-        new("zh-HK", "ui.text.loginoperationlogfailedtobuildconnectionbb682b.error", "登入操作日誌：構建連線串失敗，將不附帶連線串"),
 
         new("en-US", "ui.text.loginpagecanceled.message", "Login page canceled"),
         new("ja-JP", "ui.text.loginpagecanceled.message", "ログインページがキャンセルされました"),
@@ -3261,10 +3542,6 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.loginpagewelcome.message", "登录页欢迎"),
         new("zh-HK", "ui.text.loginpagewelcome.message", "登入頁歡迎"),
 
-        new("en-US", "ui.text.loginrequestparametersdesensitizedconnec457528.error", "Login request parameters: Desensitized connection string failed"),
-        new("ja-JP", "ui.text.loginrequestparametersdesensitizedconnec457528.error", "ログイン要求パラメータ: 感度を解除された接続文字列が失敗しました"),
-        new("zh-CN", "ui.text.loginrequestparametersdesensitizedconnec457528.error", "登录请求参数：脱敏连接串失败"),
-        new("zh-HK", "ui.text.loginrequestparametersdesensitizedconnec457528.error", "登入請求參數：脫敏連線串失敗"),
 
         new("en-US", "ui.text.loginsuccessful.success", "Login successful"),
         new("ja-JP", "ui.text.loginsuccessful.success", "ログイン成功"),
@@ -3341,58 +3618,58 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.mainreasonforchangecontainsspecialch.invalid", "主变更理由包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.mainreasonforchangecontainsspecialch.invalid", "主變更理由包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.maintable.hint", "Main table"),
-        new("ja-JP", "ui.text.maintable.hint", "メインテーブル"),
-        new("zh-CN", "ui.text.maintable.hint", "主表"),
-        new("zh-HK", "ui.text.maintable.hint", "主表"),
+        new("en-US", "ui.text.maintable.hint", "View the engineering change header table"),
+        new("ja-JP", "ui.text.maintable.hint", "設変主テーブルを表示"),
+        new("zh-CN", "ui.text.maintable.hint", "查看设变主表"),
+        new("zh-HK", "ui.text.maintable.hint", "查看設變主表"),
 
-        new("en-US", "ui.text.maintable.label", "Main table"),
-        new("ja-JP", "ui.text.maintable.label", "メインテーブル"),
+        new("en-US", "ui.text.maintable.label", "Header"),
+        new("ja-JP", "ui.text.maintable.label", "ヘッダ"),
         new("zh-CN", "ui.text.maintable.label", "主表"),
         new("zh-HK", "ui.text.maintable.label", "主表"),
 
-        new("en-US", "ui.text.maintable.title", "Main table"),
-        new("ja-JP", "ui.text.maintable.title", "メインテーブル"),
+        new("en-US", "ui.text.maintable.title", "Header"),
+        new("ja-JP", "ui.text.maintable.title", "ヘッダ"),
         new("zh-CN", "ui.text.maintable.title", "主表"),
         new("zh-HK", "ui.text.maintable.title", "主表"),
 
-        new("en-US", "ui.text.maintablechangedetails.message", "Main table change details"),
-        new("ja-JP", "ui.text.maintablechangedetails.message", "メインテーブルの変更明細"),
+        new("en-US", "ui.text.maintablechangedetails.message", "Header change details"),
+        new("ja-JP", "ui.text.maintablechangedetails.message", "ヘッダの変更明細"),
         new("zh-CN", "ui.text.maintablechangedetails.message", "主表变更明细"),
         new("zh-HK", "ui.text.maintablechangedetails.message", "主表變更明細"),
 
-        new("en-US", "ui.text.maintableexceedslimitmaxrowsrowsabortedt49d3ec.message", "Main table exceeds limit {maxRows} rows, aborted to prevent memory overflow."),
-        new("ja-JP", "ui.text.maintableexceedslimitmaxrowsrowsabortedt49d3ec.message", "メインテーブルが上限の{maxRows}行を超えたため、メモリオーバーフローを防ぐために中止されました。"),
-        new("zh-CN", "ui.text.maintableexceedslimitmaxrowsrowsabortedt49d3ec.message", "主表超过上限 {maxRows} 行，已中止以防内存溢出。"),
-        new("zh-HK", "ui.text.maintableexceedslimitmaxrowsrowsabortedt49d3ec.message", "主表超過上限 {maxRows} 行，已中止以防記憶體溢出。"),
+        new("en-US", "ui.text.headerexceedslimitrowsabortedtopreventme.message", "Header exceeds limit {maxRows} rows, aborted to prevent memory overflow."),
+        new("ja-JP", "ui.text.headerexceedslimitrowsabortedtopreventme.message", "ヘッダが上限の{maxRows}行を超えたため、メモリオーバーフローを防ぐために中止されました。"),
+        new("zh-CN", "ui.text.headerexceedslimitrowsabortedtopreventme.message", "主表超过上限 {maxRows} 行，已中止以防内存溢出。"),
+        new("zh-HK", "ui.text.headerexceedslimitrowsabortedtopreventme.message", "主表超過上限 {maxRows} 行，已中止以防記憶體溢出。"),
 
-        new("en-US", "ui.text.maintableid.message", "Main table ID"),
-        new("ja-JP", "ui.text.maintableid.message", "メインテーブルID"),
+        new("en-US", "ui.text.maintableid.message", "Header ID"),
+        new("ja-JP", "ui.text.maintableid.message", "ヘッダID"),
         new("zh-CN", "ui.text.maintableid.message", "主表Id"),
         new("zh-HK", "ui.text.maintableid.message", "主表Id"),
 
-        new("en-US", "ui.text.maintableparsingfailed.error", "Main table parsing failed"),
-        new("ja-JP", "ui.text.maintableparsingfailed.error", "メインテーブルの解析に失敗しました"),
+        new("en-US", "ui.text.maintableparsingfailed.error", "Header parsing failed"),
+        new("ja-JP", "ui.text.maintableparsingfailed.error", "ヘッダの解析に失敗しました"),
         new("zh-CN", "ui.text.maintableparsingfailed.error", "主表解析失败"),
         new("zh-HK", "ui.text.maintableparsingfailed.error", "主表解析失敗"),
 
-        new("en-US", "ui.text.maintablepreview.hint", "Main table preview"),
-        new("ja-JP", "ui.text.maintablepreview.hint", "メインテーブルのプレビュー"),
-        new("zh-CN", "ui.text.maintablepreview.hint", "主表预览"),
-        new("zh-HK", "ui.text.maintablepreview.hint", "主表預覽"),
+        new("en-US", "ui.text.maintablepreview.hint", "Preview engineering change header rows"),
+        new("ja-JP", "ui.text.maintablepreview.hint", "設変主テーブル行をプレビュー"),
+        new("zh-CN", "ui.text.maintablepreview.hint", "预览设变主表数据"),
+        new("zh-HK", "ui.text.maintablepreview.hint", "預覽設變主表資料"),
 
-        new("en-US", "ui.text.maintablepreview.title", "Main table preview"),
-        new("ja-JP", "ui.text.maintablepreview.title", "メインテーブルのプレビュー"),
+        new("en-US", "ui.text.maintablepreview.title", "Header preview"),
+        new("ja-JP", "ui.text.maintablepreview.title", "ヘッダのプレビュー"),
         new("zh-CN", "ui.text.maintablepreview.title", "主表预览"),
         new("zh-HK", "ui.text.maintablepreview.title", "主表預覽"),
 
-        new("en-US", "ui.text.maintablepreviewheaderscountn0row.message", "Main table: {_preview.Headers.Count:N0} row"),
-        new("ja-JP", "ui.text.maintablepreviewheaderscountn0row.message", "メインフォーム：{_preview.Headers.Count:N0}行"),
+        new("en-US", "ui.text.maintablepreviewheaderscountn0row.message", "Header: {_preview.Headers.Count:N0} row"),
+        new("ja-JP", "ui.text.maintablepreviewheaderscountn0row.message", "ヘッダ：{_preview.Headers.Count:N0}行"),
         new("zh-CN", "ui.text.maintablepreviewheaderscountn0row.message", "主表：{_preview.Headers.Count:N0} 行"),
         new("zh-HK", "ui.text.maintablepreviewheaderscountn0row.message", "主表：{_preview.Headers.Count:N0} 行"),
 
-        new("en-US", "ui.text.maintableupdateresultheaderupdatedn0.message", "Main table update: {result.HeaderUpdated:N0}"),
-        new("ja-JP", "ui.text.maintableupdateresultheaderupdatedn0.message", "メインテーブルの更新：{result.HeaderUpdated:N0}"),
+        new("en-US", "ui.text.maintableupdateresultheaderupdatedn0.message", "Header update: {result.HeaderUpdated:N0}"),
+        new("ja-JP", "ui.text.maintableupdateresultheaderupdatedn0.message", "ヘッダの更新：{result.HeaderUpdated:N0}"),
         new("zh-CN", "ui.text.maintableupdateresultheaderupdatedn0.message", "主表更新：{result.HeaderUpdated:N0}"),
         new("zh-HK", "ui.text.maintableupdateresultheaderupdatedn0.message", "主表更新：{result.HeaderUpdated:N0}"),
 
@@ -3411,50 +3688,14 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.menu.message", "菜单"),
         new("zh-HK", "ui.text.menu.message", "選單"),
 
-        new("en-US", "ui.text.menupermissionmanagement.message", "Menu-Identity"),
-        new("ja-JP", "ui.text.menupermissionmanagement.message", "メニュー-ユーザー認証"),
-        new("zh-CN", "ui.text.menupermissionmanagement.message", "菜单-身份认证"),
-        new("zh-HK", "ui.text.menupermissionmanagement.message", "選單-身份認證"),
 
-        new("en-US", "ui.text.menusettingquery.message", "Menu-Engineering change query"),
-        new("ja-JP", "ui.text.menusettingquery.message", "設変検索"),
-        new("zh-CN", "ui.text.menusettingquery.message", "菜单-设变查询"),
-        new("zh-HK", "ui.text.menusettingquery.message", "選單-設變查詢"),
 
-        new("en-US", "ui.text.menusystemhelp.message", "Menu-Help"),
-        new("ja-JP", "ui.text.menusystemhelp.message", "メニュー-ヘルプ"),
-        new("zh-CN", "ui.text.menusystemhelp.message", "菜单-系统帮助"),
-        new("zh-HK", "ui.text.menusystemhelp.message", "選單-系統幫助"),
 
-        new("en-US", "ui.text.menusysteminformation.message", "Menu-System Info"),
-        new("ja-JP", "ui.text.menusysteminformation.message", "システム情報"),
-        new("zh-CN", "ui.text.menusysteminformation.message", "菜单-系统信息"),
-        new("zh-HK", "ui.text.menusysteminformation.message", "選單-系統資訊"),
 
-        new("en-US", "ui.text.menusystemlog.message", "Logs"),
-        new("ja-JP", "ui.text.menusystemlog.message", "ログ"),
-        new("zh-CN", "ui.text.menusystemlog.message", "系统日志"),
-        new("zh-HK", "ui.text.menusystemlog.message", "系統日誌"),
 
-        new("en-US", "ui.text.menusystemparameters.message", "Configs"),
-        new("ja-JP", "ui.text.menusystemparameters.message", "構成"),
-        new("zh-CN", "ui.text.menusystemparameters.message", "系统参数"),
-        new("zh-HK", "ui.text.menusystemparameters.message", "系統參數"),
 
-        new("en-US", "ui.text.menusystemsettings.message", "Menu-Settings"),
-        new("ja-JP", "ui.text.menusystemsettings.message", "メニュー-設定"),
-        new("zh-CN", "ui.text.menusystemsettings.message", "菜单-系统设置"),
-        new("zh-HK", "ui.text.menusystemsettings.message", "選單-系統設定"),
 
-        new("en-US", "ui.text.menutxtimport.message", "Menu-TXT import"),
-        new("ja-JP", "ui.text.menutxtimport.message", "メニュー-TXTインポート"),
-        new("zh-CN", "ui.text.menutxtimport.message", "菜单-TXT导入"),
-        new("zh-HK", "ui.text.menutxtimport.message", "選單-TXT匯入"),
 
-        new("en-US", "ui.text.menuworkingdirectory.message", "Directory"),
-        new("ja-JP", "ui.text.menuworkingdirectory.message", "フォルダ"),
-        new("zh-CN", "ui.text.menuworkingdirectory.message", "工作目录"),
-        new("zh-HK", "ui.text.menuworkingdirectory.message", "工作目錄"),
 
         new("en-US", "ui.text.millisecondstaken.message", "Elapsed milliseconds"),
         new("ja-JP", "ui.text.millisecondstaken.message", "所要時間（ミリ秒）"),
@@ -3471,10 +3712,6 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.minimizedtotray.title", "已最小化到通知区域"),
         new("zh-HK", "ui.text.minimizedtotray.title", "已最小化到通知區域"),
 
-        new("en-US", "ui.text.missingconnectionstringconfigurationconn1b62b0.message", "Missing connection string configuration ConnectionStrings:"),
-        new("ja-JP", "ui.text.missingconnectionstringconfigurationconn1b62b0.message", "接続文字列の設定ConnectionStringsがありません："),
-        new("zh-CN", "ui.text.missingconnectionstringconfigurationconn1b62b0.message", "缺少连接串配置 ConnectionStrings:"),
-        new("zh-HK", "ui.text.missingconnectionstringconfigurationconn1b62b0.message", "缺少連線串設定 ConnectionStrings:"),
 
         new("en-US", "ui.text.missingdata.message", "Missing data"),
         new("ja-JP", "ui.text.missingdata.message", "データがありません"),
@@ -3491,10 +3728,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.modelcontainsspecialcharactersplease.invalid", "机种包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.modelcontainsspecialcharactersplease.invalid", "機種包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.modelrowsourcemodeltitlerowsourcetitlest92a67e.message", "Model={row.SourceModel}; Title={row.SourceTitle}; Status={row.SourceStatus}"),
-        new("ja-JP", "ui.text.modelrowsourcemodeltitlerowsourcetitlest92a67e.message", "モデル={row.SourceModel};タイトル={row.SourceTitle};ステータス={row.SourceStatus}"),
-        new("zh-CN", "ui.text.modelrowsourcemodeltitlerowsourcetitlest92a67e.message", "机种={row.SourceModel}; 标题={row.SourceTitle}; 状态={row.SourceStatus}"),
-        new("zh-HK", "ui.text.modelrowsourcemodeltitlerowsourcetitlest92a67e.message", "機種={row.SourceModel}; 標題={row.SourceTitle}; 狀態={row.SourceStatus}"),
+        new("en-US", "ui.text.modeltitlestatus.message", "Model={row.SourceModel}; Title={row.SourceTitle}; Status={row.SourceStatus}"),
+        new("ja-JP", "ui.text.modeltitlestatus.message", "モデル={row.SourceModel};タイトル={row.SourceTitle};ステータス={row.SourceStatus}"),
+        new("zh-CN", "ui.text.modeltitlestatus.message", "机种={row.SourceModel}; 标题={row.SourceTitle}; 状态={row.SourceStatus}"),
+        new("zh-HK", "ui.text.modeltitlestatus.message", "機種={row.SourceModel}; 標題={row.SourceTitle}; 狀態={row.SourceStatus}"),
 
         new("en-US", "ui.text.modificationdate.message", "Modification date"),
         new("ja-JP", "ui.text.modificationdate.message", "変更日"),
@@ -3666,12 +3903,12 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.n2011.invalid", "用户类型长度不能超过20个字符"),
         new("zh-HK", "ui.text.n2011.invalid", "用戶類型長度不能超過20個字元"),
 
-        new("en-US", "ui.text.n2012.invalid", "Language code cannot exceed 20 characters"),
+        new("en-US", "ui.text.n2012.invalid", "Culture code cannot exceed 20 characters"),
         new("ja-JP", "ui.text.n2012.invalid", "言語コードは20文字を超えることはできません"),
         new("zh-CN", "ui.text.n2012.invalid", "语言代码长度不能超过20个字符"),
         new("zh-HK", "ui.text.n2012.invalid", "語言代碼長度不能超過20個字元"),
 
-        new("en-US", "ui.text.n2013.invalid", "Language icon cannot exceed 20 characters"),
+        new("en-US", "ui.text.n2013.invalid", "Culture icon cannot exceed 20 characters"),
         new("ja-JP", "ui.text.n2013.invalid", "言語アイコンは20文字を超えることはできません"),
         new("zh-CN", "ui.text.n2013.invalid", "语言图标长度不能超过20个字符"),
         new("zh-HK", "ui.text.n2013.invalid", "語言圖示長度不能超過20個字元"),
@@ -3706,7 +3943,7 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.n206.invalid", "上阶长度不能超过20个字符"),
         new("zh-HK", "ui.text.n206.invalid", "上階長度不能超過20個字元"),
 
-        new("en-US", "ui.text.n207.invalid", "ECN meeting cannot exceed 20 characters"),
+        new("en-US", "ui.text.n207.invalid", "Ecn meeting cannot exceed 20 characters"),
         new("ja-JP", "ui.text.n207.invalid", "設変会議は20文字を超えることはできません"),
         new("zh-CN", "ui.text.n207.invalid", "设变会议长度不能超过20个字符"),
         new("zh-HK", "ui.text.n207.invalid", "設變會議長度不能超過20個字元"),
@@ -3741,7 +3978,7 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.n4000.invalid", "日志内容长度不能超过4000个字符"),
         new("zh-HK", "ui.text.n4000.invalid", "日誌內容長度不能超過4000個字元"),
 
-        new("en-US", "ui.text.n40002.invalid", "ECN content cannot exceed 4000 characters"),
+        new("en-US", "ui.text.n40002.invalid", "Ecn content cannot exceed 4000 characters"),
         new("ja-JP", "ui.text.n40002.invalid", "設変内容は4000文字を超えることはできません"),
         new("zh-CN", "ui.text.n40002.invalid", "设变内容长度不能超过4000个字符"),
         new("zh-HK", "ui.text.n40002.invalid", "設變內容長度不能超過4000個字元"),
@@ -3931,12 +4168,12 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.n504.invalid", "新建人长度不能超过50个字符"),
         new("zh-HK", "ui.text.n504.invalid", "新建人長度不能超過50個字元"),
 
-        new("en-US", "ui.text.n505.invalid", "Language name cannot exceed 50 characters"),
+        new("en-US", "ui.text.n505.invalid", "Culture name cannot exceed 50 characters"),
         new("ja-JP", "ui.text.n505.invalid", "言語名は50文字を超えることはできません"),
         new("zh-CN", "ui.text.n505.invalid", "语言名称长度不能超过50个字符"),
         new("zh-HK", "ui.text.n505.invalid", "語言名稱長度不能超過50個字元"),
 
-        new("en-US", "ui.text.n6.invalid", "ECN number cannot exceed 6 characters"),
+        new("en-US", "ui.text.n6.invalid", "Ecn number cannot exceed 6 characters"),
         new("ja-JP", "ui.text.n6.invalid", "設変番号は6文字を超えることはできません"),
         new("zh-CN", "ui.text.n6.invalid", "设变号码长度不能超过6个字符"),
         new("zh-HK", "ui.text.n6.invalid", "設變號碼長度不能超過6個字元"),
@@ -3966,20 +4203,20 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.networkadapter.label", "网卡 "),
         new("zh-HK", "ui.text.networkadapter.label", "網卡 "),
 
-        new("en-US", "ui.text.new.hint", "New"),
-        new("ja-JP", "ui.text.new.hint", "新規作成"),
-        new("zh-CN", "ui.text.new.hint", "新建"),
-        new("zh-HK", "ui.text.new.hint", "新建"),
+        new("en-US", "ui.text.new.hint", "Create a new record"),
+        new("ja-JP", "ui.text.new.hint", "新しいレコードを作成"),
+        new("zh-CN", "ui.text.new.hint", "新建一条记录"),
+        new("zh-HK", "ui.text.new.hint", "新建一條記錄"),
 
         new("en-US", "ui.text.new.label", "New"),
         new("ja-JP", "ui.text.new.label", "新規作成"),
         new("zh-CN", "ui.text.new.label", "新建"),
         new("zh-HK", "ui.text.new.label", "新建"),
 
-        new("en-US", "ui.text.new2.hint", "New"),
-        new("ja-JP", "ui.text.new2.hint", "追加"),
-        new("zh-CN", "ui.text.new2.hint", "新增"),
-        new("zh-HK", "ui.text.new2.hint", "新增"),
+        new("en-US", "ui.text.new2.hint", "Create a new record"),
+        new("ja-JP", "ui.text.new2.hint", "新しいレコードを作成"),
+        new("zh-CN", "ui.text.new2.hint", "新增一条记录"),
+        new("zh-HK", "ui.text.new2.hint", "新增一條記錄"),
 
         new("en-US", "ui.text.new2.label", "New"),
         new("ja-JP", "ui.text.new2.label", "追加"),
@@ -4001,10 +4238,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.newdescriptioncontainsspecialcharact.invalid", "新描述包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.newdescriptioncontainsspecialcharact.invalid", "新描述包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.newlanguage.label", "NewLanguage"),
-        new("ja-JP", "ui.text.newlanguage.label", "言語を追加"),
-        new("zh-CN", "ui.text.newlanguage.label", "新增语言"),
-        new("zh-HK", "ui.text.newlanguage.label", "新增語言"),
+        new("en-US", "ui.text.newculture.label", "NewCulture"),
+        new("ja-JP", "ui.text.newculture.label", "言語を追加"),
+        new("zh-CN", "ui.text.newculture.label", "新增语言"),
+        new("zh-HK", "ui.text.newculture.label", "新增語言"),
 
         new("en-US", "ui.text.newlocation.message", "New location"),
         new("ja-JP", "ui.text.newlocation.message", "新位置"),
@@ -4056,18 +4293,18 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.newquantity.message", "新数量"),
         new("zh-HK", "ui.text.newquantity.message", "新數量"),
 
-        new("en-US", "ui.text.newrolepermissionshavebeenadded.message", "New role menus have been added:"),
-        new("ja-JP", "ui.text.newrolepermissionshavebeenadded.message", "ロールメニューが追加されました："),
-        new("zh-CN", "ui.text.newrolepermissionshavebeenadded.message", "已新增角色菜单："),
-        new("zh-HK", "ui.text.newrolepermissionshavebeenadded.message", "已新增角色選單："),
+        new("en-US", "ui.text.newrolePermshavebeenadded.message", "New Role Menuss have been added:"),
+        new("ja-JP", "ui.text.newrolePermshavebeenadded.message", "ロールメニューが追加されました："),
+        new("zh-CN", "ui.text.newrolePermshavebeenadded.message", "已新增角色菜单："),
+        new("zh-HK", "ui.text.newrolePermshavebeenadded.message", "已新增角色選單："),
 
         new("en-US", "ui.text.newroleshavebeenadded.message", "New roles have been added:"),
         new("ja-JP", "ui.text.newroleshavebeenadded.message", "追加されたロール："),
         new("zh-CN", "ui.text.newroleshavebeenadded.message", "已新增角色："),
         new("zh-HK", "ui.text.newroleshavebeenadded.message", "已新增角色："),
 
-        new("en-US", "ui.text.newsubtableresultlineinsertedn0.message", "New subtable: {result.LineInserted:N0}"),
-        new("ja-JP", "ui.text.newsubtableresultlineinsertedn0.message", "サブテーブルの追加：{result.LineInserted:N0}"),
+        new("en-US", "ui.text.newsubtableresultlineinsertedn0.message", "New Line: {result.LineInserted:N0}"),
+        new("ja-JP", "ui.text.newsubtableresultlineinsertedn0.message", "明細行の追加：{result.LineInserted:N0}"),
         new("zh-CN", "ui.text.newsubtableresultlineinsertedn0.message", "子表新增：{result.LineInserted:N0}"),
         new("zh-HK", "ui.text.newsubtableresultlineinsertedn0.message", "子表新增：{result.LineInserted:N0}"),
 
@@ -4076,7 +4313,7 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.newtranslation.label", "新增翻译"),
         new("zh-HK", "ui.text.newtranslation.label", "新增翻譯"),
 
-        new("en-US", "ui.text.newuserroleshavebeenadded.message", "New user roles have been added:"),
+        new("en-US", "ui.text.newuserroleshavebeenadded.message", "New User Roless have been added:"),
         new("ja-JP", "ui.text.newuserroleshavebeenadded.message", "ユーザーの役割が追加されました："),
         new("zh-CN", "ui.text.newuserroleshavebeenadded.message", "已新增角色用户："),
         new("zh-HK", "ui.text.newuserroleshavebeenadded.message", "已新增角色用戶："),
@@ -4086,10 +4323,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.newusershavebeenadded.message", "已新增用户："),
         new("zh-HK", "ui.text.newusershavebeenadded.message", "已新增用戶："),
 
-        new("en-US", "ui.text.nextpage.hint", "Next page"),
-        new("ja-JP", "ui.text.nextpage.hint", "次のページ"),
-        new("zh-CN", "ui.text.nextpage.hint", "下一页"),
-        new("zh-HK", "ui.text.nextpage.hint", "下一頁"),
+        new("en-US", "ui.text.nextpage.hint", "Go to the next page"),
+        new("ja-JP", "ui.text.nextpage.hint", "次のページへ移動"),
+        new("zh-CN", "ui.text.nextpage.hint", "转到下一页"),
+        new("zh-HK", "ui.text.nextpage.hint", "轉到下一頁"),
 
         new("en-US", "ui.text.no.label", "No"),
         new("ja-JP", "ui.text.no.label", "いいえ"),
@@ -4126,16 +4363,15 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.noimportdirectoryhasbeenselected.message", "尚未选择导入目录。"),
         new("zh-HK", "ui.text.noimportdirectoryhasbeenselected.message", "尚未選擇匯入目錄。"),
 
-
         new("en-US", "ui.text.noprinterdetected.label", "No printer detected"),
         new("ja-JP", "ui.text.noprinterdetected.label", "プリンターが検出されません"),
         new("zh-CN", "ui.text.noprinterdetected.label", "未检测到打印机"),
         new("zh-HK", "ui.text.noprinterdetected.label", "未檢測到印表機"),
 
-        new("en-US", "ui.text.notenoughmaintablerowbytesactuallinebyte9af038.message", "Not enough main table row bytes: actual {lineBytes.Length}, at least {HeaderMinLen} required (to {nameof(TaktSourceEcHeader.SourceRelatedDrawing)})."),
-        new("ja-JP", "ui.text.notenoughmaintablerowbytesactuallinebyte9af038.message", "メインテーブルの行のバイト数が不足しています：実際 {lineBytes.Length}、少なくとも {HeaderMinLen}（{nameof(TaktSourceEcHeader.SourceRelatedDrawing)}まで）が必要です。"),
-        new("zh-CN", "ui.text.notenoughmaintablerowbytesactuallinebyte9af038.message", "主表行字节不足：实际 {lineBytes.Length}，至少需要 {HeaderMinLen}（到 {nameof(TaktSourceEcHeader.SourceRelatedDrawing)}）。"),
-        new("zh-HK", "ui.text.notenoughmaintablerowbytesactuallinebyte9af038.message", "主表行位元組不足：實際 {lineBytes.Length}，至少需要 {HeaderMinLen}（到 {nameof(TaktSourceEcHeader.SourceRelatedDrawing)}）。"),
+        new("en-US", "ui.text.notenoughheaderrowbytesactualatleastrequ.message", "Not enough Header row bytes: actual {lineBytes.Length}, at least {HeaderMinLen} required (to {nameof(TaktSourceEcHeader.SourceRelatedDrawing)})."),
+        new("ja-JP", "ui.text.notenoughheaderrowbytesactualatleastrequ.message", "ヘッダの行のバイト数が不足しています：実際 {lineBytes.Length}、少なくとも {HeaderMinLen}（{nameof(TaktSourceEcHeader.SourceRelatedDrawing)}まで）が必要です。"),
+        new("zh-CN", "ui.text.notenoughheaderrowbytesactualatleastrequ.message", "主表行字节不足：实际 {lineBytes.Length}，至少需要 {HeaderMinLen}（到 {nameof(TaktSourceEcHeader.SourceRelatedDrawing)}）。"),
+        new("zh-HK", "ui.text.notenoughheaderrowbytesactualatleastrequ.message", "主表行位元組不足：實際 {lineBytes.Length}，至少需要 {HeaderMinLen}（到 {nameof(TaktSourceEcHeader.SourceRelatedDrawing)}）。"),
 
         new("en-US", "ui.text.notinitialized.message", "Not initialized"),
         new("ja-JP", "ui.text.notinitialized.message", "初期化されていません"),
@@ -4143,14 +4379,14 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.notinitialized.message", "不初始化"),
 
         new("en-US", "ui.text.nounassignedusers.empty", "There are no users without assigned roles."),
-        new("ja-JP", "ui.text.nounassignedusers.empty", "ロールが未割り当てのユーザーはいません。"),
+        new("ja-JP", "ui.text.nounassignedusers.empty", "ロールが未割当のユーザーはいません。"),
         new("zh-CN", "ui.text.nounassignedusers.empty", "没有未分配角色的用户。"),
         new("zh-HK", "ui.text.nounassignedusers.empty", "沒有未分配角色的用戶。"),
 
-        new("en-US", "ui.text.nounauthorizedcopyingmodificationdistrib344da9.message", "2. No unauthorized copying, modification, distribution, reverse engineering or other use is allowed."),
-        new("ja-JP", "ui.text.nounauthorizedcopyingmodificationdistrib344da9.message", "2. 許可なく複製、改変、配布、リバースエンジニアリング、その他の使用を行うことはできません。"),
-        new("zh-CN", "ui.text.nounauthorizedcopyingmodificationdistrib344da9.message", "2. 未经授权不得复制、修改、分发、反向工程或用于其他用途。"),
-        new("zh-HK", "ui.text.nounauthorizedcopyingmodificationdistrib344da9.message", "2. 未經授權不得複製、修改、分發、反向工程或用於其他用途。"),
+        new("en-US", "ui.text.n2nounauthorizedcopyingmodificationdistr.message", "2. No unauthorized copying, modification, distribution, reverse engineering or other use is allowed."),
+        new("ja-JP", "ui.text.n2nounauthorizedcopyingmodificationdistr.message", "2. 許可なく複製、改変、配布、リバースエンジニアリング、その他の使用を行うことはできません。"),
+        new("zh-CN", "ui.text.n2nounauthorizedcopyingmodificationdistr.message", "2. 未经授权不得复制、修改、分发、反向工程或用于其他用途。"),
+        new("zh-HK", "ui.text.n2nounauthorizedcopyingmodificationdistr.message", "2. 未經授權不得複製、修改、分發、反向工程或用於其他用途。"),
 
         new("en-US", "ui.text.numberoflinesrowcountn0.message", "Number of lines: {rowCount:N0}"),
         new("ja-JP", "ui.text.numberoflinesrowcountn0.message", "行数：{rowCount:N0}"),
@@ -4161,8 +4397,6 @@ public static class TaktUiCatalog
         new("ja-JP", "ui.text.offline.message", "オフライン"),
         new("zh-CN", "ui.text.offline.message", "离线"),
         new("zh-HK", "ui.text.offline.message", "離線"),
-
-
 
         new("en-US", "ui.text.ok2.message", "OK."),
         new("ja-JP", "ui.text.ok2.message", "わかりました。"),
@@ -4229,20 +4463,20 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.onlyconnectivityistestedinitdbisnotexecuted.message", "仅测试连通性，未执行 InitDb"),
         new("zh-HK", "ui.text.onlyconnectivityistestedinitdbisnotexecuted.message", "僅測試連通性，未執行 InitDb"),
 
-        new("en-US", "ui.text.onlyforbusinessandenvironmentusewithinth9040c2.message", "3. Only for business and environment use within the authorized scope."),
-        new("ja-JP", "ui.text.onlyforbusinessandenvironmentusewithinth9040c2.message", "3. 許可された範囲内でのビジネスおよび環境での使用のみ。"),
-        new("zh-CN", "ui.text.onlyforbusinessandenvironmentusewithinth9040c2.message", "3. 仅限授权范围内的业务与环境使用。"),
-        new("zh-HK", "ui.text.onlyforbusinessandenvironmentusewithinth9040c2.message", "3. 僅限授權范圍內的業務與環境使用。"),
+        new("en-US", "ui.text.n3onlyforbusinessandenvironmentusewithin.message", "3. Only for business and environment use within the authorized scope."),
+        new("ja-JP", "ui.text.n3onlyforbusinessandenvironmentusewithin.message", "3. 許可された範囲内でのビジネスおよび環境での使用のみ。"),
+        new("zh-CN", "ui.text.n3onlyforbusinessandenvironmentusewithin.message", "3. 仅限授权范围内的业务与环境使用。"),
+        new("zh-HK", "ui.text.n3onlyforbusinessandenvironmentusewithin.message", "3. 僅限授權范圍內的業務與環境使用。"),
 
         new("en-US", "ui.text.onlyorcanbeentered.message", "Only 1 or 0 can be entered."),
         new("ja-JP", "ui.text.onlyorcanbeentered.message", "1または0のみ入力できます。"),
         new("zh-CN", "ui.text.onlyorcanbeentered.message", "只能填写 1 或 0。"),
         new("zh-HK", "ui.text.onlyorcanbeentered.message", "只能填寫 1 或 0。"),
 
-        new("en-US", "ui.text.openandclosenavigation.hint", "Open and close navigation"),
-        new("ja-JP", "ui.text.openandclosenavigation.hint", "ナビゲーションを開閉する"),
-        new("zh-CN", "ui.text.openandclosenavigation.hint", "开合导航"),
-        new("zh-HK", "ui.text.openandclosenavigation.hint", "開合導航"),
+        new("en-US", "ui.text.openandclosenavigation.hint", "Expand or collapse the left navigation"),
+        new("ja-JP", "ui.text.openandclosenavigation.hint", "左側ナビゲーションを開閉"),
+        new("zh-CN", "ui.text.openandclosenavigation.hint", "展开或收起左侧导航"),
+        new("zh-HK", "ui.text.openandclosenavigation.hint", "展開或收起左側導航"),
 
         new("en-US", "ui.text.operatingstatus.message", "Operating status"),
         new("ja-JP", "ui.text.operatingstatus.message", "操作状態"),
@@ -4259,10 +4493,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.operationfailed.error", "操作失败"),
         new("zh-HK", "ui.text.operationfailed.error", "操作失敗"),
 
-        new("en-US", "ui.text.operationlog.hint", "Oper Log"),
-        new("ja-JP", "ui.text.operationlog.hint", "操作履歴"),
-        new("zh-CN", "ui.text.operationlog.hint", "操作日志"),
-        new("zh-HK", "ui.text.operationlog.hint", "操作日誌"),
+        new("en-US", "ui.text.operationlog.hint", "View operation logs"),
+        new("ja-JP", "ui.text.operationlog.hint", "操作ログを表示"),
+        new("zh-CN", "ui.text.operationlog.hint", "查看操作日志"),
+        new("zh-HK", "ui.text.operationlog.hint", "查看操作日誌"),
 
         new("en-US", "ui.text.operationlog.title", "Oper Log"),
         new("ja-JP", "ui.text.operationlog.title", "操作履歴"),
@@ -4289,15 +4523,15 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.opticaldrive.label", "光驱 "),
         new("zh-HK", "ui.text.opticaldrive.label", "光驅 "),
 
-        new("en-US", "ui.text.ordersourceeccodeisselectedinthemaintabled7720.message", "{order.SourceEcCode} is selected in the main table, and {rows.Count} row is selected in the subtable."),
-        new("ja-JP", "ui.text.ordersourceeccodeisselectedinthemaintabled7720.message", "メインテーブルで{order.SourceEcCode}が選択され、サブテーブルで{rows.Count}行が選択されています。"),
-        new("zh-CN", "ui.text.ordersourceeccodeisselectedinthemaintabled7720.message", "主表选中 {order.SourceEcCode}，子表 {rows.Count} 行。"),
-        new("zh-HK", "ui.text.ordersourceeccodeisselectedinthemaintabled7720.message", "主表選中 {order.SourceEcCode}，子表 {rows.Count} 行。"),
+        new("en-US", "ui.text.isselectedintheheaderandrowisselectedint.message", "{order.SourceEcCode} is selected in the Header, and {rows.Count} row is selected in the Line."),
+        new("ja-JP", "ui.text.isselectedintheheaderandrowisselectedint.message", "ヘッダで{order.SourceEcCode}が選択され、明細行で{rows.Count}行が選択されています。"),
+        new("zh-CN", "ui.text.isselectedintheheaderandrowisselectedint.message", "主表选中 {order.SourceEcCode}，子表 {rows.Count} 行。"),
+        new("zh-HK", "ui.text.isselectedintheheaderandrowisselectedint.message", "主表選中 {order.SourceEcCode}，子表 {rows.Count} 行。"),
 
-        new("en-US", "ui.text.orecnmenuimportlistorbtnecnimport.placeholder", "MENU_ECNTXT_IMPORT"),
-        new("ja-JP", "ui.text.orecnmenuimportlistorbtnecnimport.placeholder", "MENU_ECNTXT_IMPORT"),
-        new("zh-CN", "ui.text.orecnmenuimportlistorbtnecnimport.placeholder", "MENU_ECNTXT_IMPORT"),
-        new("zh-HK", "ui.text.orecnmenuimportlistorbtnecnimport.placeholder", "MENU_ECNTXT_IMPORT"),
+        new("en-US", "ui.text.orEcnmenuimportlistorbtnEcnimport.placeholder", "MENU_EcnTXT_IMPORT"),
+        new("ja-JP", "ui.text.orEcnmenuimportlistorbtnEcnimport.placeholder", "MENU_EcnTXT_IMPORT"),
+        new("zh-CN", "ui.text.orEcnmenuimportlistorbtnEcnimport.placeholder", "MENU_EcnTXT_IMPORT"),
+        new("zh-HK", "ui.text.orEcnmenuimportlistorbtnEcnimport.placeholder", "MENU_EcnTXT_IMPORT"),
 
         new("en-US", "ui.text.orphandata.message", "Orphan data"),
         new("ja-JP", "ui.text.orphandata.message", "孤立したデータ"),
@@ -4319,10 +4553,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.outofmemorywhilereadingfilepathgetfilenamepath.message", "读取文件时内存不足：{Path.GetFileName(path)}"),
         new("zh-HK", "ui.text.outofmemorywhilereadingfilepathgetfilenamepath.message", "讀取檔案時記憶體不足：{Path.GetFileName(path)}"),
 
-        new("en-US", "ui.text.pagenumber.hint", "Page number"),
-        new("ja-JP", "ui.text.pagenumber.hint", "ページ番号"),
-        new("zh-CN", "ui.text.pagenumber.hint", "页码"),
-        new("zh-HK", "ui.text.pagenumber.hint", "頁碼"),
+        new("en-US", "ui.text.pagenumber.hint", "Enter a page number to jump"),
+        new("ja-JP", "ui.text.pagenumber.hint", "移動するページ番号を入力"),
+        new("zh-CN", "ui.text.pagenumber.hint", "输入要跳转的页码"),
+        new("zh-HK", "ui.text.pagenumber.hint", "輸入要跳轉的頁碼"),
 
         new("en-US", "ui.text.pagepageindexpagecount.message", "Page {PageIndex} / {PageCount}"),
         new("ja-JP", "ui.text.pagepageindexpagecount.message", "ページ {PageIndex} / {PageCount}"),
@@ -4339,10 +4573,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.pagersuffix.fragment", "页，共 {PageCount} 页"),
         new("zh-HK", "ui.text.pagersuffix.fragment", "頁，共 {PageCount} 頁"),
 
-        new("en-US", "ui.text.pagesize.hint", "Rows per page"),
-        new("ja-JP", "ui.text.pagesize.hint", "1ページの件数"),
-        new("zh-CN", "ui.text.pagesize.hint", "每页条数"),
-        new("zh-HK", "ui.text.pagesize.hint", "每頁條數"),
+        new("en-US", "ui.text.pagesize.hint", "Choose how many rows to show per page"),
+        new("ja-JP", "ui.text.pagesize.hint", "1ページに表示する件数を選択"),
+        new("zh-CN", "ui.text.pagesize.hint", "选择每页显示条数"),
+        new("zh-HK", "ui.text.pagesize.hint", "選擇每頁顯示條數"),
 
         new("en-US", "ui.text.pagesizepagesizeitemspage.message", "{PageSize} / page"),
         new("ja-JP", "ui.text.pagesizepagesizeitemspage.message", "{PageSize} 件/ページ"),
@@ -4379,35 +4613,15 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.parsingmethod.message", "解析方式"),
         new("zh-HK", "ui.text.parsingmethod.message", "解析方式"),
 
-        new("en-US", "ui.text.passworddecryptionbc1ciphertextisnotlega905913.message", "Password decryption: BC1 ciphertext is not legal Base64 ciphertext length={Len}"),
-        new("ja-JP", "ui.text.passworddecryptionbc1ciphertextisnotlega905913.message", "パスワードの復号化：BC1暗号文は有効なBase64暗号文ではありません。暗号文の長さ={Len}"),
-        new("zh-CN", "ui.text.passworddecryptionbc1ciphertextisnotlega905913.message", "密码解密：BC1 密文不是合法 Base64 密文长度={Len}"),
-        new("zh-HK", "ui.text.passworddecryptionbc1ciphertextisnotlega905913.message", "密碼解密：BC1 密文不是合法 Base64 密文長度={Len}"),
 
-        new("en-US", "ui.text.passworddecryptionbc1theciphertextlengthe17e04.message", "Password decryption: BC1 The ciphertext length is insufficient. Ciphertext length={Len}"),
-        new("ja-JP", "ui.text.passworddecryptionbc1theciphertextlengthe17e04.message", "パスワードの復号化：BC1の暗号文の長さが不十分です。暗号文の長さ={Len}"),
-        new("zh-CN", "ui.text.passworddecryptionbc1theciphertextlengthe17e04.message", "密码解密：BC1 密文长度不足 密文长度={Len}"),
-        new("zh-HK", "ui.text.passworddecryptionbc1theciphertextlengthe17e04.message", "密碼解密：BC1 密文長度不足 密文長度={Len}"),
 
         new("en-US", "ui.text.passworddecryptionciphertextisempty.message", "Password decryption: ciphertext is empty"),
         new("ja-JP", "ui.text.passworddecryptionciphertextisempty.message", "パスワードの復号化：暗号文が空です"),
         new("zh-CN", "ui.text.passworddecryptionciphertextisempty.message", "密码解密：密文为空"),
         new("zh-HK", "ui.text.passworddecryptionciphertextisempty.message", "密碼解密：密文為空"),
 
-        new("en-US", "ui.text.passworddecryptionciphertextisnotinbc1fof31c56.message", "Password decryption: ciphertext is not in BC1 format. Ciphertext length={Len}"),
-        new("ja-JP", "ui.text.passworddecryptionciphertextisnotinbc1fof31c56.message", "パスワードの復号化：暗号文がBC1形式ではありません　暗号文の長さ={Len}"),
-        new("zh-CN", "ui.text.passworddecryptionciphertextisnotinbc1fof31c56.message", "密码解密：密文不是 BC1 格式 密文长度={Len}"),
-        new("zh-HK", "ui.text.passworddecryptionciphertextisnotinbc1fof31c56.message", "密碼解密：密文不是 BC1 格式 密文長度={Len}"),
 
-        new("en-US", "ui.text.passworddecryptionissuccessfulbutplainte8b7a89.success", "Password decryption is successful but plaintext is empty. Ciphertext length={Len}"),
-        new("ja-JP", "ui.text.passworddecryptionissuccessfulbutplainte8b7a89.success", "パスワードの復号化に成功しましたが、平文が空です。暗号文の長さ={Len}"),
-        new("zh-CN", "ui.text.passworddecryptionissuccessfulbutplainte8b7a89.success", "密码解密成功但明文为空 密文长度={Len}"),
-        new("zh-HK", "ui.text.passworddecryptionissuccessfulbutplainte8b7a89.success", "密碼解密成功但明文為空 密文長度={Len}"),
 
-        new("en-US", "ui.text.passworddecryptionsuccessfulciphertextle61d72f.success", "Password decryption successful Ciphertext length={CipherLen} Plaintext length={PlainLen}"),
-        new("ja-JP", "ui.text.passworddecryptionsuccessfulciphertextle61d72f.success", "パスワードの復号化に成功しました。暗号文の長さ={CipherLen} 平文の長さ={PlainLen}"),
-        new("zh-CN", "ui.text.passworddecryptionsuccessfulciphertextle61d72f.success", "密码解密成功 密文长度={CipherLen} 明文长度={PlainLen}"),
-        new("zh-HK", "ui.text.passworddecryptionsuccessfulciphertextle61d72f.success", "密碼解密成功 密文長度={CipherLen} 明文長度={PlainLen}"),
 
         new("en-US", "ui.text.passwordhash.message", "Password hash"),
         new("ja-JP", "ui.text.passwordhash.message", "パスワードハッシュ"),
@@ -4415,6 +4629,10 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.passwordhash.message", "密碼雜湊"),
 
 
+        new("en-US", "ui.text.passwordinput.title", "Password input"),
+        new("ja-JP", "ui.text.passwordinput.title", "パスワード入力"),
+        new("zh-CN", "ui.text.passwordinput.title", "密码输入"),
+        new("zh-HK", "ui.text.passwordinput.title", "密碼輸入"),
         new("en-US", "ui.text.passwordmanagement.hint", "Update the database password"),
         new("ja-JP", "ui.text.passwordmanagement.hint", "データベースパスワードを更新"),
         new("zh-CN", "ui.text.passwordmanagement.hint", "更新数据库密码"),
@@ -4430,10 +4648,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.paused.message", "暂停"),
         new("zh-HK", "ui.text.paused.message", "暫停"),
 
-        new("en-US", "ui.text.permission.hint", "System menu"),
-        new("ja-JP", "ui.text.permission.hint", "システムメニュー"),
-        new("zh-CN", "ui.text.permission.hint", "系统菜单"),
-        new("zh-HK", "ui.text.permission.hint", "系統選單"),
+        new("en-US", "ui.text.permission.hint", "View system menus and buttons"),
+        new("ja-JP", "ui.text.permission.hint", "システムメニューとボタンを表示"),
+        new("zh-CN", "ui.text.permission.hint", "查看系统菜单与按钮"),
+        new("zh-HK", "ui.text.permission.hint", "查看系統選單與按鈕"),
 
         new("en-US", "ui.text.permission.title", "System menu"),
         new("ja-JP", "ui.text.permission.title", "システムメニュー"),
@@ -4455,10 +4673,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.menucode.label", "菜单编码"),
         new("zh-HK", "ui.text.menucode.label", "選單編碼"),
 
-        new("en-US", "ui.text.menucode.hint", "Menu code"),
-        new("ja-JP", "ui.text.menucode.hint", "メニューコード"),
-        new("zh-CN", "ui.text.menucode.hint", "菜单编码"),
-        new("zh-HK", "ui.text.menucode.hint", "選單編碼"),
+        new("en-US", "ui.text.menucode.hint", "Enter the menu code"),
+        new("ja-JP", "ui.text.menucode.hint", "メニューコードを入力"),
+        new("zh-CN", "ui.text.menucode.hint", "输入菜单编码"),
+        new("zh-HK", "ui.text.menucode.hint", "輸入選單編碼"),
 
         new("en-US", "ui.text.menucode.invalid", "Menu code format is invalid."),
         new("ja-JP", "ui.text.menucode.invalid", "メニューコードの形式が正しくありません。"),
@@ -4515,10 +4733,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.permissioninformationtable.message", "系统菜单表"),
         new("zh-HK", "ui.text.permissioninformationtable.message", "系統選單表"),
 
-        new("en-US", "ui.text.permissionmanagement.hint", "Identity"),
-        new("ja-JP", "ui.text.permissionmanagement.hint", "ユーザー認証"),
-        new("zh-CN", "ui.text.permissionmanagement.hint", "身份认证"),
-        new("zh-HK", "ui.text.permissionmanagement.hint", "身份認證"),
+        new("en-US", "ui.text.permissionmanagement.hint", "Open identity and permission management"),
+        new("ja-JP", "ui.text.permissionmanagement.hint", "ユーザー認証と権限管理を開く"),
+        new("zh-CN", "ui.text.permissionmanagement.hint", "打开身份认证与权限管理"),
+        new("zh-HK", "ui.text.permissionmanagement.hint", "開啟身份認證與權限管理"),
 
         new("en-US", "ui.text.permissionmanagement.menu", "Identity"),
         new("ja-JP", "ui.text.permissionmanagement.menu", "ユーザー認証"),
@@ -4540,36 +4758,36 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.permissionnamecontainsspecialcharact.invalid", "菜单名称包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.permissionnamecontainsspecialcharact.invalid", "選單名稱包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.permissionoperationlogfailedtobuildconne731e60.error", "Permission operation log: Failed to build connection string"),
-        new("ja-JP", "ui.text.permissionoperationlogfailedtobuildconne731e60.error", "権限操作ログ：接続文字列の構築に失敗しました"),
-        new("zh-CN", "ui.text.permissionoperationlogfailedtobuildconne731e60.error", "权限操作日志：构建连接串失败"),
-        new("zh-HK", "ui.text.permissionoperationlogfailedtobuildconne731e60.error", "權限操作日誌：構建連線串失敗"),
 
         new("en-US", "ui.text.permissionquery.message", "Query system menus"),
         new("ja-JP", "ui.text.permissionquery.message", "システムメニューの照会"),
         new("zh-CN", "ui.text.permissionquery.message", "系统菜单查询"),
         new("zh-HK", "ui.text.permissionquery.message", "系統選單查詢"),
 
-        new("en-US", "ui.text.permissionshavebeenadded.message", "System menus have been added:"),
-        new("ja-JP", "ui.text.permissionshavebeenadded.message", "システムメニューが追加されました："),
-        new("zh-CN", "ui.text.permissionshavebeenadded.message", "已新增系统菜单："),
-        new("zh-HK", "ui.text.permissionshavebeenadded.message", "已新增系統選單："),
+        new("en-US", "ui.text.Permshavebeenadded.message", "System menus have been added:"),
+        new("ja-JP", "ui.text.Permshavebeenadded.message", "システムメニューが追加されました："),
+        new("zh-CN", "ui.text.Permshavebeenadded.message", "已新增系统菜单："),
+        new("zh-HK", "ui.text.Permshavebeenadded.message", "已新增系統選單："),
 
-        new("en-US", "ui.text.permissionshavebeenrefreshed.message", "System menus have been refreshed"),
-        new("ja-JP", "ui.text.permissionshavebeenrefreshed.message", "システムメニューが更新されました"),
-        new("zh-CN", "ui.text.permissionshavebeenrefreshed.message", "系统菜单已刷新"),
-        new("zh-HK", "ui.text.permissionshavebeenrefreshed.message", "系統選單已重新整理"),
+        new("en-US", "ui.text.Permshavebeenrefreshed.message", "System menus have been refreshed"),
+        new("ja-JP", "ui.text.Permshavebeenrefreshed.message", "システムメニューが更新されました"),
+        new("zh-CN", "ui.text.Permshavebeenrefreshed.message", "系统菜单已刷新"),
+        new("zh-HK", "ui.text.Permshavebeenrefreshed.message", "系統選單已重新整理"),
 
 
-        new("en-US", "ui.text.permissionsrefresh.message", "Refresh system menus"),
-        new("ja-JP", "ui.text.permissionsrefresh.message", "システムメニューの更新"),
-        new("zh-CN", "ui.text.permissionsrefresh.message", "系统菜单刷新"),
-        new("zh-HK", "ui.text.permissionsrefresh.message", "系統選單重新整理"),
+        new("en-US", "ui.text.Permsloaded.success", "System menus loaded"),
+        new("ja-JP", "ui.text.Permsloaded.success", "システムメニューの読み込みが完了しました"),
+        new("zh-CN", "ui.text.Permsloaded.success", "系统菜单加载完成"),
+        new("zh-HK", "ui.text.Permsloaded.success", "系統選單載入完成"),
+        new("en-US", "ui.text.Permsrefresh.message", "Refresh system menus"),
+        new("ja-JP", "ui.text.Permsrefresh.message", "システムメニューの更新"),
+        new("zh-CN", "ui.text.Permsrefresh.message", "系统菜单刷新"),
+        new("zh-HK", "ui.text.Permsrefresh.message", "系統選單重新整理"),
 
-        new("en-US", "ui.text.permissionsremoved.message", "System menus removed:"),
-        new("ja-JP", "ui.text.permissionsremoved.message", "システムメニューが削除されました："),
-        new("zh-CN", "ui.text.permissionsremoved.message", "已删除系统菜单："),
-        new("zh-HK", "ui.text.permissionsremoved.message", "已刪除系統選單："),
+        new("en-US", "ui.text.Permsremoved.message", "System menus removed:"),
+        new("ja-JP", "ui.text.Permsremoved.message", "システムメニューが削除されました："),
+        new("zh-CN", "ui.text.Permsremoved.message", "已删除系统菜单："),
+        new("zh-HK", "ui.text.Permsremoved.message", "已刪除系統選單："),
 
         new("en-US", "ui.text.permissiontype.message", "Menu type"),
         new("ja-JP", "ui.text.permissiontype.message", "メニュータイプ"),
@@ -4616,10 +4834,6 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.pleasedownloadthetemplatefirstfillin.status", "请先下载模板，按表头填写后再上传 Excel。"),
         new("zh-HK", "ui.text.pleasedownloadthetemplatefirstfillin.status", "請先下載模板，按表頭填寫後再上傳 Excel。"),
 
-        new("en-US", "ui.text.pleasedownloadthetemplatefirstfillintheh24791b.message", "Please download the template first, fill in the headers and then upload the CSV."),
-        new("ja-JP", "ui.text.pleasedownloadthetemplatefirstfillintheh24791b.message", "まずテンプレートをダウンロードし、ヘッダーに従って入力してからCSVをアップロードしてください。"),
-        new("zh-CN", "ui.text.pleasedownloadthetemplatefirstfillintheh24791b.message", "请先下载模板，按表头填写后再上传 CSV。"),
-        new("zh-HK", "ui.text.pleasedownloadthetemplatefirstfillintheh24791b.message", "請先下載模板，按表頭填寫後再上傳 CSV。"),
 
         new("en-US", "ui.text.pleaseenter.placeholder", "Enter {Name}"),
         new("ja-JP", "ui.text.pleaseenter.placeholder", "{Name}を入力してください"),
@@ -4627,6 +4841,10 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.pleaseenter.placeholder", "請輸入{Name}"),
 
 
+        new("en-US", "ui.text.pleaseenterausername.required", "Please enter a user code."),
+        new("ja-JP", "ui.text.pleaseenterausername.required", "ユーザーコードを入力してください。"),
+        new("zh-CN", "ui.text.pleaseenterausername.required", "请输入用户编码。"),
+        new("zh-HK", "ui.text.pleaseenterausername.required", "請輸入用戶編碼。"),
         new("en-US", "ui.text.pleaseenterkeywordquery.message", "Please enter a keyword to query"),
         new("ja-JP", "ui.text.pleaseenterkeywordquery.message", "キーワードを入力して検索してください"),
         new("zh-CN", "ui.text.pleaseenterkeywordquery.message", "请输入关键字查询"),
@@ -4687,25 +4905,25 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.pleaseselecttheexportscope.required", "请选择导出范围。"),
         new("zh-HK", "ui.text.pleaseselecttheexportscope.required", "請選擇匯出范圍。"),
 
-        new("en-US", "ui.text.pleaseselectthepermissionsyouwanttodeletefirst.message", "Please select the system menus you want to delete first."),
-        new("ja-JP", "ui.text.pleaseselectthepermissionsyouwanttodeletefirst.message", "まず、削除するシステムメニューを選択してください。"),
-        new("zh-CN", "ui.text.pleaseselectthepermissionsyouwanttodeletefirst.message", "请先选择要删除的系统菜单。"),
-        new("zh-HK", "ui.text.pleaseselectthepermissionsyouwanttodeletefirst.message", "請先選擇要刪除的系統選單。"),
+        new("en-US", "ui.text.pleaseselectthePermsyouwanttodeletefirst.message", "Please select the system menus you want to delete first."),
+        new("ja-JP", "ui.text.pleaseselectthePermsyouwanttodeletefirst.message", "まず、削除するシステムメニューを選択してください。"),
+        new("zh-CN", "ui.text.pleaseselectthePermsyouwanttodeletefirst.message", "请先选择要删除的系统菜单。"),
+        new("zh-HK", "ui.text.pleaseselectthePermsyouwanttodeletefirst.message", "請先選擇要刪除的系統選單。"),
 
-        new("en-US", "ui.text.pleaseselectthepermissionsyouwanttoeditfirst.message", "Please select the system menus you want to edit first."),
-        new("ja-JP", "ui.text.pleaseselectthepermissionsyouwanttoeditfirst.message", "まず、編集するシステムメニューを選択してください。"),
-        new("zh-CN", "ui.text.pleaseselectthepermissionsyouwanttoeditfirst.message", "请先选择要编辑的系统菜单。"),
-        new("zh-HK", "ui.text.pleaseselectthepermissionsyouwanttoeditfirst.message", "請先選擇要編輯的系統選單。"),
+        new("en-US", "ui.text.pleaseselectthePermsyouwanttoeditfirst.message", "Please select the system menus you want to edit first."),
+        new("ja-JP", "ui.text.pleaseselectthePermsyouwanttoeditfirst.message", "まず、編集するシステムメニューを選択してください。"),
+        new("zh-CN", "ui.text.pleaseselectthePermsyouwanttoeditfirst.message", "请先选择要编辑的系统菜单。"),
+        new("zh-HK", "ui.text.pleaseselectthePermsyouwanttoeditfirst.message", "請先選擇要編輯的系統選單。"),
 
-        new("en-US", "ui.text.pleaseselecttherolepermissionsyouwanttodae9fde.message", "Please select the role menus you want to delete first."),
-        new("ja-JP", "ui.text.pleaseselecttherolepermissionsyouwanttodae9fde.message", "まず、削除するロールメニューを選択してください。"),
-        new("zh-CN", "ui.text.pleaseselecttherolepermissionsyouwanttodae9fde.message", "请先选择要删除的角色菜单。"),
-        new("zh-HK", "ui.text.pleaseselecttherolepermissionsyouwanttodae9fde.message", "請先選擇要刪除的角色選單。"),
+        new("en-US", "ui.text.pleaseselecttherolemenusyouwanttodeletef.message", "Please select the Role Menuss you want to delete first."),
+        new("ja-JP", "ui.text.pleaseselecttherolemenusyouwanttodeletef.message", "まず、削除するロールメニューを選択してください。"),
+        new("zh-CN", "ui.text.pleaseselecttherolemenusyouwanttodeletef.message", "请先选择要删除的角色菜单。"),
+        new("zh-HK", "ui.text.pleaseselecttherolemenusyouwanttodeletef.message", "請先選擇要刪除的角色選單。"),
 
-        new("en-US", "ui.text.pleaseselecttherolepermissionsyouwanttoeditfirst.message", "Please select the role menus you want to edit first."),
-        new("ja-JP", "ui.text.pleaseselecttherolepermissionsyouwanttoeditfirst.message", "まず、編集するロールメニューを選択してください。"),
-        new("zh-CN", "ui.text.pleaseselecttherolepermissionsyouwanttoeditfirst.message", "请先选择要编辑的角色菜单。"),
-        new("zh-HK", "ui.text.pleaseselecttherolepermissionsyouwanttoeditfirst.message", "請先選擇要編輯的角色選單。"),
+        new("en-US", "ui.text.pleaseselecttherolePermsyouwanttoeditfirst.message", "Please select the Role Menuss you want to edit first."),
+        new("ja-JP", "ui.text.pleaseselecttherolePermsyouwanttoeditfirst.message", "まず、編集するロールメニューを選択してください。"),
+        new("zh-CN", "ui.text.pleaseselecttherolePermsyouwanttoeditfirst.message", "请先选择要编辑的角色菜单。"),
+        new("zh-HK", "ui.text.pleaseselecttherolePermsyouwanttoeditfirst.message", "請先選擇要編輯的角色選單。"),
 
         new("en-US", "ui.text.pleaseselecttheroleyouwanttodeletefirst.message", "Please select the role you want to delete first."),
         new("ja-JP", "ui.text.pleaseselecttheroleyouwanttodeletefirst.message", "まず、削除するロールを選択してください。"),
@@ -4717,12 +4935,12 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.pleaseselecttheroleyouwanttoeditfirst.message", "请先选择要编辑的角色。"),
         new("zh-HK", "ui.text.pleaseselecttheroleyouwanttoeditfirst.message", "請先選擇要編輯的角色。"),
 
-        new("en-US", "ui.text.pleaseselecttheuserroletodeletefirst.message", "Please select the user role to delete first."),
+        new("en-US", "ui.text.pleaseselecttheuserroletodeletefirst.message", "Please select the User Roles to delete first."),
         new("ja-JP", "ui.text.pleaseselecttheuserroletodeletefirst.message", "まず、削除するユーザーの役割を選択してください。"),
         new("zh-CN", "ui.text.pleaseselecttheuserroletodeletefirst.message", "请先选择要删除的角色用户。"),
         new("zh-HK", "ui.text.pleaseselecttheuserroletodeletefirst.message", "請先選擇要刪除的角色用戶。"),
 
-        new("en-US", "ui.text.pleaseselecttheuserroleyouwanttoeditfirst.message", "Please select the user role you want to edit first."),
+        new("en-US", "ui.text.pleaseselecttheuserroleyouwanttoeditfirst.message", "Please select the User Roles you want to edit first."),
         new("ja-JP", "ui.text.pleaseselecttheuserroleyouwanttoeditfirst.message", "まず、編集するユーザーの役割を選択してください。"),
         new("zh-CN", "ui.text.pleaseselecttheuserroleyouwanttoeditfirst.message", "请先选择要编辑的角色用户。"),
         new("zh-HK", "ui.text.pleaseselecttheuserroleyouwanttoeditfirst.message", "請先選擇要編輯的角色用戶。"),
@@ -4742,7 +4960,7 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.pleaseselectwhatyouwanttodeletefirst.status", "请先选择要删除的翻译。"),
         new("zh-HK", "ui.text.pleaseselectwhatyouwanttodeletefirst.status", "請先選擇要刪除的翻譯。"),
 
-        new("en-US", "ui.text.pleaseselectwhatyouwanttodeletefirst2.status", "Please select what you want to delete firstLanguage。"),
+        new("en-US", "ui.text.pleaseselectwhatyouwanttodeletefirst2.status", "Please select what you want to delete firstCulture。"),
         new("ja-JP", "ui.text.pleaseselectwhatyouwanttodeletefirst2.status", "削除する言語を先に選択してください。"),
         new("zh-CN", "ui.text.pleaseselectwhatyouwanttodeletefirst2.status", "请先选择要删除的语言。"),
         new("zh-HK", "ui.text.pleaseselectwhatyouwanttodeletefirst2.status", "請先選擇要刪除的語言。"),
@@ -4757,6 +4975,11 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.port.label", "端口"),
         new("zh-HK", "ui.text.port.label", "端口"),
 
+
+        new("en-US", "ui.text.postgresql.label", "PostgreSQL"),
+        new("ja-JP", "ui.text.postgresql.label", "PostgreSQL"),
+        new("zh-CN", "ui.text.postgresql.label", "PostgreSQL"),
+        new("zh-HK", "ui.text.postgresql.label", "PostgreSQL"),
         new("en-US", "ui.text.pp10.invalid", "PP number cannot exceed 10 characters"),
         new("ja-JP", "ui.text.pp10.invalid", "PP番号は10文字を超えることはできません"),
         new("zh-CN", "ui.text.pp10.invalid", "PP番号长度不能超过10个字符"),
@@ -4807,10 +5030,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.previewing.status", "正在预览..."),
         new("zh-HK", "ui.text.previewing.status", "正在預覽..."),
 
-        new("en-US", "ui.text.previewinterfacesamplelinescountn0previe6a9571.message", "Preview (interface sample {Lines.Count:N0}/{_previewLineTotal:N0})"),
-        new("ja-JP", "ui.text.previewinterfacesamplelinescountn0previe6a9571.message", "プレビュー（画面サンプル {Lines.Count:N0}/{_previewLineTotal:N0}）"),
-        new("zh-CN", "ui.text.previewinterfacesamplelinescountn0previe6a9571.message", "预览（界面样本 {Lines.Count:N0}/{_previewLineTotal:N0}）"),
-        new("zh-HK", "ui.text.previewinterfacesamplelinescountn0previe6a9571.message", "預覽（界面樣本 {Lines.Count:N0}/{_previewLineTotal:N0}）"),
+        new("en-US", "ui.text.previewinterfacesample.message", "Preview (interface sample {Lines.Count:N0}/{_previewLineTotal:N0})"),
+        new("ja-JP", "ui.text.previewinterfacesample.message", "プレビュー（画面サンプル {Lines.Count:N0}/{_previewLineTotal:N0}）"),
+        new("zh-CN", "ui.text.previewinterfacesample.message", "预览（界面样本 {Lines.Count:N0}/{_previewLineTotal:N0}）"),
+        new("zh-HK", "ui.text.previewinterfacesample.message", "預覽（界面樣本 {Lines.Count:N0}/{_previewLineTotal:N0}）"),
 
         new("en-US", "ui.text.previewresults.message", "Preview results"),
         new("ja-JP", "ui.text.previewresults.message", "プレビュー結果"),
@@ -4822,15 +5045,20 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.previewsuccessful.success", "预览成功"),
         new("zh-HK", "ui.text.previewsuccessful.success", "預覽成功"),
 
-        new("en-US", "ui.text.previouspage.hint", "Previous page"),
-        new("ja-JP", "ui.text.previouspage.hint", "前ページ"),
-        new("zh-CN", "ui.text.previouspage.hint", "上一页"),
-        new("zh-HK", "ui.text.previouspage.hint", "上一頁"),
+        new("en-US", "ui.text.previouspage.hint", "Go to the previous page"),
+        new("ja-JP", "ui.text.previouspage.hint", "前のページへ移動"),
+        new("zh-CN", "ui.text.previouspage.hint", "转到上一页"),
+        new("zh-HK", "ui.text.previouspage.hint", "轉到上一頁"),
 
         new("en-US", "ui.text.primarykeyguid.message", "Primary key GUID"),
         new("ja-JP", "ui.text.primarykeyguid.message", "主キーGUID"),
         new("zh-CN", "ui.text.primarykeyguid.message", "主键 GUID"),
         new("zh-HK", "ui.text.primarykeyguid.message", "主鍵 GUID"),
+
+        new("en-US", "ui.text.primarykeyguid.label", "Primary key GUID"),
+        new("ja-JP", "ui.text.primarykeyguid.label", "主キーGUID"),
+        new("zh-CN", "ui.text.primarykeyguid.label", "主键 GUID"),
+        new("zh-HK", "ui.text.primarykeyguid.label", "主鍵 GUID"),
 
         new("en-US", "ui.text.primarykeyid.label", "Primary key ID"),
         new("ja-JP", "ui.text.primarykeyid.label", "主キーID"),
@@ -4862,10 +5090,6 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.processing.status", "正在处理"),
         new("zh-HK", "ui.text.processing.status", "正在處理"),
 
-        new("en-US", "ui.text.processunhandledexceptionisterminatingis45e2ea.message", "Process unhandled exception IsTerminating={IsTerminating} Object={Object}"),
-        new("ja-JP", "ui.text.processunhandledexceptionisterminatingis45e2ea.message", "プロセスが例外を処理しませんでした IsTerminating={IsTerminating} Object={Object}"),
-        new("zh-CN", "ui.text.processunhandledexceptionisterminatingis45e2ea.message", "进程未处理异常 IsTerminating={IsTerminating} Object={Object}"),
-        new("zh-HK", "ui.text.processunhandledexceptionisterminatingis45e2ea.message", "進程未處理異常 IsTerminating={IsTerminating} Object={Object}"),
 
         new("en-US", "ui.text.product.message", "Product"),
         new("ja-JP", "ui.text.product.message", "製品"),
@@ -4892,20 +5116,20 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.progressstatuscontainsspecialcharact.invalid", "进行状况包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.progressstatuscontainsspecialcharact.invalid", "進行狀況包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.proprietarysoftwareunauthorizedcopyingmo049f3b.message", "Proprietary software. Unauthorized copying, modification, distribution or other use is prohibited."),
-        new("ja-JP", "ui.text.proprietarysoftwareunauthorizedcopyingmo049f3b.message", "専用ソフトウェア。許可なく複製、改変、配布、またはその他の目的で使用することはできません。"),
-        new("zh-CN", "ui.text.proprietarysoftwareunauthorizedcopyingmo049f3b.message", "专有软件。未经授权不得复制、修改、分发或用于其他用途。"),
-        new("zh-HK", "ui.text.proprietarysoftwareunauthorizedcopyingmo049f3b.message", "專有軟件。未經授權不得複製、修改、分發或用於其他用途。"),
+        new("en-US", "ui.text.proprietarysoftwareunauthorizedcopyingmo.message", "Proprietary software. Unauthorized copying, modification, distribution or other use is prohibited."),
+        new("ja-JP", "ui.text.proprietarysoftwareunauthorizedcopyingmo.message", "専用ソフトウェア。許可なく複製、改変、配布、またはその他の目的で使用することはできません。"),
+        new("zh-CN", "ui.text.proprietarysoftwareunauthorizedcopyingmo.message", "专有软件。未经授权不得复制、修改、分发或用于其他用途。"),
+        new("zh-HK", "ui.text.proprietarysoftwareunauthorizedcopyingmo.message", "專有軟件。未經授權不得複製、修改、分發或用於其他用途。"),
 
         new("en-US", "ui.text.query.fragment", ") to query"),
         new("ja-JP", "ui.text.query.fragment", "）で検索"),
         new("zh-CN", "ui.text.query.fragment", "）查询"),
         new("zh-HK", "ui.text.query.fragment", "）查詢"),
 
-        new("en-US", "ui.text.query2.hint", "Query"),
-        new("ja-JP", "ui.text.query2.hint", "検索"),
-        new("zh-CN", "ui.text.query2.hint", "查询"),
-        new("zh-HK", "ui.text.query2.hint", "查詢"),
+        new("en-US", "ui.text.query2.hint", "Query with the current conditions"),
+        new("ja-JP", "ui.text.query2.hint", "現在の条件で検索"),
+        new("zh-CN", "ui.text.query2.hint", "按当前条件查询"),
+        new("zh-HK", "ui.text.query2.hint", "按目前條件查詢"),
 
         new("en-US", "ui.text.query2.label", "Query"),
         new("ja-JP", "ui.text.query2.label", "検索"),
@@ -4917,8 +5141,8 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.querycompleted.success", "查询完成"),
         new("zh-HK", "ui.text.querycompleted.success", "查詢完成"),
 
-        new("en-US", "ui.text.querycompletedrowsinmaintable.success", "Query completed: 0 rows in main table."),
-        new("ja-JP", "ui.text.querycompletedrowsinmaintable.success", "クエリが完了しました: メイン テーブルに 0 行があります。"),
+        new("en-US", "ui.text.querycompletedrowsinmaintable.success", "Query completed: 0 rows in Header."),
+        new("ja-JP", "ui.text.querycompletedrowsinmaintable.success", "クエリが完了しました: ヘッダに 0 行があります。"),
         new("zh-CN", "ui.text.querycompletedrowsinmaintable.success", "查询完成：主表 0 行。"),
         new("zh-HK", "ui.text.querycompletedrowsinmaintable.success", "查詢完成：主表 0 行。"),
 
@@ -4967,10 +5191,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.querysystemlog.message", "查询系统日志"),
         new("zh-HK", "ui.text.querysystemlog.message", "查詢系統日誌"),
 
-        new("en-US", "ui.text.readandpreview.hint", "Read and preview"),
-        new("ja-JP", "ui.text.readandpreview.hint", "読んでプレビューする"),
-        new("zh-CN", "ui.text.readandpreview.hint", "读取并预览"),
-        new("zh-HK", "ui.text.readandpreview.hint", "讀取並預覽"),
+        new("en-US", "ui.text.readandpreview.hint", "Read TXT files in the folder and preview them"),
+        new("ja-JP", "ui.text.readandpreview.hint", "フォルダー内のTXTを読み込んでプレビュー"),
+        new("zh-CN", "ui.text.readandpreview.hint", "读取目录中的 TXT 并预览"),
+        new("zh-HK", "ui.text.readandpreview.hint", "讀取目錄中的 TXT 並預覽"),
 
         new("en-US", "ui.text.readandpreview.label", "Read and preview"),
         new("ja-JP", "ui.text.readandpreview.label", "読んでプレビューする"),
@@ -5007,10 +5231,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.records.fragment", " 笔 → "),
         new("zh-HK", "ui.text.records.fragment", " 筆 → "),
 
-        new("en-US", "ui.text.refresh.hint", "Refresh"),
-        new("ja-JP", "ui.text.refresh.hint", "更新"),
-        new("zh-CN", "ui.text.refresh.hint", "刷新"),
-        new("zh-HK", "ui.text.refresh.hint", "重新整理"),
+        new("en-US", "ui.text.refresh.hint", "Reload the current list"),
+        new("ja-JP", "ui.text.refresh.hint", "現在の一覧を再読み込み"),
+        new("zh-CN", "ui.text.refresh.hint", "重新加载当前列表"),
+        new("zh-HK", "ui.text.refresh.hint", "重新載入目前清單"),
 
         new("en-US", "ui.text.refresh.label", "Refresh"),
         new("ja-JP", "ui.text.refresh.label", "更新"),
@@ -5042,6 +5266,11 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.releasedateyyyymmddcontainsspecialch.invalid", "发行日期（yyyyMMdd）包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.releasedateyyyymmddcontainsspecialch.invalid", "發行日期（yyyyMMdd）包含特殊字元，請修改後重試。"),
 
+        new("en-US", "ui.text.remark.label", "Remark"),
+        new("ja-JP", "ui.text.remark.label", "備考"),
+        new("zh-CN", "ui.text.remark.label", "备注"),
+        new("zh-HK", "ui.text.remark.label", "備註"),
+
         new("en-US", "ui.text.remarks.message", "Remarks"),
         new("ja-JP", "ui.text.remarks.message", "備考説明"),
         new("zh-CN", "ui.text.remarks.message", "备注说明"),
@@ -5053,37 +5282,49 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.remarkscontainsspecialcharactersplea.invalid", "備註說明包含特殊字元，請修改後重試。"),
 
 
+        new("en-US", "ui.text.rememberloginuser.label", "Remember Me"),
+        new("ja-JP", "ui.text.rememberloginuser.label", "ユーザーを記憶する"),
+        new("zh-CN", "ui.text.rememberloginuser.label", "记住我"),
+        new("zh-HK", "ui.text.rememberloginuser.label", "記住我"),
 
+        new("en-US", "ui.text.rememberloginuser.hint", "Fill in this user code automatically next time"),
+        new("ja-JP", "ui.text.rememberloginuser.hint", "次回起動時にこのユーザーコードを自動入力"),
+        new("zh-CN", "ui.text.rememberloginuser.hint", "下次启动时自动填入当前用户编码"),
+        new("zh-HK", "ui.text.rememberloginuser.hint", "下次啟動時自動填入目前用戶編碼"),
         new("en-US", "ui.text.remove.message", "Remove"),
         new("ja-JP", "ui.text.remove.message", "解除"),
         new("zh-CN", "ui.text.remove.message", "移出"),
         new("zh-HK", "ui.text.remove.message", "移出"),
 
-        new("en-US", "ui.text.removerolepermissions.message", "Remove role menus"),
-        new("ja-JP", "ui.text.removerolepermissions.message", "ロールメニューを削除する"),
-        new("zh-CN", "ui.text.removerolepermissions.message", "删除角色菜单"),
-        new("zh-HK", "ui.text.removerolepermissions.message", "刪除角色選單"),
+        new("en-US", "ui.text.removerolePerms.message", "Remove Role Menuss"),
+        new("ja-JP", "ui.text.removerolePerms.message", "ロールメニューを削除する"),
+        new("zh-CN", "ui.text.removerolePerms.message", "删除角色菜单"),
+        new("zh-HK", "ui.text.removerolePerms.message", "刪除角色選單"),
 
-        new("en-US", "ui.text.repeatthechangesigntoretainonlythefirsto36ad58.message", "Duplicate engineering change number; only the first header row is kept."),
-        new("ja-JP", "ui.text.repeatthechangesigntoretainonlythefirsto36ad58.message", "設計変更番号が重複しています。最初に現れたメインテーブルの行のみを保持します。"),
-        new("zh-CN", "ui.text.repeatthechangesigntoretainonlythefirsto36ad58.message", "重复设变号，仅保留首次出现的主表行。"),
-        new("zh-HK", "ui.text.repeatthechangesigntoretainonlythefirsto36ad58.message", "重複設變號，僅保留首次出現的主表行。"),
+
+        new("en-US", "ui.text.reopenafterlocalpasswords.message", "All passwords passed verification. Click OK, then reopen the program"),
+        new("ja-JP", "ui.text.reopenafterlocalpasswords.message", "すべてのパスワードの検証に成功しました。確定をクリックしてからプログラムを再度開いてください"),
+        new("zh-CN", "ui.text.reopenafterlocalpasswords.message", "所有密码都验证通过，请点击确定后重新打开程序"),
+        new("zh-HK", "ui.text.reopenafterlocalpasswords.message", "所有密碼都驗證通過，請點擊確定後重新開啟程式"),
+        new("en-US", "ui.text.duplicateengineeringchangenumberonlythef.message", "Duplicate engineering change number; only the first Header row is kept."),
+        new("ja-JP", "ui.text.duplicateengineeringchangenumberonlythef.message", "設計変更番号が重複しています。最初に現れたヘッダの行のみを保持します。"),
+        new("zh-CN", "ui.text.duplicateengineeringchangenumberonlythef.message", "重复设变号，仅保留首次出现的主表行。"),
+        new("zh-HK", "ui.text.duplicateengineeringchangenumberonlythef.message", "重複設變號，僅保留首次出現的主表行。"),
 
         new("en-US", "ui.text.requestparameters.message", "Request parameters"),
         new("ja-JP", "ui.text.requestparameters.message", "リクエストパラメータ"),
         new("zh-CN", "ui.text.requestparameters.message", "请求参数"),
         new("zh-HK", "ui.text.requestparameters.message", "請求參數"),
 
+        new("en-US", "ui.text.reselecttheimportdirectorybackuptobackfi.hint", "Re-select the import directory (backup to BackFile in this directory)"),
+        new("ja-JP", "ui.text.reselecttheimportdirectorybackuptobackfi.hint", "インポートディレクトリを再選択する（このディレクトリ内のBackFileとしてバックアップ）"),
+        new("zh-CN", "ui.text.reselecttheimportdirectorybackuptobackfi.hint", "重选导入目录（备份为该目录下 BackFile）"),
+        new("zh-HK", "ui.text.reselecttheimportdirectorybackuptobackfi.hint", "重選匯入目錄（備份為該目錄下 BackFile）"),
 
-        new("en-US", "ui.text.reselecttheimportdirectorybackuptobackfi156b21.hint", "Re-select the import directory (backup to BackFile in this directory)"),
-        new("ja-JP", "ui.text.reselecttheimportdirectorybackuptobackfi156b21.hint", "インポートディレクトリを再選択する（このディレクトリ内のBackFileとしてバックアップ）"),
-        new("zh-CN", "ui.text.reselecttheimportdirectorybackuptobackfi156b21.hint", "重选导入目录（备份为该目录下 BackFile）"),
-        new("zh-HK", "ui.text.reselecttheimportdirectorybackuptobackfi156b21.hint", "重選匯入目錄（備份為該目錄下 BackFile）"),
-
-        new("en-US", "ui.text.reset.hint", "Reset"),
-        new("ja-JP", "ui.text.reset.hint", "リセット"),
-        new("zh-CN", "ui.text.reset.hint", "重置"),
-        new("zh-HK", "ui.text.reset.hint", "重設"),
+        new("en-US", "ui.text.reset.hint", "Clear the current query conditions"),
+        new("ja-JP", "ui.text.reset.hint", "現在の検索条件をクリア"),
+        new("zh-CN", "ui.text.reset.hint", "清空当前查询条件"),
+        new("zh-HK", "ui.text.reset.hint", "清空目前查詢條件"),
 
         new("en-US", "ui.text.reset.label", "Reset"),
         new("ja-JP", "ui.text.reset.label", "リセット"),
@@ -5115,10 +5356,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.revisionofbrochurecontainsspecialcha.invalid", "宣传手册订正包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.revisionofbrochurecontainsspecialcha.invalid", "宣傳手冊訂正包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.role.hint", "System role"),
-        new("ja-JP", "ui.text.role.hint", "システムロール"),
-        new("zh-CN", "ui.text.role.hint", "系统角色"),
-        new("zh-HK", "ui.text.role.hint", "系統角色"),
+        new("en-US", "ui.text.role.hint", "View system roles"),
+        new("ja-JP", "ui.text.role.hint", "システムロールを表示"),
+        new("zh-CN", "ui.text.role.hint", "查看系统角色"),
+        new("zh-HK", "ui.text.role.hint", "查看系統角色"),
 
         new("en-US", "ui.text.role.label", "Role"),
         new("ja-JP", "ui.text.role.label", "ロール"),
@@ -5195,27 +5436,27 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.rolenamecontainsspecialcharactersple.invalid", "角色名称包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.rolenamecontainsspecialcharactersple.invalid", "角色名稱包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.rolepermissions.hint", "Role menu"),
-        new("ja-JP", "ui.text.rolepermissions.hint", "ロールメニュー"),
-        new("zh-CN", "ui.text.rolepermissions.hint", "角色菜单"),
-        new("zh-HK", "ui.text.rolepermissions.hint", "角色選單"),
+        new("en-US", "ui.text.rolePerms.hint", "View menus granted to the role"),
+        new("ja-JP", "ui.text.rolePerms.hint", "ロールに付与されたメニューを表示"),
+        new("zh-CN", "ui.text.rolePerms.hint", "查看角色已授予的菜单"),
+        new("zh-HK", "ui.text.rolePerms.hint", "查看角色已授予的選單"),
 
-        new("en-US", "ui.text.rolepermissions.title", "Role menu"),
-        new("ja-JP", "ui.text.rolepermissions.title", "ロールメニュー"),
-        new("zh-CN", "ui.text.rolepermissions.title", "角色菜单"),
-        new("zh-HK", "ui.text.rolepermissions.title", "角色選單"),
+        new("en-US", "ui.text.rolePerms.title", "Role Menus"),
+        new("ja-JP", "ui.text.rolePerms.title", "ロールメニュー"),
+        new("zh-CN", "ui.text.rolePerms.title", "角色菜单"),
+        new("zh-HK", "ui.text.rolePerms.title", "角色選單"),
 
-        new("en-US", "ui.text.rolepermissionsdonotexist.message", "Role menus do not exist."),
-        new("ja-JP", "ui.text.rolepermissionsdonotexist.message", "ロールメニューが存在しません。"),
-        new("zh-CN", "ui.text.rolepermissionsdonotexist.message", "角色菜单不存在。"),
-        new("zh-HK", "ui.text.rolepermissionsdonotexist.message", "角色選單不存在。"),
+        new("en-US", "ui.text.rolePermsdonotexist.message", "Role Menuss do not exist."),
+        new("ja-JP", "ui.text.rolePermsdonotexist.message", "ロールメニューが存在しません。"),
+        new("zh-CN", "ui.text.rolePermsdonotexist.message", "角色菜单不存在。"),
+        new("zh-HK", "ui.text.rolePermsdonotexist.message", "角色選單不存在。"),
 
-        new("en-US", "ui.text.rolepermissionsremoved.message", "Role menus removed:"),
-        new("ja-JP", "ui.text.rolepermissionsremoved.message", "ロールメニューが削除されました："),
-        new("zh-CN", "ui.text.rolepermissionsremoved.message", "已删除角色菜单："),
-        new("zh-HK", "ui.text.rolepermissionsremoved.message", "已刪除角色選單："),
+        new("en-US", "ui.text.rolePermsremoved.message", "Role Menuss removed:"),
+        new("ja-JP", "ui.text.rolePermsremoved.message", "ロールメニューが削除されました："),
+        new("zh-CN", "ui.text.rolePermsremoved.message", "已删除角色菜单："),
+        new("zh-HK", "ui.text.rolePermsremoved.message", "已刪除角色選單："),
 
-        new("en-US", "ui.text.rolepermissiontable.message", "Role menu table"),
+        new("en-US", "ui.text.rolepermissiontable.message", "Role Menus table"),
         new("ja-JP", "ui.text.rolepermissiontable.message", "ロールメニュー表"),
         new("zh-CN", "ui.text.rolepermissiontable.message", "角色菜单表"),
         new("zh-HK", "ui.text.rolepermissiontable.message", "角色選單表"),
@@ -5231,11 +5472,19 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.rolerecordsirreversible.fragment", " 條角色？刪除後不可恢復。"),
 
 
+        new("en-US", "ui.text.runtime.label", "Runtime"),
+        new("ja-JP", "ui.text.runtime.label", "ランタイム"),
+        new("zh-CN", "ui.text.runtime.label", "运行时"),
+        new("zh-HK", "ui.text.runtime.label", "運行時"),
 
-        new("en-US", "ui.text.runtimelog.hint", "Runtime Log"),
-        new("ja-JP", "ui.text.runtimelog.hint", "実行ログ"),
-        new("zh-CN", "ui.text.runtimelog.hint", "运行日志"),
-        new("zh-HK", "ui.text.runtimelog.hint", "執行日誌"),
+        new("en-US", "ui.text.rolesloaded.success", "Roles loaded"),
+        new("ja-JP", "ui.text.rolesloaded.success", "ロールの読み込みが完了しました"),
+        new("zh-CN", "ui.text.rolesloaded.success", "角色加载完成"),
+        new("zh-HK", "ui.text.rolesloaded.success", "角色載入完成"),
+        new("en-US", "ui.text.runtimelog.hint", "View runtime logs"),
+        new("ja-JP", "ui.text.runtimelog.hint", "実行ログを表示"),
+        new("zh-CN", "ui.text.runtimelog.hint", "查看运行日志"),
+        new("zh-HK", "ui.text.runtimelog.hint", "查看執行日誌"),
 
         new("en-US", "ui.text.runtimelog.title", "Runtime Log"),
         new("ja-JP", "ui.text.runtimelog.title", "実行ログ"),
@@ -5282,10 +5531,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.sapsecondaryconfigurationtable.message", "SAP次设变表"),
         new("zh-HK", "ui.text.sapsecondaryconfigurationtable.message", "SAP次設變表"),
 
-        new("en-US", "ui.text.save.hint", "Save"),
-        new("ja-JP", "ui.text.save.hint", "保存"),
-        new("zh-CN", "ui.text.save.hint", "保存"),
-        new("zh-HK", "ui.text.save.hint", "儲存"),
+        new("en-US", "ui.text.save.hint", "Save the current changes"),
+        new("ja-JP", "ui.text.save.hint", "現在の変更を保存"),
+        new("zh-CN", "ui.text.save.hint", "保存当前更改"),
+        new("zh-HK", "ui.text.save.hint", "儲存目前變更"),
 
         new("en-US", "ui.text.save.label", "Save"),
         new("ja-JP", "ui.text.save.label", "保存"),
@@ -5302,17 +5551,17 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.savedcharacters.message", "已保存角色："),
         new("zh-HK", "ui.text.savedcharacters.message", "已儲存角色："),
 
-        new("en-US", "ui.text.savedpermissions.message", "Saved system menus:"),
-        new("ja-JP", "ui.text.savedpermissions.message", "保存済みのシステムメニュー："),
-        new("zh-CN", "ui.text.savedpermissions.message", "已保存系统菜单："),
-        new("zh-HK", "ui.text.savedpermissions.message", "已儲存系統選單："),
+        new("en-US", "ui.text.savedPerms.message", "Saved system menus:"),
+        new("ja-JP", "ui.text.savedPerms.message", "保存済みのシステムメニュー："),
+        new("zh-CN", "ui.text.savedPerms.message", "已保存系统菜单："),
+        new("zh-HK", "ui.text.savedPerms.message", "已儲存系統選單："),
 
-        new("en-US", "ui.text.savedrolepermissions.message", "Saved role menus:"),
-        new("ja-JP", "ui.text.savedrolepermissions.message", "保存済みのロールメニュー："),
-        new("zh-CN", "ui.text.savedrolepermissions.message", "已保存角色菜单："),
-        new("zh-HK", "ui.text.savedrolepermissions.message", "已儲存角色選單："),
+        new("en-US", "ui.text.savedrolePerms.message", "Saved Role Menuss:"),
+        new("ja-JP", "ui.text.savedrolePerms.message", "保存済みのロールメニュー："),
+        new("zh-CN", "ui.text.savedrolePerms.message", "已保存角色菜单："),
+        new("zh-HK", "ui.text.savedrolePerms.message", "已儲存角色選單："),
 
-        new("en-US", "ui.text.saveduserrole.message", "Saved user role:"),
+        new("en-US", "ui.text.saveduserrole.message", "Saved User Roles:"),
         new("ja-JP", "ui.text.saveduserrole.message", "保存済みのユーザーロール："),
         new("zh-CN", "ui.text.saveduserrole.message", "已保存角色用户："),
         new("zh-HK", "ui.text.saveduserrole.message", "已儲存角色用戶："),
@@ -5327,10 +5576,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.savedatabaseconfigfailed.error", "保存数据库配置失败"),
         new("zh-HK", "ui.text.savedatabaseconfigfailed.error", "儲存資料庫設定失敗"),
 
-        new("en-US", "ui.text.savelanguagefailed.error", "SaveLanguagefailed"),
-        new("ja-JP", "ui.text.savelanguagefailed.error", "言語の保存に失敗しました"),
-        new("zh-CN", "ui.text.savelanguagefailed.error", "保存语言失败"),
-        new("zh-HK", "ui.text.savelanguagefailed.error", "儲存語言失敗"),
+        new("en-US", "ui.text.saveculturefailed.error", "SaveCulturefailed"),
+        new("ja-JP", "ui.text.saveculturefailed.error", "言語の保存に失敗しました"),
+        new("zh-CN", "ui.text.saveculturefailed.error", "保存语言失败"),
+        new("zh-HK", "ui.text.saveculturefailed.error", "儲存語言失敗"),
 
         new("en-US", "ui.text.savepermissiongranted.message", "Save system menu grant"),
         new("ja-JP", "ui.text.savepermissiongranted.message", "システムメニューの付与を保存"),
@@ -5357,10 +5606,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.seeddata.label", "种子数据"),
         new("zh-HK", "ui.text.seeddata.label", "種子資料"),
 
-        new("en-US", "ui.text.select.hint", "Select"),
-        new("ja-JP", "ui.text.select.hint", "選択"),
-        new("zh-CN", "ui.text.select.hint", "选用"),
-        new("zh-HK", "ui.text.select.hint", "選用"),
+        new("en-US", "ui.text.select.hint", "Select this record"),
+        new("ja-JP", "ui.text.select.hint", "このレコードを選択"),
+        new("zh-CN", "ui.text.select.hint", "选用当前记录"),
+        new("zh-HK", "ui.text.select.hint", "選用目前記錄"),
 
         new("en-US", "ui.text.selectallinvertselection.message", "Select all/invert selection"),
         new("ja-JP", "ui.text.selectallinvertselection.message", "すべて選択/選択解除"),
@@ -5432,10 +5681,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.servicemanualrevisioncontainsspecial.invalid", "服务手册订正包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.servicemanualrevisioncontainsspecial.invalid", "服務手冊訂正包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.setchangesourceeccodetochangethenumberof2a9d76.message", "Engineering change {change.SourceEcCode}: {change.ChangedFieldCount} columns changed"),
-        new("ja-JP", "ui.text.setchangesourceeccodetochangethenumberof2a9d76.message", "設計変更{change.SourceEcCode} 変更列数：{change.ChangedFieldCount}"),
-        new("zh-CN", "ui.text.setchangesourceeccodetochangethenumberof2a9d76.message", "设变 {change.SourceEcCode} 变更列数：{change.ChangedFieldCount}"),
-        new("zh-HK", "ui.text.setchangesourceeccodetochangethenumberof2a9d76.message", "設變 {change.SourceEcCode} 變更列數：{change.ChangedFieldCount}"),
+        new("en-US", "ui.text.engineeringchangecolumnschanged2.message", "Engineering change {change.SourceEcCode}: {change.ChangedFieldCount} columns changed"),
+        new("ja-JP", "ui.text.engineeringchangecolumnschanged2.message", "設計変更{change.SourceEcCode} 変更列数：{change.ChangedFieldCount}"),
+        new("zh-CN", "ui.text.engineeringchangecolumnschanged2.message", "设变 {change.SourceEcCode} 变更列数：{change.ChangedFieldCount}"),
+        new("zh-HK", "ui.text.engineeringchangecolumnschanged2.message", "設變 {change.SourceEcCode} 變更列數：{change.ChangedFieldCount}"),
 
         new("en-US", "ui.text.setthesignchangekeyword.message", "Engineering change number keyword"),
         new("ja-JP", "ui.text.setthesignchangekeyword.message", "設計変更番号のキーワード"),
@@ -5448,15 +5697,35 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.setthevariablenumbertoemptyandskipitduringimport.message", "設變號碼為空，匯入時跳過。"),
 
 
-        new("en-US", "ui.text.setvariabletable.message", "Engineering change line table"),
-        new("ja-JP", "ui.text.setvariabletable.message", "設計変更サブテーブル"),
+        new("en-US", "ui.text.setvariabledata.label", "Ec Data"),
+        new("ja-JP", "ui.text.setvariabledata.label", "設計変更データ"),
+        new("zh-CN", "ui.text.setvariabledata.label", "设变数据"),
+        new("zh-HK", "ui.text.setvariabledata.label", "設變資料"),
+        new("en-US", "ui.text.setvariabletable.message", "EcLine"),
+        new("ja-JP", "ui.text.setvariabletable.message", "設変明細行"),
         new("zh-CN", "ui.text.setvariabletable.message", "设变子表"),
         new("zh-HK", "ui.text.setvariabletable.message", "設變子表"),
 
 
+        new("en-US", "ui.text.signing.status", "Signing in"),
+        new("ja-JP", "ui.text.signing.status", "ログイン中"),
+        new("zh-CN", "ui.text.signing.status", "正在登录"),
+        new("zh-HK", "ui.text.signing.status", "正在登入"),
 
+        new("en-US", "ui.text.signin.title", "Sign in"),
+        new("ja-JP", "ui.text.signin.title", "ログイン"),
+        new("zh-CN", "ui.text.signin.title", "登录"),
+        new("zh-HK", "ui.text.signin.title", "登入"),
 
+        new("en-US", "ui.text.signin.label", "Sign in"),
+        new("ja-JP", "ui.text.signin.label", "ログイン"),
+        new("zh-CN", "ui.text.signin.label", "登录"),
+        new("zh-HK", "ui.text.signin.label", "登入"),
 
+        new("en-US", "ui.text.signin.hint", "Sign in with the current user code"),
+        new("ja-JP", "ui.text.signin.hint", "現在のユーザーコードでログイン"),
+        new("zh-CN", "ui.text.signin.hint", "使用当前用户编码登录"),
+        new("zh-HK", "ui.text.signin.hint", "使用目前用戶編碼登入"),
         new("en-US", "ui.text.simplifiedchinese.message", "Simplified Chinese"),
         new("ja-JP", "ui.text.simplifiedchinese.message", "簡体字中国語"),
         new("zh-CN", "ui.text.simplifiedchinese.message", "简体中文"),
@@ -5472,6 +5741,11 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.sourcefilelinenumber.message", "源文件行号"),
         new("zh-HK", "ui.text.sourcefilelinenumber.message", "源檔案行號"),
 
+
+        new("en-US", "ui.text.sqlserver.label", "SqlServer"),
+        new("ja-JP", "ui.text.sqlserver.label", "SqlServer"),
+        new("zh-CN", "ui.text.sqlserver.label", "SqlServer"),
+        new("zh-HK", "ui.text.sqlserver.label", "SqlServer"),
         new("en-US", "ui.text.stackexhausted.message", "Stack exhausted"),
         new("ja-JP", "ui.text.stackexhausted.message", "スタックが枯渇した"),
         new("zh-CN", "ui.text.stackexhausted.message", "堆栈耗尽"),
@@ -5502,6 +5776,11 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.starttime.placeholder", "开始时间"),
         new("zh-HK", "ui.text.starttime.placeholder", "開始時間"),
 
+
+        new("en-US", "ui.text.startupfailed.error", "Startup failed"),
+        new("ja-JP", "ui.text.startupfailed.error", "起動に失敗しました"),
+        new("zh-CN", "ui.text.startupfailed.error", "启动失败"),
+        new("zh-HK", "ui.text.startupfailed.error", "啟動失敗"),
         new("en-US", "ui.text.status.label", "Status"),
         new("ja-JP", "ui.text.status.label", "状態"),
         new("zh-CN", "ui.text.status.label", "状态"),
@@ -5522,62 +5801,66 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.striprole.fragment", " 条，角色 "),
         new("zh-HK", "ui.text.striprole.fragment", " 條，角色 "),
 
-        new("en-US", "ui.text.subtable.hint", "Subtable"),
-        new("ja-JP", "ui.text.subtable.hint", "サブテーブル"),
-        new("zh-CN", "ui.text.subtable.hint", "子表"),
-        new("zh-HK", "ui.text.subtable.hint", "子表"),
+        new("en-US", "ui.text.subtable.hint", "View the engineering change line table"),
+        new("ja-JP", "ui.text.subtable.hint", "設変サブテーブルを表示"),
+        new("zh-CN", "ui.text.subtable.hint", "查看设变子表"),
+        new("zh-HK", "ui.text.subtable.hint", "查看設變子表"),
 
-        new("en-US", "ui.text.subtable.label", "Subtable"),
-        new("ja-JP", "ui.text.subtable.label", "サブテーブル"),
+        new("en-US", "ui.text.subtable.label", "Line"),
+        new("ja-JP", "ui.text.subtable.label", "明細行"),
         new("zh-CN", "ui.text.subtable.label", "子表"),
         new("zh-HK", "ui.text.subtable.label", "子表"),
 
-        new("en-US", "ui.text.subtable.title", "Subtable"),
-        new("ja-JP", "ui.text.subtable.title", "サブテーブル"),
+        new("en-US", "ui.text.subtable.title", "Line"),
+        new("ja-JP", "ui.text.subtable.title", "明細行"),
         new("zh-CN", "ui.text.subtable.title", "子表"),
         new("zh-HK", "ui.text.subtable.title", "子表"),
 
-        new("en-US", "ui.text.subtableaddsresultlineinsertedupdatesreseaad0e.message", "Subtable adds {result.LineInserted}, updates {result.LineUpdated}, soft deletes {result.LineDeleted};"),
-        new("ja-JP", "ui.text.subtableaddsresultlineinsertedupdatesreseaad0e.message", "サブテーブルに{result.LineInserted}を追加、{result.LineUpdated}を更新、{result.LineDeleted}をソフトデリート；"),
-        new("zh-CN", "ui.text.subtableaddsresultlineinsertedupdatesreseaad0e.message", "子表新增 {result.LineInserted}，更新 {result.LineUpdated}，软删 {result.LineDeleted}；"),
-        new("zh-HK", "ui.text.subtableaddsresultlineinsertedupdatesreseaad0e.message", "子表新增 {result.LineInserted}，更新 {result.LineUpdated}，軟刪 {result.LineDeleted}；"),
+        new("en-US", "ui.text.lineaddsupdatessoftdeletes.message", "Line adds {result.LineInserted}, updates {result.LineUpdated}, soft deletes {result.LineDeleted};"),
+        new("ja-JP", "ui.text.lineaddsupdatessoftdeletes.message", "明細行に{result.LineInserted}を追加、{result.LineUpdated}を更新、{result.LineDeleted}をソフトデリート；"),
+        new("zh-CN", "ui.text.lineaddsupdatessoftdeletes.message", "子表新增 {result.LineInserted}，更新 {result.LineUpdated}，软删 {result.LineDeleted}；"),
+        new("zh-HK", "ui.text.lineaddsupdatessoftdeletes.message", "子表新增 {result.LineInserted}，更新 {result.LineUpdated}，軟刪 {result.LineDeleted}；"),
 
-        new("en-US", "ui.text.subtableexceedslimitmaxrowsrowsandaborte9f5bc4.message", "Subtable exceeds limit {maxRows} rows and aborted to prevent memory overflow."),
-        new("ja-JP", "ui.text.subtableexceedslimitmaxrowsrowsandaborte9f5bc4.message", "サブテーブルが上限の{maxRows}行を超えたため、メモリオーバーフローを防ぐために中止されました。"),
-        new("zh-CN", "ui.text.subtableexceedslimitmaxrowsrowsandaborte9f5bc4.message", "子表超过上限 {maxRows} 行，已中止以防内存溢出。"),
-        new("zh-HK", "ui.text.subtableexceedslimitmaxrowsrowsandaborte9f5bc4.message", "子表超過上限 {maxRows} 行，已中止以防記憶體溢出。"),
+        new("en-US", "ui.text.lineexceedslimitrowsandabortedtopreventm.message", "Line exceeds limit {maxRows} rows and aborted to prevent memory overflow."),
+        new("ja-JP", "ui.text.lineexceedslimitrowsandabortedtopreventm.message", "明細行が上限の{maxRows}行を超えたため、メモリオーバーフローを防ぐために中止されました。"),
+        new("zh-CN", "ui.text.lineexceedslimitrowsandabortedtopreventm.message", "子表超过上限 {maxRows} 行，已中止以防内存溢出。"),
+        new("zh-HK", "ui.text.lineexceedslimitrowsandabortedtopreventm.message", "子表超過上限 {maxRows} 行，已中止以防記憶體溢出。"),
 
-        new("en-US", "ui.text.subtableloaded.message", "Subtable loaded"),
-        new("ja-JP", "ui.text.subtableloaded.message", "サブテーブルが読み込まれました"),
+        new("en-US", "ui.text.subtableloaded.message", "Line loaded"),
+        new("ja-JP", "ui.text.subtableloaded.message", "明細行が読み込まれました"),
         new("zh-CN", "ui.text.subtableloaded.message", "子表已加载"),
         new("zh-HK", "ui.text.subtableloaded.message", "子表已載入"),
 
-        new("en-US", "ui.text.subtablepreview.hint", "Subtable preview"),
-        new("ja-JP", "ui.text.subtablepreview.hint", "サブテーブルのプレビュー"),
-        new("zh-CN", "ui.text.subtablepreview.hint", "子表预览"),
-        new("zh-HK", "ui.text.subtablepreview.hint", "子表預覽"),
+        new("en-US", "ui.text.subtablepreview.hint", "Preview engineering change line rows"),
+        new("ja-JP", "ui.text.subtablepreview.hint", "設変サブテーブル行をプレビュー"),
+        new("zh-CN", "ui.text.subtablepreview.hint", "预览设变子表数据"),
+        new("zh-HK", "ui.text.subtablepreview.hint", "預覽設變子表資料"),
 
-        new("en-US", "ui.text.subtablepreview.title", "Subtable preview"),
-        new("ja-JP", "ui.text.subtablepreview.title", "サブテーブルのプレビュー"),
+        new("en-US", "ui.text.subtablepreview.title", "Line preview"),
+        new("ja-JP", "ui.text.subtablepreview.title", "明細行のプレビュー"),
         new("zh-CN", "ui.text.subtablepreview.title", "子表预览"),
         new("zh-HK", "ui.text.subtablepreview.title", "子表預覽"),
 
-        new("en-US", "ui.text.subtablepreviewlinetotaln0rowswritteninbatches.message", "Subtable: {_previewLineTotal:N0} rows (written in batches)"),
-        new("ja-JP", "ui.text.subtablepreviewlinetotaln0rowswritteninbatches.message", "子表：{_previewLineTotal:N0}行（バッチ書き込み）"),
+        new("en-US", "ui.text.subtablepreviewlinetotaln0rowswritteninbatches.message", "Line: {_previewLineTotal:N0} rows (written in batches)"),
+        new("ja-JP", "ui.text.subtablepreviewlinetotaln0rowswritteninbatches.message", "明細行：{_previewLineTotal:N0}行（バッチ書き込み）"),
         new("zh-CN", "ui.text.subtablepreviewlinetotaln0rowswritteninbatches.message", "子表：{_previewLineTotal:N0} 行（分批写入）"),
         new("zh-HK", "ui.text.subtablepreviewlinetotaln0rowswritteninbatches.message", "子表：{_previewLineTotal:N0} 行（分批寫入）"),
 
-        new("en-US", "ui.text.subtablesoftdeletionresultlinedeletedn0.message", "Subtable soft deletion: {result.LineDeleted:N0}"),
-        new("ja-JP", "ui.text.subtablesoftdeletionresultlinedeletedn0.message", "サブテーブルのソフトデリート：{result.LineDeleted:N0}"),
+        new("en-US", "ui.text.subtablesoftdeletionresultlinedeletedn0.message", "Line soft deletion: {result.LineDeleted:N0}"),
+        new("ja-JP", "ui.text.subtablesoftdeletionresultlinedeletedn0.message", "明細行のソフトデリート：{result.LineDeleted:N0}"),
         new("zh-CN", "ui.text.subtablesoftdeletionresultlinedeletedn0.message", "子表软删：{result.LineDeleted:N0}"),
         new("zh-HK", "ui.text.subtablesoftdeletionresultlinedeletedn0.message", "子表軟刪：{result.LineDeleted:N0}"),
 
-        new("en-US", "ui.text.subtableupdateresultlineupdatedn0.message", "Subtable update: {result.LineUpdated:N0}"),
-        new("ja-JP", "ui.text.subtableupdateresultlineupdatedn0.message", "サブテーブルの更新：{result.LineUpdated:N0}"),
+        new("en-US", "ui.text.subtableupdateresultlineupdatedn0.message", "Line update: {result.LineUpdated:N0}"),
+        new("ja-JP", "ui.text.subtableupdateresultlineupdatedn0.message", "明細行の更新：{result.LineUpdated:N0}"),
         new("zh-CN", "ui.text.subtableupdateresultlineupdatedn0.message", "子表更新：{result.LineUpdated:N0}"),
         new("zh-HK", "ui.text.subtableupdateresultlineupdatedn0.message", "子表更新：{result.LineUpdated:N0}"),
 
 
+        new("en-US", "ui.text.success.success", "Success"),
+        new("ja-JP", "ui.text.success.success", "成功"),
+        new("zh-CN", "ui.text.success.success", "成功"),
+        new("zh-HK", "ui.text.success.success", "成功"),
         new("en-US", "ui.text.superuser.message", "Super user"),
         new("ja-JP", "ui.text.superuser.message", "スーパーユーザー"),
         new("zh-CN", "ui.text.superuser.message", "超级用户"),
@@ -5628,10 +5911,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.synchronizationsuccessful.success", "同步成功"),
         new("zh-HK", "ui.text.synchronizationsuccessful.success", "同步成功"),
 
-        new("en-US", "ui.text.synchronizethechangedbaddresultheaderins9f569d.message", "Synchronize the engineering change database: add {result.HeaderInserted} to the main table and update {result.HeaderUpdated};"),
-        new("ja-JP", "ui.text.synchronizethechangedbaddresultheaderins9f569d.message", "設計変更データベースを同期：メインテーブルに{result.HeaderInserted}を追加し、{result.HeaderUpdated}を更新；"),
-        new("zh-CN", "ui.text.synchronizethechangedbaddresultheaderins9f569d.message", "同步设变数据库：主表新增 {result.HeaderInserted}，更新 {result.HeaderUpdated}；"),
-        new("zh-HK", "ui.text.synchronizethechangedbaddresultheaderins9f569d.message", "同步設變資料庫：主表新增 {result.HeaderInserted}，更新 {result.HeaderUpdated}；"),
+        new("en-US", "ui.text.synchronizetheengineeringchangedatabasea.message", "Synchronize the engineering change database: add {result.HeaderInserted} to the Header and update {result.HeaderUpdated};"),
+        new("ja-JP", "ui.text.synchronizetheengineeringchangedatabasea.message", "設計変更データベースを同期：ヘッダに{result.HeaderInserted}を追加し、{result.HeaderUpdated}を更新；"),
+        new("zh-CN", "ui.text.synchronizetheengineeringchangedatabasea.message", "同步设变数据库：主表新增 {result.HeaderInserted}，更新 {result.HeaderUpdated}；"),
+        new("zh-HK", "ui.text.synchronizetheengineeringchangedatabasea.message", "同步設變資料庫：主表新增 {result.HeaderInserted}，更新 {result.HeaderUpdated}；"),
 
         new("en-US", "ui.text.synchronizetosettingdb.message", "Sync engineering change database"),
         new("ja-JP", "ui.text.synchronizetosettingdb.message", "設計変更データベースに同期"),
@@ -5644,6 +5927,10 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.synchronizingtodb.status", "正在同步到設變資料庫..."),
 
 
+        new("en-US", "ui.text.system.label", "System"),
+        new("ja-JP", "ui.text.system.label", "システム"),
+        new("zh-CN", "ui.text.system.label", "系统"),
+        new("zh-HK", "ui.text.system.label", "系統"),
         new("en-US", "ui.text.systemhelp.message", "Help"),
         new("ja-JP", "ui.text.systemhelp.message", "ヘルプ"),
         new("zh-CN", "ui.text.systemhelp.message", "系统帮助"),
@@ -5664,10 +5951,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.systeminfocopyfailed.error", "复制系统信息失败。"),
         new("zh-HK", "ui.text.systeminfocopyfailed.error", "複製系統資訊失敗。"),
 
-        new("en-US", "ui.text.systeminformation.hint", "System Info"),
-        new("ja-JP", "ui.text.systeminformation.hint", "システム情報"),
-        new("zh-CN", "ui.text.systeminformation.hint", "系统信息"),
-        new("zh-HK", "ui.text.systeminformation.hint", "系統資訊"),
+        new("en-US", "ui.text.systeminformation.hint", "View this computer and program information"),
+        new("ja-JP", "ui.text.systeminformation.hint", "このコンピューターとプログラム情報を表示"),
+        new("zh-CN", "ui.text.systeminformation.hint", "查看本机与程序信息"),
+        new("zh-HK", "ui.text.systeminformation.hint", "查看本機與程式資訊"),
 
         new("en-US", "ui.text.systeminformation.menu", "System Info"),
         new("ja-JP", "ui.text.systeminformation.menu", "システム情報"),
@@ -5689,10 +5976,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.systemlog.title", "系统日志"),
         new("zh-HK", "ui.text.systemlog.title", "系統日誌"),
 
-        new("en-US", "ui.text.systemlogquery.hint", "Query logs"),
-        new("ja-JP", "ui.text.systemlogquery.hint", "ログを照会"),
-        new("zh-CN", "ui.text.systemlogquery.hint", "查询系统日志"),
-        new("zh-HK", "ui.text.systemlogquery.hint", "查詢系統日誌"),
+        new("en-US", "ui.text.systemlogquery.hint", "Query system logs with the current conditions"),
+        new("ja-JP", "ui.text.systemlogquery.hint", "現在の条件でシステムログを検索"),
+        new("zh-CN", "ui.text.systemlogquery.hint", "按当前条件查询系统日志"),
+        new("zh-HK", "ui.text.systemlogquery.hint", "按目前條件查詢系統日誌"),
 
         new("en-US", "ui.text.systemlogquery.label", "Query logs"),
         new("ja-JP", "ui.text.systemlogquery.label", "ログを照会"),
@@ -5709,10 +5996,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.systemlogqueryfailed.error", "系统日志查询失败"),
         new("zh-HK", "ui.text.systemlogqueryfailed.error", "系統日誌查詢失敗"),
 
-        new("en-US", "ui.text.systemparameters.hint", "Configs"),
-        new("ja-JP", "ui.text.systemparameters.hint", "構成"),
-        new("zh-CN", "ui.text.systemparameters.hint", "系统参数"),
-        new("zh-HK", "ui.text.systemparameters.hint", "系統參數"),
+        new("en-US", "ui.text.systemparameters.hint", "Open system parameter settings"),
+        new("ja-JP", "ui.text.systemparameters.hint", "システムパラメータ設定を開く"),
+        new("zh-CN", "ui.text.systemparameters.hint", "打开系统参数设置"),
+        new("zh-HK", "ui.text.systemparameters.hint", "開啟系統參數設定"),
 
         new("en-US", "ui.text.systemparameters.menu", "Configs"),
         new("ja-JP", "ui.text.systemparameters.menu", "構成"),
@@ -5729,51 +6016,35 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.systemsettings.menu", "系统设置"),
         new("zh-HK", "ui.text.systemsettings.menu", "系統設定"),
 
-        new("en-US", "ui.text.systemuilanguagecontainsspecialchara.invalid", "System UI Language contains special characters. Please revise and try again."),
+        new("en-US", "ui.text.systemuilanguagecontainsspecialchara.invalid", "System UI Culture contains special characters. Please revise and try again."),
         new("ja-JP", "ui.text.systemuilanguagecontainsspecialchara.invalid", "システム UI 言語に特殊文字が含まれています。修正してから再試行してください。"),
         new("zh-CN", "ui.text.systemuilanguagecontainsspecialchara.invalid", "系统 UI 语言包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.systemuilanguagecontainsspecialchara.invalid", "系統 UI 語言包含特殊字元，請修改後重試。"),
 
 
-        new("en-US", "ui.text.tabcolumnnumbermismatchactualpartslength0eee83.message", "Tab column number mismatch: Actual {parts.Length}, expected {fields.Length}."),
-        new("ja-JP", "ui.text.tabcolumnnumbermismatchactualpartslength0eee83.message", "タブ列数が一致しません：実際 {parts.Length}、必要 {fields.Length}。"),
-        new("zh-CN", "ui.text.tabcolumnnumbermismatchactualpartslength0eee83.message", "制表符列数不符：实际 {parts.Length}，需要 {fields.Length}。"),
-        new("zh-HK", "ui.text.tabcolumnnumbermismatchactualpartslength0eee83.message", "制表符列數不符：實際 {parts.Length}，需要 {fields.Length}。"),
+        new("en-US", "ui.text.systemuser.label", "User"),
+        new("ja-JP", "ui.text.systemuser.label", "ユーザー"),
+        new("zh-CN", "ui.text.systemuser.label", "系统用户"),
+        new("zh-HK", "ui.text.systemuser.label", "系統用戶"),
+        new("en-US", "ui.text.tabcolumnnumbermismatchactualexpected.message", "Tab column number mismatch: Actual {parts.Length}, expected {fields.Length}."),
+        new("ja-JP", "ui.text.tabcolumnnumbermismatchactualexpected.message", "タブ列数が一致しません：実際 {parts.Length}、必要 {fields.Length}。"),
+        new("zh-CN", "ui.text.tabcolumnnumbermismatchactualexpected.message", "制表符列数不符：实际 {parts.Length}，需要 {fields.Length}。"),
+        new("zh-HK", "ui.text.tabcolumnnumbermismatchactualexpected.message", "制表符列數不符：實際 {parts.Length}，需要 {fields.Length}。"),
 
         new("en-US", "ui.text.tabletarget.message", "Table: {target}"),
         new("ja-JP", "ui.text.tabletarget.message", "テーブル: {target}"),
         new("zh-CN", "ui.text.tabletarget.message", "表：{target}"),
         new("zh-HK", "ui.text.tabletarget.message", "表：{target}"),
 
-        new("en-US", "ui.text.taktdatatablepaginationpagesizepagesizep24841d.message", "TaktDataTable Pagination PageSize={PageSize} PageItems={PageItems} Display={Shown}"),
-        new("ja-JP", "ui.text.taktdatatablepaginationpagesizepagesizep24841d.message", "TaktDataTable ページング PageSize={PageSize} PageItems={PageItems} 表示={Shown}"),
-        new("zh-CN", "ui.text.taktdatatablepaginationpagesizepagesizep24841d.message", "TaktDataTable 分页 PageSize={PageSize} PageItems={PageItems} 显示={Shown}"),
-        new("zh-HK", "ui.text.taktdatatablepaginationpagesizepagesizep24841d.message", "TaktDataTable 分頁 PageSize={PageSize} PageItems={PageItems} 顯示={Shown}"),
+        new("en-US", "ui.text.taktdatatablepaginationpagesizepageitems.message", "TaktDataTable Pagination PageSize={PageSize} PageItems={PageItems} Display={Shown}"),
+        new("ja-JP", "ui.text.taktdatatablepaginationpagesizepageitems.message", "TaktDataTable ページング PageSize={PageSize} PageItems={PageItems} 表示={Shown}"),
+        new("zh-CN", "ui.text.taktdatatablepaginationpagesizepageitems.message", "TaktDataTable 分页 PageSize={PageSize} PageItems={PageItems} 显示={Shown}"),
+        new("zh-HK", "ui.text.taktdatatablepaginationpagesizepageitems.message", "TaktDataTable 分頁 PageSize={PageSize} PageItems={PageItems} 顯示={Shown}"),
 
-        new("en-US", "ui.text.taktdialogserviceisnotattachedtoxamlroot219ff7.message", "TaktDialogService is not attached to XamlRoot, and the confirmation box is regarded as canceled: {Title}"),
-        new("ja-JP", "ui.text.taktdialogserviceisnotattachedtoxamlroot219ff7.message", "TaktDialogService に XamlRoot が未設定のため、確認ダイアログをキャンセル扱いにします：{Title}"),
-        new("zh-CN", "ui.text.taktdialogserviceisnotattachedtoxamlroot219ff7.message", "TaktDialogService 未附着 XamlRoot，确认框视为取消：{Title}"),
-        new("zh-HK", "ui.text.taktdialogserviceisnotattachedtoxamlroot219ff7.message", "TaktDialogService 未附著 XamlRoot，確認框視為取消：{Title}"),
 
-        new("en-US", "ui.text.taktdialogserviceisnotattachedtoxamlroot40a2f6.message", "TaktDialogService is not attached to XamlRoot, and the import box is regarded as canceled: {Title}"),
-        new("ja-JP", "ui.text.taktdialogserviceisnotattachedtoxamlroot40a2f6.message", "TaktDialogService に XamlRoot が未設定のため、インポートダイアログをキャンセル扱いにします：{Title}"),
-        new("zh-CN", "ui.text.taktdialogserviceisnotattachedtoxamlroot40a2f6.message", "TaktDialogService 未附着 XamlRoot，导入框视为取消：{Title}"),
-        new("zh-HK", "ui.text.taktdialogserviceisnotattachedtoxamlroot40a2f6.message", "TaktDialogService 未附著 XamlRoot，匯入框視為取消：{Title}"),
 
-        new("en-US", "ui.text.taktdialogserviceisnotattachedtoxamlroota709c9.message", "TaktDialogService is not attached to XamlRoot, and the field box is considered canceled: {Title}"),
-        new("ja-JP", "ui.text.taktdialogserviceisnotattachedtoxamlroota709c9.message", "TaktDialogService に XamlRoot が未設定のため、項目ダイアログをキャンセル扱いにします：{Title}"),
-        new("zh-CN", "ui.text.taktdialogserviceisnotattachedtoxamlroota709c9.message", "TaktDialogService 未附着 XamlRoot，字段框视为取消：{Title}"),
-        new("zh-HK", "ui.text.taktdialogserviceisnotattachedtoxamlroota709c9.message", "TaktDialogService 未附著 XamlRoot，字段框視為取消：{Title}"),
 
-        new("en-US", "ui.text.taktdialogserviceisnotattachedtoxamlrooteb781f.message", "TaktDialogService is not attached to XamlRoot, and the shuttle box is regarded as canceled: {Title}"),
-        new("ja-JP", "ui.text.taktdialogserviceisnotattachedtoxamlrooteb781f.message", "TaktDialogService に XamlRoot が未設定のため、シャトルダイアログをキャンセル扱いにします：{Title}"),
-        new("zh-CN", "ui.text.taktdialogserviceisnotattachedtoxamlrooteb781f.message", "TaktDialogService 未附着 XamlRoot，穿梭框视为取消：{Title}"),
-        new("zh-HK", "ui.text.taktdialogserviceisnotattachedtoxamlrooteb781f.message", "TaktDialogService 未附著 XamlRoot，穿梭框視為取消：{Title}"),
 
-        new("en-US", "ui.text.taktdialogserviceisnotattachedtoxamlrootfea2c4.message", "TaktDialogService is not attached to XamlRoot, and the export box is regarded as canceled: {Title}"),
-        new("ja-JP", "ui.text.taktdialogserviceisnotattachedtoxamlrootfea2c4.message", "TaktDialogService に XamlRoot が未設定のため、エクスポートダイアログをキャンセル扱いにします：{Title}"),
-        new("zh-CN", "ui.text.taktdialogserviceisnotattachedtoxamlrootfea2c4.message", "TaktDialogService 未附着 XamlRoot，导出框视为取消：{Title}"),
-        new("zh-HK", "ui.text.taktdialogserviceisnotattachedtoxamlrootfea2c4.message", "TaktDialogService 未附著 XamlRoot，匯出框視為取消：{Title}"),
 
         new("en-US", "ui.text.taktmemoryguardreleasepressurerecyclingfailed.error", "TaktMemoryGuard.ReleasePressure recycling failed"),
         new("ja-JP", "ui.text.taktmemoryguardreleasepressurerecyclingfailed.error", "TaktMemoryGuard.ReleasePressure の回収に失敗しました"),
@@ -5835,10 +6106,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.techlinkbookcontainsspecialcharacter.invalid", "技联书包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.techlinkbookcontainsspecialcharacter.invalid", "技聯書包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.templatedownload.hint", "Template download"),
-        new("ja-JP", "ui.text.templatedownload.hint", "テンプレートのダウンロード"),
-        new("zh-CN", "ui.text.templatedownload.hint", "模板下载"),
-        new("zh-HK", "ui.text.templatedownload.hint", "模板下載"),
+        new("en-US", "ui.text.templatedownload.hint", "Download the import template"),
+        new("ja-JP", "ui.text.templatedownload.hint", "インポートテンプレートをダウンロード"),
+        new("zh-CN", "ui.text.templatedownload.hint", "下载导入模板"),
+        new("zh-HK", "ui.text.templatedownload.hint", "下載匯入模板"),
 
         new("en-US", "ui.text.templatedownload.label", "Template"),
         new("ja-JP", "ui.text.templatedownload.label", "テンプレート"),
@@ -5870,520 +6141,503 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.templatedownloadsuccessful.success", "模板下载成功："),
         new("zh-HK", "ui.text.templatedownloadsuccessful.success", "模板下載成功："),
 
-        new("en-US", "ui.text.termsofservice.hint", "Terms of Service"),
-        new("ja-JP", "ui.text.termsofservice.hint", "利用規約"),
-        new("zh-CN", "ui.text.termsofservice.hint", "服务条款"),
-        new("zh-HK", "ui.text.termsofservice.hint", "服務條款"),
+        new("en-US", "ui.text.termsofservice.hint", "View the terms of service"),
+        new("ja-JP", "ui.text.termsofservice.hint", "利用規約を表示"),
+        new("zh-CN", "ui.text.termsofservice.hint", "查看服务条款"),
+        new("zh-HK", "ui.text.termsofservice.hint", "查看服務條款"),
 
         new("en-US", "ui.text.termsofservice.message", "Terms of Service"),
         new("ja-JP", "ui.text.termsofservice.message", "利用規約"),
         new("zh-CN", "ui.text.termsofservice.message", "服务条款"),
         new("zh-HK", "ui.text.termsofservice.message", "服務條款"),
 
-        new("en-US", "ui.text.testdatabaseconnection.hint", "Test database connection"),
-        new("ja-JP", "ui.text.testdatabaseconnection.hint", "データベース接続のテスト"),
-        new("zh-CN", "ui.text.testdatabaseconnection.hint", "测试数据库连接"),
-        new("zh-HK", "ui.text.testdatabaseconnection.hint", "測試資料庫連線"),
+        new("en-US", "ui.text.testdatabaseconnection.hint", "Test whether the current database connection works"),
+        new("ja-JP", "ui.text.testdatabaseconnection.hint", "現在のデータベース接続が使えるか確認"),
+        new("zh-CN", "ui.text.testdatabaseconnection.hint", "测试当前数据库连接是否可用"),
+        new("zh-HK", "ui.text.testdatabaseconnection.hint", "測試目前資料庫連線是否可用"),
 
-        new("en-US", "ui.text.testdatabaseconnection.label", "Test database connection"),
-        new("ja-JP", "ui.text.testdatabaseconnection.label", "データベース接続のテスト"),
-        new("zh-CN", "ui.text.testdatabaseconnection.label", "测试数据库连接"),
-        new("zh-HK", "ui.text.testdatabaseconnection.label", "測試資料庫連線"),
+        new("en-US", "ui.text.testdatabaseconnection.label", "Test"),
+        new("ja-JP", "ui.text.testdatabaseconnection.label", "テスト"),
+        new("zh-CN", "ui.text.testdatabaseconnection.label", "测试"),
+        new("zh-HK", "ui.text.testdatabaseconnection.label", "測試"),
 
         new("en-US", "ui.text.testdatabaseconnection.message", "Test database connection"),
         new("ja-JP", "ui.text.testdatabaseconnection.message", "データベース接続のテスト"),
         new("zh-CN", "ui.text.testdatabaseconnection.message", "测试数据库连接"),
         new("zh-HK", "ui.text.testdatabaseconnection.message", "測試資料庫連線"),
 
-        new("en-US", "ui.text.testtheconnectivityofthecurrentdatabasece86b6a.hint", "Test the connectivity of the current database connection string"),
-        new("ja-JP", "ui.text.testtheconnectivityofthecurrentdatabasece86b6a.hint", "現在のデータベース接続文字列の接続をテストします。"),
-        new("zh-CN", "ui.text.testtheconnectivityofthecurrentdatabasece86b6a.hint", "测试当前数据库连接串连通性"),
-        new("zh-HK", "ui.text.testtheconnectivityofthecurrentdatabasece86b6a.hint", "測試目前資料庫連線串連通性"),
-
-        new("en-US", "ui.text.text12ff28fa.label", "Translations transposed"),
-        new("ja-JP", "ui.text.text12ff28fa.label", "翻訳を転置しました"),
-        new("zh-CN", "ui.text.text12ff28fa.label", "翻译已转置"),
-        new("zh-HK", "ui.text.text12ff28fa.label", "翻譯已轉置"),
-
-        new("en-US", "ui.text.text156c8ed3.required", "Role name cannot be empty"),
-        new("ja-JP", "ui.text.text156c8ed3.required", "ロール名は空にできません"),
-        new("zh-CN", "ui.text.text156c8ed3.required", "角色名称不能为空"),
-        new("zh-HK", "ui.text.text156c8ed3.required", "角色名稱不能為空"),
-
-        new("en-US", "ui.text.text158156b0.message", "Language does not exist:"),
-        new("ja-JP", "ui.text.text158156b0.message", "言語が存在しません："),
-        new("zh-CN", "ui.text.text158156b0.message", "语言不存在："),
-        new("zh-HK", "ui.text.text158156b0.message", "語言不存在："),
-
-        new("en-US", "ui.text.text16aafc3c.invalid", "Role name format is invalid"),
-        new("ja-JP", "ui.text.text16aafc3c.invalid", "ロール名の形式が正しくありません"),
-        new("zh-CN", "ui.text.text16aafc3c.invalid", "角色名称格式不正确"),
-        new("zh-HK", "ui.text.text16aafc3c.invalid", "角色名稱格式不正確"),
-
-        new("en-US", "ui.text.text16b6ecd8.success", "Translation key deleted:"),
-        new("ja-JP", "ui.text.text16b6ecd8.success", "翻訳キーを削除しました："),
-        new("zh-CN", "ui.text.text16b6ecd8.success", "已删除翻译键："),
-        new("zh-HK", "ui.text.text16b6ecd8.success", "已刪除翻譯鍵："),
-
-        new("en-US", "ui.text.text170414ca.confirm", " translation values for all languages?"),
-        new("ja-JP", "ui.text.text170414ca.confirm", " のすべての言語の翻訳値ですか？"),
-        new("zh-CN", "ui.text.text170414ca.confirm", " 的全部语言翻译值？"),
-        new("zh-HK", "ui.text.text170414ca.confirm", " 的全部語言翻譯值？"),
-
-        new("en-US", "ui.text.text1746cf78.success", "{OperType} {OperMethod} succeeded {ElapsedMs}ms\\nRequest:\\n{Request}\\nResult:\\n{Result}"),
-        new("ja-JP", "ui.text.text1746cf78.success", "{OperType} {OperMethod} 成功 {ElapsedMs}ms\\nRequest:\\n{Request}\\nResult:\\n{Result}"),
-        new("zh-CN", "ui.text.text1746cf78.success", "{OperType} {OperMethod} 成功 {ElapsedMs}ms\\nRequest:\\n{Request}\\nResult:\\n{Result}"),
-        new("zh-HK", "ui.text.text1746cf78.success", "{OperType} {OperMethod} 成功 {ElapsedMs}ms\\nRequest:\\n{Request}\\nResult:\\n{Result}"),
-
-        new("en-US", "ui.text.text184c808.message", "Load languages after login."),
-        new("ja-JP", "ui.text.text184c808.message", "ログイン後に言語を読み込みます。"),
-        new("zh-CN", "ui.text.text184c808.message", "登录后加载语言。"),
-        new("zh-HK", "ui.text.text184c808.message", "登入後載入語言。"),
-
-        new("en-US", "ui.text.text18e207be.invalid", "Role code format is invalid"),
-        new("ja-JP", "ui.text.text18e207be.invalid", "ロールコードの形式が正しくありません"),
-        new("zh-CN", "ui.text.text18e207be.invalid", "角色编码格式不正确"),
-        new("zh-HK", "ui.text.text18e207be.invalid", "角色編碼格式不正確"),
-
-        new("en-US", "ui.text.text1b082ed8.message", "Language does not exist."),
-        new("ja-JP", "ui.text.text1b082ed8.message", "言語が存在しません。"),
-        new("zh-CN", "ui.text.text1b082ed8.message", "语言不存在。"),
-        new("zh-HK", "ui.text.text1b082ed8.message", "語言不存在。"),
-
-        new("en-US", "ui.text.text21a89b54.required", "Language name cannot be empty"),
-        new("ja-JP", "ui.text.text21a89b54.required", "言語名は空にできません"),
-        new("zh-CN", "ui.text.text21a89b54.required", "语言名称不能为空"),
-        new("zh-HK", "ui.text.text21a89b54.required", "語言名稱不能為空"),
-
-        new("en-US", "ui.text.text22ccecde.required", "ECN number cannot be empty"),
-        new("ja-JP", "ui.text.text22ccecde.required", "設変番号は空にできません"),
-        new("zh-CN", "ui.text.text22ccecde.required", "设变号码不能为空"),
-        new("zh-HK", "ui.text.text22ccecde.required", "設變號碼不能為空"),
-
-        new("en-US", "ui.text.text23760116.success", "Exported"),
-        new("ja-JP", "ui.text.text23760116.success", "エクスポート済み"),
-        new("zh-CN", "ui.text.text23760116.success", "已导出"),
-        new("zh-HK", "ui.text.text23760116.success", "已匯出"),
-
-        new("en-US", "ui.text.text25876532.message", "Import file does not have enough rows or columns."),
-        new("ja-JP", "ui.text.text25876532.message", "インポートの行数または列数が不足しています。"),
-        new("zh-CN", "ui.text.text25876532.message", "导入行列数不足。"),
-        new("zh-HK", "ui.text.text25876532.message", "匯入行列數不足。"),
-
-        new("en-US", "ui.text.text259aa572.label", " rows"),
-        new("ja-JP", "ui.text.text259aa572.label", " 行"),
-        new("zh-CN", "ui.text.text259aa572.label", " 行"),
-        new("zh-HK", "ui.text.text259aa572.label", " 行"),
-
-        new("en-US", "ui.text.text25b3cd56.label", "About"),
-        new("ja-JP", "ui.text.text25b3cd56.label", "概要"),
-        new("zh-CN", "ui.text.text25b3cd56.label", "关于"),
-        new("zh-HK", "ui.text.text25b3cd56.label", "關於"),
-
-        new("en-US", "ui.text.text25f1892c.message", " rows:"),
-        new("ja-JP", "ui.text.text25f1892c.message", " 行："),
-        new("zh-CN", "ui.text.text25f1892c.message", " 行："),
-        new("zh-HK", "ui.text.text25f1892c.message", " 行："),
-
-        new("en-US", "ui.text.text29a2bd0f.required", "Role code cannot be empty"),
-        new("ja-JP", "ui.text.text29a2bd0f.required", "ロールコードは空にできません"),
-        new("zh-CN", "ui.text.text29a2bd0f.required", "角色编码不能为空"),
-        new("zh-HK", "ui.text.text29a2bd0f.required", "角色編碼不能為空"),
-
-        new("en-US", "ui.text.text29c075ce.label", "Other"),
-        new("ja-JP", "ui.text.text29c075ce.label", "その他"),
-        new("zh-CN", "ui.text.text29c075ce.label", "其他"),
-        new("zh-HK", "ui.text.text29c075ce.label", "其他"),
-
-        new("en-US", "ui.text.text2a949c73.message", "Keep at least one enabled language."),
-        new("ja-JP", "ui.text.text2a949c73.message", "有効な言語を少なくとも 1 つ残してください。"),
-        new("zh-CN", "ui.text.text2a949c73.message", "至少保留一种启用语言。"),
-        new("zh-HK", "ui.text.text2a949c73.message", "至少保留一種啟用語言。"),
-
-        new("en-US", "ui.text.text2b9a201b.message", "Translation key must be lowercase English with at least three segments."),
-        new("ja-JP", "ui.text.text2b9a201b.message", "翻訳キーは少なくとも 3 区分の小文字英字である必要があります。"),
-        new("zh-CN", "ui.text.text2b9a201b.message", "翻译键必须是至少三段的全小写英文。"),
-        new("zh-HK", "ui.text.text2b9a201b.message", "翻譯鍵必須是至少三段的全小寫英文。"),
-
-        new("en-US", "ui.text.text2dc02544.label", "Languages refreshed"),
-        new("ja-JP", "ui.text.text2dc02544.label", "言語を更新しました"),
-        new("zh-CN", "ui.text.text2dc02544.label", "语言已刷新"),
-        new("zh-HK", "ui.text.text2dc02544.label", "語言已重新整理"),
-
-        new("en-US", "ui.text.text2e3566fd.success", "Languages exported"),
-        new("ja-JP", "ui.text.text2e3566fd.success", "言語をエクスポートしました"),
-        new("zh-CN", "ui.text.text2e3566fd.success", "语言已导出"),
-        new("zh-HK", "ui.text.text2e3566fd.success", "語言已匯出"),
-
-        new("en-US", "ui.text.text30e9487d.invalid", "Permission code format is invalid"),
-        new("ja-JP", "ui.text.text30e9487d.invalid", "権限コードの形式が正しくありません"),
-        new("zh-CN", "ui.text.text30e9487d.invalid", "权限编码格式不正确"),
-        new("zh-HK", "ui.text.text30e9487d.invalid", "權限編碼格式不正確"),
-
-        new("en-US", "ui.text.text3370b5d5.label", "Close"),
-        new("ja-JP", "ui.text.text3370b5d5.label", "閉じる"),
-        new("zh-CN", "ui.text.text3370b5d5.label", "关闭"),
-        new("zh-HK", "ui.text.text3370b5d5.label", "關閉"),
-
-        new("en-US", "ui.text.text3546fe.label", "Languages found "),
-        new("ja-JP", "ui.text.text3546fe.label", "言語の検索結果 "),
-        new("zh-CN", "ui.text.text3546fe.label", "查询到语言 "),
-        new("zh-HK", "ui.text.text3546fe.label", "查詢到語言 "),
-
-        new("en-US", "ui.text.text36073ba.required", "Menu name cannot be empty"),
-        new("ja-JP", "ui.text.text36073ba.required", "メニュー名は空にできません"),
-        new("zh-CN", "ui.text.text36073ba.required", "菜单名称不能为空"),
-        new("zh-HK", "ui.text.text36073ba.required", "選單名稱不能為空"),
-
-        new("en-US", "ui.text.text37b3c34d.required", "Language code cannot be empty."),
-        new("ja-JP", "ui.text.text37b3c34d.required", "言語コードは空にできません。"),
-        new("zh-CN", "ui.text.text37b3c34d.required", "语言代码不能为空。"),
-        new("zh-HK", "ui.text.text37b3c34d.required", "語言代碼不能為空。"),
-
-        new("en-US", "ui.text.text37b70997.required", "Display name cannot be empty"),
-        new("ja-JP", "ui.text.text37b70997.required", "表示名は空にできません"),
-        new("zh-CN", "ui.text.text37b70997.required", "显示名称不能为空"),
-        new("zh-HK", "ui.text.text37b70997.required", "顯示名稱不能為空"),
-
-        new("en-US", "ui.text.text3889b9de.required", " translation value cannot be empty."),
-        new("ja-JP", "ui.text.text3889b9de.required", " の翻訳値は空にできません。"),
-        new("zh-CN", "ui.text.text3889b9de.required", " 的翻译值不能为空。"),
-        new("zh-HK", "ui.text.text3889b9de.required", " 的翻譯值不能為空。"),
-
-        new("en-US", "ui.text.text38b9de2d.success", "Language added:"),
-        new("ja-JP", "ui.text.text38b9de2d.success", "言語を追加しました："),
-        new("zh-CN", "ui.text.text38b9de2d.success", "已新增语言："),
-        new("zh-HK", "ui.text.text38b9de2d.success", "已新增語言："),
-
-        new("en-US", "ui.text.text3b65157.message", "Translation does not exist:"),
-        new("ja-JP", "ui.text.text3b65157.message", "翻訳が存在しません："),
-        new("zh-CN", "ui.text.text3b65157.message", "翻译不存在："),
-        new("zh-HK", "ui.text.text3b65157.message", "翻譯不存在："),
-
-        new("en-US", "ui.text.text3bef42bf.label", " days "),
-        new("ja-JP", "ui.text.text3bef42bf.label", " 日 "),
-        new("zh-CN", "ui.text.text3bef42bf.label", " 天 "),
-        new("zh-HK", "ui.text.text3bef42bf.label", " 天 "),
-
-        new("en-US", "ui.text.text3cc4645e.message", "Record does not exist."),
-        new("ja-JP", "ui.text.text3cc4645e.message", "レコードが存在しません。"),
-        new("zh-CN", "ui.text.text3cc4645e.message", "记录不存在。"),
-        new("zh-HK", "ui.text.text3cc4645e.message", "記錄不存在。"),
-
-        new("en-US", "ui.text.text3d450816.message", "System menu does not exist:"),
-        new("ja-JP", "ui.text.text3d450816.message", "システムメニューが存在しません："),
-        new("zh-CN", "ui.text.text3d450816.message", "系统菜单不存在："),
-        new("zh-HK", "ui.text.text3d450816.message", "系統選單不存在："),
-
-        new("en-US", "ui.text.text3e3bc54e.status", "Select the language to edit first."),
-        new("ja-JP", "ui.text.text3e3bc54e.status", "編集する言語を先に選択してください。"),
-        new("zh-CN", "ui.text.text3e3bc54e.status", "请先选择要编辑的语言。"),
-        new("zh-HK", "ui.text.text3e3bc54e.status", "請先選擇要編輯的語言。"),
-
-        new("en-US", "ui.text.text413e7b61.invalid", "Menu name format is invalid"),
-        new("ja-JP", "ui.text.text413e7b61.invalid", "メニュー名の形式が正しくありません"),
-        new("zh-CN", "ui.text.text413e7b61.invalid", "菜单名称格式不正确"),
-        new("zh-HK", "ui.text.text413e7b61.invalid", "選單名稱格式不正確"),
-
-        new("en-US", "ui.text.text417f0273.success", "Language deleted:"),
-        new("ja-JP", "ui.text.text417f0273.success", "言語を削除しました："),
-        new("zh-CN", "ui.text.text417f0273.success", "已删除语言："),
-        new("zh-HK", "ui.text.text417f0273.success", "已刪除語言："),
-
-        new("en-US", "ui.text.text419be8be.invalid", "Import file header is incorrect. Expected:"),
-        new("ja-JP", "ui.text.text419be8be.invalid", "インポートファイルのヘッダーが正しくありません。期待値："),
-        new("zh-CN", "ui.text.text419be8be.invalid", "导入文件表头不正确，期望："),
-        new("zh-HK", "ui.text.text419be8be.invalid", "匯入檔案表頭不正確，期望："),
-
-        new("en-US", "ui.text.text41ca0060.success", "Translation key updated:"),
-        new("ja-JP", "ui.text.text41ca0060.success", "翻訳キーを更新しました："),
-        new("zh-CN", "ui.text.text41ca0060.success", "已更新翻译键："),
-        new("zh-HK", "ui.text.text41ca0060.success", "已更新翻譯鍵："),
-
-        new("en-US", "ui.text.text434ba880.required", "User code cannot be empty"),
-        new("ja-JP", "ui.text.text434ba880.required", "ユーザーコードは空にできません"),
-        new("zh-CN", "ui.text.text434ba880.required", "用户编码不能为空"),
-        new("zh-HK", "ui.text.text434ba880.required", "用戶編碼不能為空"),
-
-        new("en-US", "ui.text.text4356957f.message", "Translation does not exist."),
-        new("ja-JP", "ui.text.text4356957f.message", "翻訳が存在しません。"),
-        new("zh-CN", "ui.text.text4356957f.message", "翻译不存在。"),
-        new("zh-HK", "ui.text.text4356957f.message", "翻譯不存在。"),
-
-        new("en-US", "ui.text.text4381c483.message", " rows are not in runtime log format."),
-        new("ja-JP", "ui.text.text4381c483.message", " 行は実行ログ形式ではありません。"),
-        new("zh-CN", "ui.text.text4381c483.message", " 行不是运行日志格式。"),
-        new("zh-HK", "ui.text.text4381c483.message", " 行不是運行日誌格式。"),
-
-        new("en-US", "ui.text.text44b7a6e9.message", "Load translations after login."),
-        new("ja-JP", "ui.text.text44b7a6e9.message", "ログイン後に翻訳を読み込みます。"),
-        new("zh-CN", "ui.text.text44b7a6e9.message", "登录后加载翻译。"),
-        new("zh-HK", "ui.text.text44b7a6e9.message", "登入後載入翻譯。"),
-
-        new("en-US", "ui.text.text46f35356.required", "Permission code cannot be empty"),
-        new("ja-JP", "ui.text.text46f35356.required", "権限コードは空にできません"),
-        new("zh-CN", "ui.text.text46f35356.required", "权限编码不能为空"),
-        new("zh-HK", "ui.text.text46f35356.required", "權限編碼不能為空"),
-
-        new("en-US", "ui.text.text473a9955.status", "Select the translation to edit first."),
-        new("ja-JP", "ui.text.text473a9955.status", "編集する翻訳を先に選択してください。"),
-        new("zh-CN", "ui.text.text473a9955.status", "请先选择要编辑的翻译。"),
-        new("zh-HK", "ui.text.text473a9955.status", "請先選擇要編輯的翻譯。"),
-
-        new("en-US", "ui.text.text47704c35.required", "Language code cannot be empty"),
-        new("ja-JP", "ui.text.text47704c35.required", "言語コードは空にできません"),
-        new("zh-CN", "ui.text.text47704c35.required", "语言代码不能为空"),
-        new("zh-HK", "ui.text.text47704c35.required", "語言代碼不能為空"),
-
-        new("en-US", "ui.text.text4789b487.required", "Menu type cannot be empty"),
-        new("ja-JP", "ui.text.text4789b487.required", "メニュータイプは空にできません"),
-        new("zh-CN", "ui.text.text4789b487.required", "菜单类型不能为空"),
-        new("zh-HK", "ui.text.text4789b487.required", "選單類型不能為空"),
-
-        new("en-US", "ui.text.text48f93ff1.success", "Languages exported "),
-        new("ja-JP", "ui.text.text48f93ff1.success", "言語をエクスポートしました "),
-        new("zh-CN", "ui.text.text48f93ff1.success", "已导出语言 "),
-        new("zh-HK", "ui.text.text48f93ff1.success", "已匯出語言 "),
-
-        new("en-US", "ui.text.text4b733319.required", "Finished goods cannot be empty"),
-        new("ja-JP", "ui.text.text4b733319.required", "完成品は空にできません"),
-        new("zh-CN", "ui.text.text4b733319.required", "完成品不能为空"),
-        new("zh-HK", "ui.text.text4b733319.required", "完成品不能為空"),
-
-        new("en-US", "ui.text.text4e433009.required", "User type cannot be empty"),
-        new("ja-JP", "ui.text.text4e433009.required", "ユーザータイプは空にできません"),
-        new("zh-CN", "ui.text.text4e433009.required", "用户类型不能为空"),
-        new("zh-HK", "ui.text.text4e433009.required", "用戶類型不能為空"),
-
-        new("en-US", "ui.text.text4e7af4.required", "Submitted data cannot be empty."),
-        new("ja-JP", "ui.text.text4e7af4.required", "送信データは空にできません。"),
-        new("zh-CN", "ui.text.text4e7af4.required", "提交的数据不能为空。"),
-        new("zh-HK", "ui.text.text4e7af4.required", "提交的資料不能為空。"),
-
-        new("en-US", "ui.text.text4f106a95.label", "Printer"),
-        new("ja-JP", "ui.text.text4f106a95.label", "プリンター"),
-        new("zh-CN", "ui.text.text4f106a95.label", "打印机"),
-        new("zh-HK", "ui.text.text4f106a95.label", "印表機"),
-
-        new("en-US", "ui.text.text4f256108.invalid", "Display name format is invalid"),
-        new("ja-JP", "ui.text.text4f256108.invalid", "表示名の形式が正しくありません"),
-        new("zh-CN", "ui.text.text4f256108.invalid", "显示名称格式不正确"),
-        new("zh-HK", "ui.text.text4f256108.invalid", "顯示名稱格式不正確"),
-
-        new("en-US", "ui.text.text4f4691fb.success", "Language query reset."),
-        new("ja-JP", "ui.text.text4f4691fb.success", "言語検索をリセットしました。"),
-        new("zh-CN", "ui.text.text4f4691fb.success", "已重置语言查询。"),
-        new("zh-HK", "ui.text.text4f4691fb.success", "已重設語言查詢。"),
-
-        new("en-US", "ui.text.text506c612f.error", "Failed to load translations:"),
-        new("ja-JP", "ui.text.text506c612f.error", "翻訳の読み込みに失敗しました："),
-        new("zh-CN", "ui.text.text506c612f.error", "加载翻译失败："),
-        new("zh-HK", "ui.text.text506c612f.error", "載入翻譯失敗："),
-
-        new("en-US", "ui.text.text52c8d395.error", "{OperType} {OperMethod} failed {ElapsedMs}ms\\nError: {Error}\\nRequest:\\n{Request}\\nResult:\\n{Result}"),
-        new("ja-JP", "ui.text.text52c8d395.error", "{OperType} {OperMethod} 失敗 {ElapsedMs}ms\\nError: {Error}\\nRequest:\\n{Request}\\nResult:\\n{Result}"),
-        new("zh-CN", "ui.text.text52c8d395.error", "{OperType} {OperMethod} 失败 {ElapsedMs}ms\\nError: {Error}\\nRequest:\\n{Request}\\nResult:\\n{Result}"),
-        new("zh-HK", "ui.text.text52c8d395.error", "{OperType} {OperMethod} 失敗 {ElapsedMs}ms\\nError: {Error}\\nRequest:\\n{Request}\\nResult:\\n{Result}"),
-
-        new("en-US", "ui.text.text533909db.label", "Translation keys found "),
-        new("ja-JP", "ui.text.text533909db.label", "翻訳キーの検索結果 "),
-        new("zh-CN", "ui.text.text533909db.label", "查询到翻译键 "),
-        new("zh-HK", "ui.text.text533909db.label", "查詢到翻譯鍵 "),
-
-        new("en-US", "ui.text.text53ff5ac5.success", "Language updated:"),
-        new("ja-JP", "ui.text.text53ff5ac5.success", "言語を更新しました："),
-        new("zh-CN", "ui.text.text53ff5ac5.success", "已更新语言："),
-        new("zh-HK", "ui.text.text53ff5ac5.success", "已更新語言："),
-
-        new("en-US", "ui.text.text551b8e75.success", "Translation keys loaded "),
-        new("ja-JP", "ui.text.text551b8e75.success", "翻訳キーを読み込みました "),
-        new("zh-CN", "ui.text.text551b8e75.success", "已加载翻译键 "),
-        new("zh-HK", "ui.text.text551b8e75.success", "已載入翻譯鍵 "),
-
-        new("en-US", "ui.text.text560fce3a.invalid", "Log file name contains special characters. Please revise and try again."),
-        new("ja-JP", "ui.text.text560fce3a.invalid", "ログファイル名に特殊文字が含まれています。修正してから再試行してください。"),
-        new("zh-CN", "ui.text.text560fce3a.invalid", "日志文件名包含特殊字符，请修改后重试。"),
-        new("zh-HK", "ui.text.text560fce3a.invalid", "日誌檔案名包含特殊字元，請修改後重試。"),
-
-        new("en-US", "ui.text.text57b3447c.success", "Language import template downloaded."),
-        new("ja-JP", "ui.text.text57b3447c.success", "言語インポートテンプレートをダウンロードしました。"),
-        new("zh-CN", "ui.text.text57b3447c.success", "已下载语言导入模板。"),
-        new("zh-HK", "ui.text.text57b3447c.success", "已下載語言匯入模板。"),
-
-        new("en-US", "ui.text.text57fd50f8.label", "Close"),
-        new("ja-JP", "ui.text.text57fd50f8.label", "閉じる"),
-        new("zh-CN", "ui.text.text57fd50f8.label", "关闭"),
-        new("zh-HK", "ui.text.text57fd50f8.label", "關閉"),
-
-        new("en-US", "ui.text.text586fffde.message", "An asynchronous operation did not start correctly"),
-        new("ja-JP", "ui.text.text586fffde.message", "非同期操作が正常に開始されませんでした"),
-        new("zh-CN", "ui.text.text586fffde.message", "某个异步操作没有正常启动"),
-        new("zh-HK", "ui.text.text586fffde.message", "某個異步操作沒有正常啟動"),
-
-        new("en-US", "ui.text.text593b46be.success", "Translations exported"),
-        new("ja-JP", "ui.text.text593b46be.success", "翻訳をエクスポートしました"),
-        new("zh-CN", "ui.text.text593b46be.success", "翻译已导出"),
-        new("zh-HK", "ui.text.text593b46be.success", "翻譯已匯出"),
-
-        new("en-US", "ui.text.text5ff0c92d.invalid", "Translation key format is invalid"),
-        new("ja-JP", "ui.text.text5ff0c92d.invalid", "翻訳キーの形式が正しくありません"),
-        new("zh-CN", "ui.text.text5ff0c92d.invalid", "翻译键格式不正确"),
-        new("zh-HK", "ui.text.text5ff0c92d.invalid", "翻譯鍵格式不正確"),
-
-        new("en-US", "ui.text.text60e3763b.invalid", "Translation value format is invalid"),
-        new("ja-JP", "ui.text.text60e3763b.invalid", "翻訳値の形式が正しくありません"),
-        new("zh-CN", "ui.text.text60e3763b.invalid", "翻译值格式不正确"),
-        new("zh-HK", "ui.text.text60e3763b.invalid", "翻譯值格式不正確"),
-
-        new("en-US", "ui.text.text617051d3.message", "Source log path contains illegal characters"),
-        new("ja-JP", "ui.text.text617051d3.message", "ソースログパスに不正な文字が含まれています"),
-        new("zh-CN", "ui.text.text617051d3.message", "源日志路径包含非法字符"),
-        new("zh-HK", "ui.text.text617051d3.message", "源日誌路徑包含非法字元"),
-
-        new("en-US", "ui.text.text64ffc1a.required", "Translation key cannot be empty"),
-        new("ja-JP", "ui.text.text64ffc1a.required", "翻訳キーは空にできません"),
-        new("zh-CN", "ui.text.text64ffc1a.required", "翻译键不能为空"),
-        new("zh-HK", "ui.text.text64ffc1a.required", "翻譯鍵不能為空"),
-
-        new("en-US", "ui.text.text661769a8.message", "Translation key already exists:"),
-        new("ja-JP", "ui.text.text661769a8.message", "翻訳キーは既に存在します："),
-        new("zh-CN", "ui.text.text661769a8.message", "翻译键已存在："),
-        new("zh-HK", "ui.text.text661769a8.message", "翻譯鍵已存在："),
-
-        new("en-US", "ui.text.text665a7912.success", "Translation query reset."),
-        new("ja-JP", "ui.text.text665a7912.success", "翻訳検索をリセットしました。"),
-        new("zh-CN", "ui.text.text665a7912.success", "已重置翻译查询。"),
-        new("zh-HK", "ui.text.text665a7912.success", "已重設翻譯查詢。"),
-
-        new("en-US", "ui.text.text699d4768.invalid", "Extra field contains special characters. Please revise and try again."),
-        new("ja-JP", "ui.text.text699d4768.invalid", "拡張フィールドに特殊文字が含まれています。修正してから再試行してください。"),
-        new("zh-CN", "ui.text.text699d4768.invalid", "扩展字段包含特殊字符，请修改后重试。"),
-        new("zh-HK", "ui.text.text699d4768.invalid", "擴展欄位包含特殊字元，請修改後重試。"),
-
-        new("en-US", "ui.text.text6a66a379.invalid", "Remark contains special characters. Please revise and try again."),
-        new("ja-JP", "ui.text.text6a66a379.invalid", "備考に特殊文字が含まれています。修正してから再試行してください。"),
-        new("zh-CN", "ui.text.text6a66a379.invalid", "备注包含特殊字符，请修改后重试。"),
-        new("zh-HK", "ui.text.text6a66a379.invalid", "備註包含特殊字元，請修改後重試。"),
-
-        new("en-US", "ui.text.text6b3faf86.message", " has no sort order."),
-        new("ja-JP", "ui.text.text6b3faf86.message", " に並び順がありません。"),
-        new("zh-CN", "ui.text.text6b3faf86.message", " 没有排序号。"),
-        new("zh-HK", "ui.text.text6b3faf86.message", " 沒有排序號。"),
-
-        new("en-US", "ui.text.text6b54c66e.success", "Languages loaded "),
-        new("ja-JP", "ui.text.text6b54c66e.success", "言語を読み込みました "),
-        new("zh-CN", "ui.text.text6b54c66e.success", "已加载语言 "),
-        new("zh-HK", "ui.text.text6b54c66e.success", "已載入語言 "),
-
-        new("en-US", "ui.text.text6bd1cf9c.message", "Built-in languages cannot be deleted."),
-        new("ja-JP", "ui.text.text6bd1cf9c.message", "組み込み言語は削除できません。"),
-        new("zh-CN", "ui.text.text6bd1cf9c.message", "内置语言不能删除。"),
-        new("zh-HK", "ui.text.text6bd1cf9c.message", "內置語言不能刪除。"),
-
-        new("en-US", "ui.text.text6bf599d4.label", " min"),
-        new("ja-JP", "ui.text.text6bf599d4.label", " 分"),
-        new("zh-CN", "ui.text.text6bf599d4.label", " 分"),
-        new("zh-HK", "ui.text.text6bf599d4.label", " 分"),
-
-        new("en-US", "ui.text.text6c71659c.invalid", "Language code format is invalid"),
-        new("ja-JP", "ui.text.text6c71659c.invalid", "言語コードの形式が正しくありません"),
-        new("zh-CN", "ui.text.text6c71659c.invalid", "语言代码格式不正确"),
-        new("zh-HK", "ui.text.text6c71659c.invalid", "語言代碼格式不正確"),
-
-        new("en-US", "ui.text.text6ef93bd3.required", "Operation type cannot be empty"),
-        new("ja-JP", "ui.text.text6ef93bd3.required", "操作タイプは空にできません"),
-        new("zh-CN", "ui.text.text6ef93bd3.required", "操作类型不能为空"),
-        new("zh-HK", "ui.text.text6ef93bd3.required", "操作類型不能為空"),
-
-        new("en-US", "ui.text.text70dbdbca.message", "Validator is not configured:"),
-        new("ja-JP", "ui.text.text70dbdbca.message", "バリデーターが設定されていません："),
-        new("zh-CN", "ui.text.text70dbdbca.message", "未配置验证器："),
-        new("zh-HK", "ui.text.text70dbdbca.message", "未設定驗證器："),
-
-        new("en-US", "ui.text.text74fbdcef.invalid", "Source log path contains special characters. Please revise and try again."),
-        new("ja-JP", "ui.text.text74fbdcef.invalid", "ソースログパスに特殊文字が含まれています。修正してから再試行してください。"),
-        new("zh-CN", "ui.text.text74fbdcef.invalid", "源日志路径包含特殊字符，请修改后重试。"),
-        new("zh-HK", "ui.text.text74fbdcef.invalid", "源日誌路徑包含特殊字元，請修改後重試。"),
-
-        new("en-US", "ui.text.text757b8b93.success", "Translation import template downloaded."),
-        new("ja-JP", "ui.text.text757b8b93.success", "翻訳インポートテンプレートをダウンロードしました。"),
-        new("zh-CN", "ui.text.text757b8b93.success", "已下载翻译导入模板。"),
-        new("zh-HK", "ui.text.text757b8b93.success", "已下載翻譯匯入模板。"),
-
-        new("en-US", "ui.text.text765af926.required", "Log level cannot be empty"),
-        new("ja-JP", "ui.text.text765af926.required", "ログレベルは空にできません"),
-        new("zh-CN", "ui.text.text765af926.required", "日志级别不能为空"),
-        new("zh-HK", "ui.text.text765af926.required", "日誌級別不能為空"),
-
-        new("en-US", "ui.text.text7795a30a.status", "Maintain languages first."),
-        new("ja-JP", "ui.text.text7795a30a.status", "先に言語を登録してください。"),
-        new("zh-CN", "ui.text.text7795a30a.status", "请先维护语言。"),
-        new("zh-HK", "ui.text.text7795a30a.status", "請先維護語言。"),
-
-        new("en-US", "ui.text.text7839e7a2.success", "Translation key added:"),
-        new("ja-JP", "ui.text.text7839e7a2.success", "翻訳キーを追加しました："),
-        new("zh-CN", "ui.text.text7839e7a2.success", "已新增翻译键："),
-        new("zh-HK", "ui.text.text7839e7a2.success", "已新增翻譯鍵："),
-
-        new("en-US", "ui.text.text78a5206d.invalid", "User code format is invalid"),
-        new("ja-JP", "ui.text.text78a5206d.invalid", "ユーザーコードの形式が正しくありません"),
-        new("zh-CN", "ui.text.text78a5206d.invalid", "用户编码格式不正确"),
-        new("zh-HK", "ui.text.text78a5206d.invalid", "用戶編碼格式不正確"),
-
-        new("en-US", "ui.text.text78c8e7f5.message", "Restored to a normal table."),
-        new("ja-JP", "ui.text.text78c8e7f5.message", "通常の表に戻しました。"),
-        new("zh-CN", "ui.text.text78c8e7f5.message", "已恢复为普通表。"),
-        new("zh-HK", "ui.text.text78c8e7f5.message", "已恢復為普通表。"),
-
-        new("en-US", "ui.text.text791f753c.message", "Transposed to translation-key rows and language columns "),
-        new("ja-JP", "ui.text.text791f753c.message", "翻訳キー行と言語列に転置しました "),
-        new("zh-CN", "ui.text.text791f753c.message", "已转置为翻译键行，语言列 "),
-        new("zh-HK", "ui.text.text791f753c.message", "已轉置為翻譯鍵行，語言列 "),
-
-        new("en-US", "ui.text.text7c27e244.invalid", "Import file header is incorrect."),
-        new("ja-JP", "ui.text.text7c27e244.invalid", "インポートファイルのヘッダーが正しくありません。"),
-        new("zh-CN", "ui.text.text7c27e244.invalid", "导入文件表头不正确。"),
-        new("zh-HK", "ui.text.text7c27e244.invalid", "匯入檔案表頭不正確。"),
-
-        new("en-US", "ui.text.text8e9c5ac.error", "Failed to load languages:"),
-        new("ja-JP", "ui.text.text8e9c5ac.error", "言語の読み込みに失敗しました："),
-        new("zh-CN", "ui.text.text8e9c5ac.error", "加载语言失败："),
-        new("zh-HK", "ui.text.text8e9c5ac.error", "載入語言失敗："),
-
-        new("en-US", "ui.text.text99e7828.error", "Failed to load system menus"),
-        new("ja-JP", "ui.text.text99e7828.error", "システムメニューの読み込みに失敗しました"),
-        new("zh-CN", "ui.text.text99e7828.error", "系统菜单加载失败"),
-        new("zh-HK", "ui.text.text99e7828.error", "系統選單載入失敗"),
-
-        new("en-US", "ui.text.text9e62d7e.error", "Failed to write seed data at startup."),
-        new("ja-JP", "ui.text.text9e62d7e.error", "起動時のシード書き込みに失敗しました。"),
-        new("zh-CN", "ui.text.text9e62d7e.error", "启动写入种子失败。"),
-        new("zh-HK", "ui.text.text9e62d7e.error", "啟動寫入種子失敗。"),
-
-        new("en-US", "ui.text.textaa5474a.invalid", "Created by contains special characters. Please revise and try again."),
-        new("ja-JP", "ui.text.textaa5474a.invalid", "作成者に特殊文字が含まれています。修正してから再試行してください。"),
-        new("zh-CN", "ui.text.textaa5474a.invalid", "新建人包含特殊字符，请修改后重试。"),
-        new("zh-HK", "ui.text.textaa5474a.invalid", "新建人包含特殊字元，請修改後重試。"),
-
-        new("en-US", "ui.text.textb174b1a.success", "Translations exported "),
-        new("ja-JP", "ui.text.textb174b1a.success", "翻訳をエクスポートしました "),
-        new("zh-CN", "ui.text.textb174b1a.success", "已导出翻译 "),
-        new("zh-HK", "ui.text.textb174b1a.success", "已匯出翻譯 "),
-
-        new("en-US", "ui.text.textb470f35.label", "Translations refreshed"),
-        new("ja-JP", "ui.text.textb470f35.label", "翻訳を更新しました"),
-        new("zh-CN", "ui.text.textb470f35.label", "翻译已刷新"),
-        new("zh-HK", "ui.text.textb470f35.label", "翻譯已重新整理"),
-
-        new("en-US", "ui.text.textf62c2a9.invalid", "Language name format is invalid"),
-        new("ja-JP", "ui.text.textf62c2a9.invalid", "言語名の形式が正しくありません"),
-        new("zh-CN", "ui.text.textf62c2a9.invalid", "语言名称格式不正确"),
-        new("zh-HK", "ui.text.textf62c2a9.invalid", "語言名稱格式不正確"),
-
-        new("en-US", "ui.text.thecallstackwasexhaustedandtheoperationwf1e630.message", "The call stack was exhausted and the operation was aborted. Please reduce the amount of data and try again."),
-        new("ja-JP", "ui.text.thecallstackwasexhaustedandtheoperationwf1e630.message", "呼び出しスタックが枯渇したため、操作が中止されました。データ量を減らして再度お試しください。"),
-        new("zh-CN", "ui.text.thecallstackwasexhaustedandtheoperationwf1e630.message", "调用堆栈耗尽，操作已中止。请减少数据量后重试。"),
-        new("zh-HK", "ui.text.thecallstackwasexhaustedandtheoperationwf1e630.message", "調用堆棧耗盡，操作已中止。請減少資料量後重試。"),
+        new("en-US", "ui.text.testtheconnectivityofthecurrentdatabasec.hint", "Test the connectivity of the current database connection string"),
+        new("ja-JP", "ui.text.testtheconnectivityofthecurrentdatabasec.hint", "現在のデータベース接続文字列の接続をテストします。"),
+        new("zh-CN", "ui.text.testtheconnectivityofthecurrentdatabasec.hint", "测试当前数据库连接串连通性"),
+        new("zh-HK", "ui.text.testtheconnectivityofthecurrentdatabasec.hint", "測試目前資料庫連線串連通性"),
+
+        new("en-US", "ui.text.translationstransposed.label", "Translations transposed"),
+        new("ja-JP", "ui.text.translationstransposed.label", "翻訳を転置しました"),
+        new("zh-CN", "ui.text.translationstransposed.label", "翻译已转置"),
+        new("zh-HK", "ui.text.translationstransposed.label", "翻譯已轉置"),
+
+        new("en-US", "ui.text.rolenamecannotbeempty2.required", "Role name cannot be empty"),
+        new("ja-JP", "ui.text.rolenamecannotbeempty2.required", "ロール名は空にできません"),
+        new("zh-CN", "ui.text.rolenamecannotbeempty2.required", "角色名称不能为空"),
+        new("zh-HK", "ui.text.rolenamecannotbeempty2.required", "角色名稱不能為空"),
+
+        new("en-US", "ui.text.culturedoesnotexist.message", "Culture does not exist:"),
+        new("ja-JP", "ui.text.culturedoesnotexist.message", "言語が存在しません："),
+        new("zh-CN", "ui.text.culturedoesnotexist.message", "语言不存在："),
+        new("zh-HK", "ui.text.culturedoesnotexist.message", "語言不存在："),
+
+        new("en-US", "ui.text.rolenameformatisinvalid.invalid", "Role name format is invalid"),
+        new("ja-JP", "ui.text.rolenameformatisinvalid.invalid", "ロール名の形式が正しくありません"),
+        new("zh-CN", "ui.text.rolenameformatisinvalid.invalid", "角色名称格式不正确"),
+        new("zh-HK", "ui.text.rolenameformatisinvalid.invalid", "角色名稱格式不正確"),
+
+        new("en-US", "ui.text.translationkeydeleted.success", "Translation key deleted:"),
+        new("ja-JP", "ui.text.translationkeydeleted.success", "翻訳キーを削除しました："),
+        new("zh-CN", "ui.text.translationkeydeleted.success", "已删除翻译键："),
+        new("zh-HK", "ui.text.translationkeydeleted.success", "已刪除翻譯鍵："),
+
+        new("en-US", "ui.text.translationvaluesforallcultures.confirm", " translation values for all cultures?"),
+        new("ja-JP", "ui.text.translationvaluesforallcultures.confirm", " のすべての言語の翻訳値ですか？"),
+        new("zh-CN", "ui.text.translationvaluesforallcultures.confirm", " 的全部语言翻译值？"),
+        new("zh-HK", "ui.text.translationvaluesforallcultures.confirm", " 的全部語言翻譯值？"),
+
+
+        new("en-US", "ui.text.loadculturesafterlogin.message", "Load cultures after login."),
+        new("ja-JP", "ui.text.loadculturesafterlogin.message", "ログイン後に言語を読み込みます。"),
+        new("zh-CN", "ui.text.loadculturesafterlogin.message", "登录后加载语言。"),
+        new("zh-HK", "ui.text.loadculturesafterlogin.message", "登入後載入語言。"),
+
+        new("en-US", "ui.text.rolecodeformatisinvalid.invalid", "Role code format is invalid"),
+        new("ja-JP", "ui.text.rolecodeformatisinvalid.invalid", "ロールコードの形式が正しくありません"),
+        new("zh-CN", "ui.text.rolecodeformatisinvalid.invalid", "角色编码格式不正确"),
+        new("zh-HK", "ui.text.rolecodeformatisinvalid.invalid", "角色編碼格式不正確"),
+
+        new("en-US", "ui.text.culturedoesnotexist2.message", "Culture does not exist."),
+        new("ja-JP", "ui.text.culturedoesnotexist2.message", "言語が存在しません。"),
+        new("zh-CN", "ui.text.culturedoesnotexist2.message", "语言不存在。"),
+        new("zh-HK", "ui.text.culturedoesnotexist2.message", "語言不存在。"),
+
+        new("en-US", "ui.text.culturenamecannotbeempty.required", "Culture name cannot be empty"),
+        new("ja-JP", "ui.text.culturenamecannotbeempty.required", "言語名は空にできません"),
+        new("zh-CN", "ui.text.culturenamecannotbeempty.required", "语言名称不能为空"),
+        new("zh-HK", "ui.text.culturenamecannotbeempty.required", "語言名稱不能為空"),
+
+        new("en-US", "ui.text.Ecnnumbercannotbeempty.required", "Ecn number cannot be empty"),
+        new("ja-JP", "ui.text.Ecnnumbercannotbeempty.required", "設変番号は空にできません"),
+        new("zh-CN", "ui.text.Ecnnumbercannotbeempty.required", "设变号码不能为空"),
+        new("zh-HK", "ui.text.Ecnnumbercannotbeempty.required", "設變號碼不能為空"),
+
+        new("en-US", "ui.text.exported.success", "Exported"),
+        new("ja-JP", "ui.text.exported.success", "エクスポート済み"),
+        new("zh-CN", "ui.text.exported.success", "已导出"),
+        new("zh-HK", "ui.text.exported.success", "已匯出"),
+
+        new("en-US", "ui.text.importfiledoesnothaveenoughrowsorcolumns.message", "Import file does not have enough rows or columns."),
+        new("ja-JP", "ui.text.importfiledoesnothaveenoughrowsorcolumns.message", "インポートの行数または列数が不足しています。"),
+        new("zh-CN", "ui.text.importfiledoesnothaveenoughrowsorcolumns.message", "导入行列数不足。"),
+        new("zh-HK", "ui.text.importfiledoesnothaveenoughrowsorcolumns.message", "匯入行列數不足。"),
+
+        new("en-US", "ui.text.rows.label", " rows"),
+        new("ja-JP", "ui.text.rows.label", " 行"),
+        new("zh-CN", "ui.text.rows.label", " 行"),
+        new("zh-HK", "ui.text.rows.label", " 行"),
+
+
+        new("en-US", "ui.text.rows.message", " rows:"),
+        new("ja-JP", "ui.text.rows.message", " 行："),
+        new("zh-CN", "ui.text.rows.message", " 行："),
+        new("zh-HK", "ui.text.rows.message", " 行："),
+
+        new("en-US", "ui.text.rolecodecannotbeempty2.required", "Role code cannot be empty"),
+        new("ja-JP", "ui.text.rolecodecannotbeempty2.required", "ロールコードは空にできません"),
+        new("zh-CN", "ui.text.rolecodecannotbeempty2.required", "角色编码不能为空"),
+        new("zh-HK", "ui.text.rolecodecannotbeempty2.required", "角色編碼不能為空"),
+
+        new("en-US", "ui.text.other.label", "Other"),
+        new("ja-JP", "ui.text.other.label", "その他"),
+        new("zh-CN", "ui.text.other.label", "其他"),
+        new("zh-HK", "ui.text.other.label", "其他"),
+
+        new("en-US", "ui.text.keepatleastoneenabledculture.message", "Keep at least one enabled culture."),
+        new("ja-JP", "ui.text.keepatleastoneenabledculture.message", "有効な言語を少なくとも 1 つ残してください。"),
+        new("zh-CN", "ui.text.keepatleastoneenabledculture.message", "至少保留一种启用语言。"),
+        new("zh-HK", "ui.text.keepatleastoneenabledculture.message", "至少保留一種啟用語言。"),
+
+        new("en-US", "ui.text.translationkeymustbelowercaseenglishwith.message", "Translation key must be lowercase English with at least three segments."),
+        new("ja-JP", "ui.text.translationkeymustbelowercaseenglishwith.message", "翻訳キーは少なくとも 3 区分の小文字英字である必要があります。"),
+        new("zh-CN", "ui.text.translationkeymustbelowercaseenglishwith.message", "翻译键必须是至少三段的全小写英文。"),
+        new("zh-HK", "ui.text.translationkeymustbelowercaseenglishwith.message", "翻譯鍵必須是至少三段的全小寫英文。"),
+
+        new("en-US", "ui.text.culturesrefreshed.label", "Cultures refreshed"),
+        new("ja-JP", "ui.text.culturesrefreshed.label", "言語を更新しました"),
+        new("zh-CN", "ui.text.culturesrefreshed.label", "语言已刷新"),
+        new("zh-HK", "ui.text.culturesrefreshed.label", "語言已重新整理"),
+
+        new("en-US", "ui.text.culturesexported.success", "Cultures exported"),
+        new("ja-JP", "ui.text.culturesexported.success", "言語をエクスポートしました"),
+        new("zh-CN", "ui.text.culturesexported.success", "语言已导出"),
+        new("zh-HK", "ui.text.culturesexported.success", "語言已匯出"),
+
+        new("en-US", "ui.text.permissioncodeformatisinvalid.invalid", "Permission code format is invalid"),
+        new("ja-JP", "ui.text.permissioncodeformatisinvalid.invalid", "権限コードの形式が正しくありません"),
+        new("zh-CN", "ui.text.permissioncodeformatisinvalid.invalid", "权限编码格式不正确"),
+        new("zh-HK", "ui.text.permissioncodeformatisinvalid.invalid", "權限編碼格式不正確"),
+
+        new("en-US", "ui.text.close.label", "Close"),
+        new("ja-JP", "ui.text.close.label", "閉じる"),
+        new("zh-CN", "ui.text.close.label", "关闭"),
+        new("zh-HK", "ui.text.close.label", "關閉"),
+
+        new("en-US", "ui.text.culturesfound.label", "Cultures found "),
+        new("ja-JP", "ui.text.culturesfound.label", "言語の検索結果 "),
+        new("zh-CN", "ui.text.culturesfound.label", "查询到语言 "),
+        new("zh-HK", "ui.text.culturesfound.label", "查詢到語言 "),
+
+        new("en-US", "ui.text.menunamecannotbeempty.required", "Menu name cannot be empty"),
+        new("ja-JP", "ui.text.menunamecannotbeempty.required", "メニュー名は空にできません"),
+        new("zh-CN", "ui.text.menunamecannotbeempty.required", "菜单名称不能为空"),
+        new("zh-HK", "ui.text.menunamecannotbeempty.required", "選單名稱不能為空"),
+
+        new("en-US", "ui.text.culturecodecannotbeempty.required", "Culture code cannot be empty."),
+        new("ja-JP", "ui.text.culturecodecannotbeempty.required", "言語コードは空にできません。"),
+        new("zh-CN", "ui.text.culturecodecannotbeempty.required", "语言代码不能为空。"),
+        new("zh-HK", "ui.text.culturecodecannotbeempty.required", "語言代碼不能為空。"),
+
+        new("en-US", "ui.text.displaynamecannotbeempty2.required", "Display name cannot be empty"),
+        new("ja-JP", "ui.text.displaynamecannotbeempty2.required", "表示名は空にできません"),
+        new("zh-CN", "ui.text.displaynamecannotbeempty2.required", "显示名称不能为空"),
+        new("zh-HK", "ui.text.displaynamecannotbeempty2.required", "顯示名稱不能為空"),
+
+        new("en-US", "ui.text.translationvaluecannotbeempty.required", " translation value cannot be empty."),
+        new("ja-JP", "ui.text.translationvaluecannotbeempty.required", " の翻訳値は空にできません。"),
+        new("zh-CN", "ui.text.translationvaluecannotbeempty.required", " 的翻译值不能为空。"),
+        new("zh-HK", "ui.text.translationvaluecannotbeempty.required", " 的翻譯值不能為空。"),
+
+        new("en-US", "ui.text.cultureadded.success", "Culture added:"),
+        new("ja-JP", "ui.text.cultureadded.success", "言語を追加しました："),
+        new("zh-CN", "ui.text.cultureadded.success", "已新增语言："),
+        new("zh-HK", "ui.text.cultureadded.success", "已新增語言："),
+
+        new("en-US", "ui.text.translationdoesnotexist.message", "Translation does not exist:"),
+        new("ja-JP", "ui.text.translationdoesnotexist.message", "翻訳が存在しません："),
+        new("zh-CN", "ui.text.translationdoesnotexist.message", "翻译不存在："),
+        new("zh-HK", "ui.text.translationdoesnotexist.message", "翻譯不存在："),
+
+        new("en-US", "ui.text.days.label", " days "),
+        new("ja-JP", "ui.text.days.label", " 日 "),
+        new("zh-CN", "ui.text.days.label", " 天 "),
+        new("zh-HK", "ui.text.days.label", " 天 "),
+
+        new("en-US", "ui.text.recorddoesnotexist.message", "Record does not exist."),
+        new("ja-JP", "ui.text.recorddoesnotexist.message", "レコードが存在しません。"),
+        new("zh-CN", "ui.text.recorddoesnotexist.message", "记录不存在。"),
+        new("zh-HK", "ui.text.recorddoesnotexist.message", "記錄不存在。"),
+
+        new("en-US", "ui.text.systemmenudoesnotexist.message", "System menu does not exist:"),
+        new("ja-JP", "ui.text.systemmenudoesnotexist.message", "システムメニューが存在しません："),
+        new("zh-CN", "ui.text.systemmenudoesnotexist.message", "系统菜单不存在："),
+        new("zh-HK", "ui.text.systemmenudoesnotexist.message", "系統選單不存在："),
+
+        new("en-US", "ui.text.selecttheculturetoeditfirst.status", "Select the culture to edit first."),
+        new("ja-JP", "ui.text.selecttheculturetoeditfirst.status", "編集する言語を先に選択してください。"),
+        new("zh-CN", "ui.text.selecttheculturetoeditfirst.status", "请先选择要编辑的语言。"),
+        new("zh-HK", "ui.text.selecttheculturetoeditfirst.status", "請先選擇要編輯的語言。"),
+
+        new("en-US", "ui.text.menunameformatisinvalid.invalid", "Menu name format is invalid"),
+        new("ja-JP", "ui.text.menunameformatisinvalid.invalid", "メニュー名の形式が正しくありません"),
+        new("zh-CN", "ui.text.menunameformatisinvalid.invalid", "菜单名称格式不正确"),
+        new("zh-HK", "ui.text.menunameformatisinvalid.invalid", "選單名稱格式不正確"),
+
+        new("en-US", "ui.text.culturedeleted.success", "Culture deleted:"),
+        new("ja-JP", "ui.text.culturedeleted.success", "言語を削除しました："),
+        new("zh-CN", "ui.text.culturedeleted.success", "已删除语言："),
+        new("zh-HK", "ui.text.culturedeleted.success", "已刪除語言："),
+
+        new("en-US", "ui.text.importfileheaderisincorrectexpected.invalid", "Import file header is incorrect. Expected:"),
+        new("ja-JP", "ui.text.importfileheaderisincorrectexpected.invalid", "インポートファイルのヘッダーが正しくありません。期待値："),
+        new("zh-CN", "ui.text.importfileheaderisincorrectexpected.invalid", "导入文件表头不正确，期望："),
+        new("zh-HK", "ui.text.importfileheaderisincorrectexpected.invalid", "匯入檔案表頭不正確，期望："),
+
+        new("en-US", "ui.text.translationkeyupdated.success", "Translation key updated:"),
+        new("ja-JP", "ui.text.translationkeyupdated.success", "翻訳キーを更新しました："),
+        new("zh-CN", "ui.text.translationkeyupdated.success", "已更新翻译键："),
+        new("zh-HK", "ui.text.translationkeyupdated.success", "已更新翻譯鍵："),
+
+        new("en-US", "ui.text.usercodecannotbeempty.required", "User code cannot be empty"),
+        new("ja-JP", "ui.text.usercodecannotbeempty.required", "ユーザーコードは空にできません"),
+        new("zh-CN", "ui.text.usercodecannotbeempty.required", "用户编码不能为空"),
+        new("zh-HK", "ui.text.usercodecannotbeempty.required", "用戶編碼不能為空"),
+
+        new("en-US", "ui.text.translationdoesnotexist2.message", "Translation does not exist."),
+        new("ja-JP", "ui.text.translationdoesnotexist2.message", "翻訳が存在しません。"),
+        new("zh-CN", "ui.text.translationdoesnotexist2.message", "翻译不存在。"),
+        new("zh-HK", "ui.text.translationdoesnotexist2.message", "翻譯不存在。"),
+
+        new("en-US", "ui.text.rowsarenotinruntimelogformat.message", " rows are not in runtime log format."),
+        new("ja-JP", "ui.text.rowsarenotinruntimelogformat.message", " 行は実行ログ形式ではありません。"),
+        new("zh-CN", "ui.text.rowsarenotinruntimelogformat.message", " 行不是运行日志格式。"),
+        new("zh-HK", "ui.text.rowsarenotinruntimelogformat.message", " 行不是運行日誌格式。"),
+
+        new("en-US", "ui.text.loadtranslationsafterlogin.message", "Load translations after login."),
+        new("ja-JP", "ui.text.loadtranslationsafterlogin.message", "ログイン後に翻訳を読み込みます。"),
+        new("zh-CN", "ui.text.loadtranslationsafterlogin.message", "登录后加载翻译。"),
+        new("zh-HK", "ui.text.loadtranslationsafterlogin.message", "登入後載入翻譯。"),
+
+        new("en-US", "ui.text.permissioncodecannotbeempty.required", "Permission code cannot be empty"),
+        new("ja-JP", "ui.text.permissioncodecannotbeempty.required", "権限コードは空にできません"),
+        new("zh-CN", "ui.text.permissioncodecannotbeempty.required", "权限编码不能为空"),
+        new("zh-HK", "ui.text.permissioncodecannotbeempty.required", "權限編碼不能為空"),
+
+        new("en-US", "ui.text.selectthetranslationtoeditfirst.status", "Select the translation to edit first."),
+        new("ja-JP", "ui.text.selectthetranslationtoeditfirst.status", "編集する翻訳を先に選択してください。"),
+        new("zh-CN", "ui.text.selectthetranslationtoeditfirst.status", "请先选择要编辑的翻译。"),
+        new("zh-HK", "ui.text.selectthetranslationtoeditfirst.status", "請先選擇要編輯的翻譯。"),
+
+        new("en-US", "ui.text.culturecodecannotbeempty2.required", "Culture code cannot be empty"),
+        new("ja-JP", "ui.text.culturecodecannotbeempty2.required", "言語コードは空にできません"),
+        new("zh-CN", "ui.text.culturecodecannotbeempty2.required", "语言代码不能为空"),
+        new("zh-HK", "ui.text.culturecodecannotbeempty2.required", "語言代碼不能為空"),
+
+        new("en-US", "ui.text.menutypecannotbeempty.required", "Menu type cannot be empty"),
+        new("ja-JP", "ui.text.menutypecannotbeempty.required", "メニュータイプは空にできません"),
+        new("zh-CN", "ui.text.menutypecannotbeempty.required", "菜单类型不能为空"),
+        new("zh-HK", "ui.text.menutypecannotbeempty.required", "選單類型不能為空"),
+
+        new("en-US", "ui.text.culturesexported2.success", "Cultures exported "),
+        new("ja-JP", "ui.text.culturesexported2.success", "言語をエクスポートしました "),
+        new("zh-CN", "ui.text.culturesexported2.success", "已导出语言 "),
+        new("zh-HK", "ui.text.culturesexported2.success", "已匯出語言 "),
+
+        new("en-US", "ui.text.finishedgoodscannotbeempty.required", "Finished goods cannot be empty"),
+        new("ja-JP", "ui.text.finishedgoodscannotbeempty.required", "完成品は空にできません"),
+        new("zh-CN", "ui.text.finishedgoodscannotbeempty.required", "完成品不能为空"),
+        new("zh-HK", "ui.text.finishedgoodscannotbeempty.required", "完成品不能為空"),
+
+        new("en-US", "ui.text.usertypecannotbeempty.required", "User type cannot be empty"),
+        new("ja-JP", "ui.text.usertypecannotbeempty.required", "ユーザータイプは空にできません"),
+        new("zh-CN", "ui.text.usertypecannotbeempty.required", "用户类型不能为空"),
+        new("zh-HK", "ui.text.usertypecannotbeempty.required", "用戶類型不能為空"),
+
+        new("en-US", "ui.text.submitteddatacannotbeempty.required", "Submitted data cannot be empty."),
+        new("ja-JP", "ui.text.submitteddatacannotbeempty.required", "送信データは空にできません。"),
+        new("zh-CN", "ui.text.submitteddatacannotbeempty.required", "提交的数据不能为空。"),
+        new("zh-HK", "ui.text.submitteddatacannotbeempty.required", "提交的資料不能為空。"),
+
+        new("en-US", "ui.text.printer.label", "Printer"),
+        new("ja-JP", "ui.text.printer.label", "プリンター"),
+        new("zh-CN", "ui.text.printer.label", "打印机"),
+        new("zh-HK", "ui.text.printer.label", "印表機"),
+
+        new("en-US", "ui.text.displaynameformatisinvalid.invalid", "Display name format is invalid"),
+        new("ja-JP", "ui.text.displaynameformatisinvalid.invalid", "表示名の形式が正しくありません"),
+        new("zh-CN", "ui.text.displaynameformatisinvalid.invalid", "显示名称格式不正确"),
+        new("zh-HK", "ui.text.displaynameformatisinvalid.invalid", "顯示名稱格式不正確"),
+
+        new("en-US", "ui.text.culturequeryreset.success", "Culture query reset."),
+        new("ja-JP", "ui.text.culturequeryreset.success", "言語検索をリセットしました。"),
+        new("zh-CN", "ui.text.culturequeryreset.success", "已重置语言查询。"),
+        new("zh-HK", "ui.text.culturequeryreset.success", "已重設語言查詢。"),
+
+        new("en-US", "ui.text.failedtoloadtranslations.error", "Failed to load translations:"),
+        new("ja-JP", "ui.text.failedtoloadtranslations.error", "翻訳の読み込みに失敗しました："),
+        new("zh-CN", "ui.text.failedtoloadtranslations.error", "加载翻译失败："),
+        new("zh-HK", "ui.text.failedtoloadtranslations.error", "載入翻譯失敗："),
+
+
+        new("en-US", "ui.text.translationkeysfound.label", "Translation keys found "),
+        new("ja-JP", "ui.text.translationkeysfound.label", "翻訳キーの検索結果 "),
+        new("zh-CN", "ui.text.translationkeysfound.label", "查询到翻译键 "),
+        new("zh-HK", "ui.text.translationkeysfound.label", "查詢到翻譯鍵 "),
+
+        new("en-US", "ui.text.cultureupdated.success", "Culture updated:"),
+        new("ja-JP", "ui.text.cultureupdated.success", "言語を更新しました："),
+        new("zh-CN", "ui.text.cultureupdated.success", "已更新语言："),
+        new("zh-HK", "ui.text.cultureupdated.success", "已更新語言："),
+
+        new("en-US", "ui.text.translationkeysloaded.success", "Translation keys loaded "),
+        new("ja-JP", "ui.text.translationkeysloaded.success", "翻訳キーを読み込みました "),
+        new("zh-CN", "ui.text.translationkeysloaded.success", "已加载翻译键 "),
+        new("zh-HK", "ui.text.translationkeysloaded.success", "已載入翻譯鍵 "),
+
+        new("en-US", "ui.text.logfilenamecontainsspecialcharactersplea.invalid", "Log file name contains special characters. Please revise and try again."),
+        new("ja-JP", "ui.text.logfilenamecontainsspecialcharactersplea.invalid", "ログファイル名に特殊文字が含まれています。修正してから再試行してください。"),
+        new("zh-CN", "ui.text.logfilenamecontainsspecialcharactersplea.invalid", "日志文件名包含特殊字符，请修改后重试。"),
+        new("zh-HK", "ui.text.logfilenamecontainsspecialcharactersplea.invalid", "日誌檔案名包含特殊字元，請修改後重試。"),
+
+        new("en-US", "ui.text.cultureimporttemplatedownloaded.success", "Culture import template downloaded."),
+        new("ja-JP", "ui.text.cultureimporttemplatedownloaded.success", "言語インポートテンプレートをダウンロードしました。"),
+        new("zh-CN", "ui.text.cultureimporttemplatedownloaded.success", "已下载语言导入模板。"),
+        new("zh-HK", "ui.text.cultureimporttemplatedownloaded.success", "已下載語言匯入模板。"),
+
+        new("en-US", "ui.text.anasynchronousoperationdidnotstartcorrec.message", "An asynchronous operation did not start correctly"),
+        new("ja-JP", "ui.text.anasynchronousoperationdidnotstartcorrec.message", "非同期操作が正常に開始されませんでした"),
+        new("zh-CN", "ui.text.anasynchronousoperationdidnotstartcorrec.message", "某个异步操作没有正常启动"),
+        new("zh-HK", "ui.text.anasynchronousoperationdidnotstartcorrec.message", "某個異步操作沒有正常啟動"),
+
+        new("en-US", "ui.text.translationsexported.success", "Translations exported"),
+        new("ja-JP", "ui.text.translationsexported.success", "翻訳をエクスポートしました"),
+        new("zh-CN", "ui.text.translationsexported.success", "翻译已导出"),
+        new("zh-HK", "ui.text.translationsexported.success", "翻譯已匯出"),
+
+        new("en-US", "ui.text.translationkeyformatisinvalid.invalid", "Translation key format is invalid"),
+        new("ja-JP", "ui.text.translationkeyformatisinvalid.invalid", "翻訳キーの形式が正しくありません"),
+        new("zh-CN", "ui.text.translationkeyformatisinvalid.invalid", "翻译键格式不正确"),
+        new("zh-HK", "ui.text.translationkeyformatisinvalid.invalid", "翻譯鍵格式不正確"),
+
+        new("en-US", "ui.text.translationvalueformatisinvalid.invalid", "Translation value format is invalid"),
+        new("ja-JP", "ui.text.translationvalueformatisinvalid.invalid", "翻訳値の形式が正しくありません"),
+        new("zh-CN", "ui.text.translationvalueformatisinvalid.invalid", "翻译值格式不正确"),
+        new("zh-HK", "ui.text.translationvalueformatisinvalid.invalid", "翻譯值格式不正確"),
+
+        new("en-US", "ui.text.sourcelogpathcontainsillegalcharacters.message", "Source log path contains illegal characters"),
+        new("ja-JP", "ui.text.sourcelogpathcontainsillegalcharacters.message", "ソースログパスに不正な文字が含まれています"),
+        new("zh-CN", "ui.text.sourcelogpathcontainsillegalcharacters.message", "源日志路径包含非法字符"),
+        new("zh-HK", "ui.text.sourcelogpathcontainsillegalcharacters.message", "源日誌路徑包含非法字元"),
+
+        new("en-US", "ui.text.translationkeycannotbeempty.required", "Translation key cannot be empty"),
+        new("ja-JP", "ui.text.translationkeycannotbeempty.required", "翻訳キーは空にできません"),
+        new("zh-CN", "ui.text.translationkeycannotbeempty.required", "翻译键不能为空"),
+        new("zh-HK", "ui.text.translationkeycannotbeempty.required", "翻譯鍵不能為空"),
+
+        new("en-US", "ui.text.translationkeyalreadyexists.message", "Translation key already exists:"),
+        new("ja-JP", "ui.text.translationkeyalreadyexists.message", "翻訳キーは既に存在します："),
+        new("zh-CN", "ui.text.translationkeyalreadyexists.message", "翻译键已存在："),
+        new("zh-HK", "ui.text.translationkeyalreadyexists.message", "翻譯鍵已存在："),
+
+        new("en-US", "ui.text.translationqueryreset.success", "Translation query reset."),
+        new("ja-JP", "ui.text.translationqueryreset.success", "翻訳検索をリセットしました。"),
+        new("zh-CN", "ui.text.translationqueryreset.success", "已重置翻译查询。"),
+        new("zh-HK", "ui.text.translationqueryreset.success", "已重設翻譯查詢。"),
+
+        new("en-US", "ui.text.extrafieldcontainsspecialcharacterspleas.invalid", "Extra field contains special characters. Please revise and try again."),
+        new("ja-JP", "ui.text.extrafieldcontainsspecialcharacterspleas.invalid", "拡張フィールドに特殊文字が含まれています。修正してから再試行してください。"),
+        new("zh-CN", "ui.text.extrafieldcontainsspecialcharacterspleas.invalid", "扩展字段包含特殊字符，请修改后重试。"),
+        new("zh-HK", "ui.text.extrafieldcontainsspecialcharacterspleas.invalid", "擴展欄位包含特殊字元，請修改後重試。"),
+
+        new("en-US", "ui.text.remarkcontainsspecialcharacterspleaserev.invalid", "Remark contains special characters. Please revise and try again."),
+        new("ja-JP", "ui.text.remarkcontainsspecialcharacterspleaserev.invalid", "備考に特殊文字が含まれています。修正してから再試行してください。"),
+        new("zh-CN", "ui.text.remarkcontainsspecialcharacterspleaserev.invalid", "备注包含特殊字符，请修改后重试。"),
+        new("zh-HK", "ui.text.remarkcontainsspecialcharacterspleaserev.invalid", "備註包含特殊字元，請修改後重試。"),
+
+        new("en-US", "ui.text.hasnosortorder.message", " has no sort order."),
+        new("ja-JP", "ui.text.hasnosortorder.message", " に並び順がありません。"),
+        new("zh-CN", "ui.text.hasnosortorder.message", " 没有排序号。"),
+        new("zh-HK", "ui.text.hasnosortorder.message", " 沒有排序號。"),
+
+        new("en-US", "ui.text.culturesloaded2.success", "Cultures loaded "),
+        new("ja-JP", "ui.text.culturesloaded2.success", "言語を読み込みました "),
+        new("zh-CN", "ui.text.culturesloaded2.success", "已加载语言 "),
+        new("zh-HK", "ui.text.culturesloaded2.success", "已載入語言 "),
+
+        new("en-US", "ui.text.builtinculturescannotbedeleted.message", "Built-in cultures cannot be deleted."),
+        new("ja-JP", "ui.text.builtinculturescannotbedeleted.message", "組み込み言語は削除できません。"),
+        new("zh-CN", "ui.text.builtinculturescannotbedeleted.message", "内置语言不能删除。"),
+        new("zh-HK", "ui.text.builtinculturescannotbedeleted.message", "內置語言不能刪除。"),
+
+        new("en-US", "ui.text.min.label", " min"),
+        new("ja-JP", "ui.text.min.label", " 分"),
+        new("zh-CN", "ui.text.min.label", " 分"),
+        new("zh-HK", "ui.text.min.label", " 分"),
+
+        new("en-US", "ui.text.culturecodeformatisinvalid.invalid", "Culture code format is invalid"),
+        new("ja-JP", "ui.text.culturecodeformatisinvalid.invalid", "言語コードの形式が正しくありません"),
+        new("zh-CN", "ui.text.culturecodeformatisinvalid.invalid", "语言代码格式不正确"),
+        new("zh-HK", "ui.text.culturecodeformatisinvalid.invalid", "語言代碼格式不正確"),
+
+        new("en-US", "ui.text.operationtypecannotbeempty.required", "Operation type cannot be empty"),
+        new("ja-JP", "ui.text.operationtypecannotbeempty.required", "操作タイプは空にできません"),
+        new("zh-CN", "ui.text.operationtypecannotbeempty.required", "操作类型不能为空"),
+        new("zh-HK", "ui.text.operationtypecannotbeempty.required", "操作類型不能為空"),
+
+        new("en-US", "ui.text.validatorisnotconfigured.message", "Validator is not configured:"),
+        new("ja-JP", "ui.text.validatorisnotconfigured.message", "バリデーターが設定されていません："),
+        new("zh-CN", "ui.text.validatorisnotconfigured.message", "未配置验证器："),
+        new("zh-HK", "ui.text.validatorisnotconfigured.message", "未設定驗證器："),
+
+        new("en-US", "ui.text.sourcelogpathcontainsspecialcharacterspl.invalid", "Source log path contains special characters. Please revise and try again."),
+        new("ja-JP", "ui.text.sourcelogpathcontainsspecialcharacterspl.invalid", "ソースログパスに特殊文字が含まれています。修正してから再試行してください。"),
+        new("zh-CN", "ui.text.sourcelogpathcontainsspecialcharacterspl.invalid", "源日志路径包含特殊字符，请修改后重试。"),
+        new("zh-HK", "ui.text.sourcelogpathcontainsspecialcharacterspl.invalid", "源日誌路徑包含特殊字元，請修改後重試。"),
+
+        new("en-US", "ui.text.translationimporttemplatedownloaded.success", "Translation import template downloaded."),
+        new("ja-JP", "ui.text.translationimporttemplatedownloaded.success", "翻訳インポートテンプレートをダウンロードしました。"),
+        new("zh-CN", "ui.text.translationimporttemplatedownloaded.success", "已下载翻译导入模板。"),
+        new("zh-HK", "ui.text.translationimporttemplatedownloaded.success", "已下載翻譯匯入模板。"),
+
+        new("en-US", "ui.text.loglevelcannotbeempty.required", "Log level cannot be empty"),
+        new("ja-JP", "ui.text.loglevelcannotbeempty.required", "ログレベルは空にできません"),
+        new("zh-CN", "ui.text.loglevelcannotbeempty.required", "日志级别不能为空"),
+        new("zh-HK", "ui.text.loglevelcannotbeempty.required", "日誌級別不能為空"),
+
+        new("en-US", "ui.text.maintainculturesfirst.status", "Maintain cultures first."),
+        new("ja-JP", "ui.text.maintainculturesfirst.status", "先に言語を登録してください。"),
+        new("zh-CN", "ui.text.maintainculturesfirst.status", "请先维护语言。"),
+        new("zh-HK", "ui.text.maintainculturesfirst.status", "請先維護語言。"),
+
+        new("en-US", "ui.text.translationkeyadded.success", "Translation key added:"),
+        new("ja-JP", "ui.text.translationkeyadded.success", "翻訳キーを追加しました："),
+        new("zh-CN", "ui.text.translationkeyadded.success", "已新增翻译键："),
+        new("zh-HK", "ui.text.translationkeyadded.success", "已新增翻譯鍵："),
+
+        new("en-US", "ui.text.usercodeformatisinvalid.invalid", "User code format is invalid"),
+        new("ja-JP", "ui.text.usercodeformatisinvalid.invalid", "ユーザーコードの形式が正しくありません"),
+        new("zh-CN", "ui.text.usercodeformatisinvalid.invalid", "用户编码格式不正确"),
+        new("zh-HK", "ui.text.usercodeformatisinvalid.invalid", "用戶編碼格式不正確"),
+
+        new("en-US", "ui.text.restoredtoanormaltable.message", "Restored to a normal table."),
+        new("ja-JP", "ui.text.restoredtoanormaltable.message", "通常の表に戻しました。"),
+        new("zh-CN", "ui.text.restoredtoanormaltable.message", "已恢复为普通表。"),
+        new("zh-HK", "ui.text.restoredtoanormaltable.message", "已恢復為普通表。"),
+
+        new("en-US", "ui.text.transposedtotranslationkeyrowsandculture.message", "Transposed to translation-key rows and culture columns "),
+        new("ja-JP", "ui.text.transposedtotranslationkeyrowsandculture.message", "翻訳キー行と言語列に転置しました "),
+        new("zh-CN", "ui.text.transposedtotranslationkeyrowsandculture.message", "已转置为翻译键行，语言列 "),
+        new("zh-HK", "ui.text.transposedtotranslationkeyrowsandculture.message", "已轉置為翻譯鍵行，語言列 "),
+
+        new("en-US", "ui.text.importfileheaderisincorrect.invalid", "Import file header is incorrect."),
+        new("ja-JP", "ui.text.importfileheaderisincorrect.invalid", "インポートファイルのヘッダーが正しくありません。"),
+        new("zh-CN", "ui.text.importfileheaderisincorrect.invalid", "导入文件表头不正确。"),
+        new("zh-HK", "ui.text.importfileheaderisincorrect.invalid", "匯入檔案表頭不正確。"),
+
+        new("en-US", "ui.text.failedtoloadcultures.error", "Failed to load cultures:"),
+        new("ja-JP", "ui.text.failedtoloadcultures.error", "言語の読み込みに失敗しました："),
+        new("zh-CN", "ui.text.failedtoloadcultures.error", "加载语言失败："),
+        new("zh-HK", "ui.text.failedtoloadcultures.error", "載入語言失敗："),
+
+        new("en-US", "ui.text.failedtoloadsystemmenus.error", "Failed to load system menus"),
+        new("ja-JP", "ui.text.failedtoloadsystemmenus.error", "システムメニューの読み込みに失敗しました"),
+        new("zh-CN", "ui.text.failedtoloadsystemmenus.error", "系统菜单加载失败"),
+        new("zh-HK", "ui.text.failedtoloadsystemmenus.error", "系統選單載入失敗"),
+
+        new("en-US", "ui.text.failedtowriteseeddataatstartup.error", "Failed to write seed data at startup."),
+        new("ja-JP", "ui.text.failedtowriteseeddataatstartup.error", "起動時のシード書き込みに失敗しました。"),
+        new("zh-CN", "ui.text.failedtowriteseeddataatstartup.error", "启动写入种子失败。"),
+        new("zh-HK", "ui.text.failedtowriteseeddataatstartup.error", "啟動寫入種子失敗。"),
+
+        new("en-US", "ui.text.createdbycontainsspecialcharactersplease.invalid", "Created by contains special characters. Please revise and try again."),
+        new("ja-JP", "ui.text.createdbycontainsspecialcharactersplease.invalid", "作成者に特殊文字が含まれています。修正してから再試行してください。"),
+        new("zh-CN", "ui.text.createdbycontainsspecialcharactersplease.invalid", "新建人包含特殊字符，请修改后重试。"),
+        new("zh-HK", "ui.text.createdbycontainsspecialcharactersplease.invalid", "新建人包含特殊字元，請修改後重試。"),
+
+        new("en-US", "ui.text.translationsexported2.success", "Translations exported "),
+        new("ja-JP", "ui.text.translationsexported2.success", "翻訳をエクスポートしました "),
+        new("zh-CN", "ui.text.translationsexported2.success", "已导出翻译 "),
+        new("zh-HK", "ui.text.translationsexported2.success", "已匯出翻譯 "),
+
+        new("en-US", "ui.text.translationsrefreshed.label", "Translations refreshed"),
+        new("ja-JP", "ui.text.translationsrefreshed.label", "翻訳を更新しました"),
+        new("zh-CN", "ui.text.translationsrefreshed.label", "翻译已刷新"),
+        new("zh-HK", "ui.text.translationsrefreshed.label", "翻譯已重新整理"),
+
+        new("en-US", "ui.text.culturenameformatisinvalid.invalid", "Culture name format is invalid"),
+        new("ja-JP", "ui.text.culturenameformatisinvalid.invalid", "言語名の形式が正しくありません"),
+        new("zh-CN", "ui.text.culturenameformatisinvalid.invalid", "语言名称格式不正确"),
+        new("zh-HK", "ui.text.culturenameformatisinvalid.invalid", "語言名稱格式不正確"),
+
+        new("en-US", "ui.text.thecallstackwasexhaustedandtheoperationw.message", "The call stack was exhausted and the operation was aborted. Please reduce the amount of data and try again."),
+        new("ja-JP", "ui.text.thecallstackwasexhaustedandtheoperationw.message", "呼び出しスタックが枯渇したため、操作が中止されました。データ量を減らして再度お試しください。"),
+        new("zh-CN", "ui.text.thecallstackwasexhaustedandtheoperationw.message", "调用堆栈耗尽，操作已中止。请减少数据量后重试。"),
+        new("zh-HK", "ui.text.thecallstackwasexhaustedandtheoperationw.message", "調用堆棧耗盡，操作已中止。請減少資料量後重試。"),
 
         new("en-US", "ui.text.thecharactercodelengthcannotexceed.message", "The character code length cannot exceed 20."),
         new("ja-JP", "ui.text.thecharactercodelengthcannotexceed.message", "ロールコードの長さは20文字を超えてはなりません。"),
@@ -6406,15 +6660,11 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.thecurrentuserdoesnothavepermission.message", "目前用戶沒有權限："),
 
 
-        new("en-US", "ui.text.thedatabaseconnectionstringpasswordmustb53c618.error", "The database connection string Password must be Windows DPAPI (CurrentUser) Base64 cipher text. Decryption failed for the current user:"),
-        new("ja-JP", "ui.text.thedatabaseconnectionstringpasswordmustb53c618.error", "データベース接続文字列のパスワードは、Windows DPAPI（CurrentUser）Base64暗号文である必要があります。現在のユーザーの復号化に失敗しました："),
-        new("zh-CN", "ui.text.thedatabaseconnectionstringpasswordmustb53c618.error", "数据库连接串 Password 必须是 Windows DPAPI（CurrentUser）Base64 密文，当前用户解密失败："),
-        new("zh-HK", "ui.text.thedatabaseconnectionstringpasswordmustb53c618.error", "資料庫連線串 Password 必須是 Windows DPAPI（CurrentUser）Base64 密文，目前用戶解密失敗："),
+        new("en-US", "ui.text.thedatabaseconnectionstringcannotbeempty.required", "The database connection string cannot be empty."),
+        new("ja-JP", "ui.text.thedatabaseconnectionstringcannotbeempty.required", "データベース接続文字列は空にできません。"),
+        new("zh-CN", "ui.text.thedatabaseconnectionstringcannotbeempty.required", "数据库连接字符串不能为空。"),
+        new("zh-HK", "ui.text.thedatabaseconnectionstringcannotbeempty.required", "資料庫連線字元串不能為空。"),
 
-        new("en-US", "ui.text.thedetailsexceeditemsandhavebeenomittedtcac0e2.message", "The details exceed 200 items and have been omitted to prevent memory overflow."),
-        new("ja-JP", "ui.text.thedetailsexceeditemsandhavebeenomittedtcac0e2.message", "明細が200項目を超えているため、メモリオーバーフローを防ぐために省略されています"),
-        new("zh-CN", "ui.text.thedetailsexceeditemsandhavebeenomittedtcac0e2.message", "明细超过 200 项，已省略以防内存溢出"),
-        new("zh-HK", "ui.text.thedetailsexceeditemsandhavebeenomittedtcac0e2.message", "明細超過 200 項，已省略以防記憶體溢出"),
 
         new("en-US", "ui.text.thedirectorypathisillegal.message", "The directory path is illegal."),
         new("ja-JP", "ui.text.thedirectorypathisillegal.message", "ディレクトリパスが無効です。"),
@@ -6431,10 +6681,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.theexportpathisinvalid.invalid", "导出路径无效。"),
         new("zh-HK", "ui.text.theexportpathisinvalid.invalid", "匯出路徑無效。"),
 
-        new("en-US", "ui.text.thefileisnotintheselecteddirectorypathgea775da.message", "The file is not in the selected directory: {Path.GetFileName(fileFullPath)}"),
-        new("ja-JP", "ui.text.thefileisnotintheselecteddirectorypathgea775da.message", "ファイルが選択したディレクトリにありません：{Path.GetFileName(fileFullPath)}"),
-        new("zh-CN", "ui.text.thefileisnotintheselecteddirectorypathgea775da.message", "文件不在选定目录内：{Path.GetFileName(fileFullPath)}"),
-        new("zh-HK", "ui.text.thefileisnotintheselecteddirectorypathgea775da.message", "檔案不在選定目錄內：{Path.GetFileName(fileFullPath)}"),
+        new("en-US", "ui.text.thefileisnotintheselecteddirectory.message", "The file is not in the selected directory: {Path.GetFileName(fileFullPath)}"),
+        new("ja-JP", "ui.text.thefileisnotintheselecteddirectory.message", "ファイルが選択したディレクトリにありません：{Path.GetFileName(fileFullPath)}"),
+        new("zh-CN", "ui.text.thefileisnotintheselecteddirectory.message", "文件不在选定目录内：{Path.GetFileName(fileFullPath)}"),
+        new("zh-HK", "ui.text.thefileisnotintheselecteddirectory.message", "檔案不在選定目錄內：{Path.GetFileName(fileFullPath)}"),
 
         new("en-US", "ui.text.theimportfiledoesnotexist.message", "The import file does not exist."),
         new("ja-JP", "ui.text.theimportfiledoesnotexist.message", "インポートファイルが存在しません。"),
@@ -6446,25 +6696,41 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.theimportfilehasnodata.message", "导入文件没有数据。"),
         new("zh-HK", "ui.text.theimportfilehasnodata.message", "匯入檔案沒有資料。"),
 
-        new("en-US", "ui.text.themaintablehasnosubtablesifthevariablen13c82c.message", "Header has lines but the engineering change number is missing from the header table; import/synchronization is blocked."),
-        new("ja-JP", "ui.text.themaintablehasnosubtablesifthevariablen13c82c.message", "メインテーブルにサブテーブルがない場合：メインテーブルに設計変更番号が存在しないため、インポート/同期はできません。"),
-        new("zh-CN", "ui.text.themaintablehasnosubtablesifthevariablen13c82c.message", "主表无子表有：设变号在主表中不存在，禁止导入/同步。"),
-        new("zh-HK", "ui.text.themaintablehasnosubtablesifthevariablen13c82c.message", "主表無子表有：設變號在主表中不存在，禁止匯入/同步。"),
+        new("en-US", "ui.text.headerhaslinesbuttheengineeringchangenum.message", "Header has Lines but the engineering change number is missing from the Header; import/synchronization is blocked."),
+        new("ja-JP", "ui.text.headerhaslinesbuttheengineeringchangenum.message", "ヘッダに明細行がない場合：ヘッダに設計変更番号が存在しないため、インポート/同期はできません。"),
+        new("zh-CN", "ui.text.headerhaslinesbuttheengineeringchangenum.message", "主表无子表有：设变号在主表中不存在，禁止导入/同步。"),
+        new("zh-HK", "ui.text.headerhaslinesbuttheengineeringchangenum.message", "主表無子表有：設變號在主表中不存在，禁止匯入/同步。"),
 
-        new("en-US", "ui.text.themaintablehassubtablesbutnosubtablesthafdbbd.message", "The main table has subtables but no subtables: There are no corresponding subtable rows and import/synchronization is prohibited."),
-        new("ja-JP", "ui.text.themaintablehassubtablesbutnosubtablesthafdbbd.message", "メインテーブルにはサブテーブルがありますが、サブテーブルにはありません：対応するサブテーブルの行がないため、インポート/同期はできません。"),
-        new("zh-CN", "ui.text.themaintablehassubtablesbutnosubtablesthafdbbd.message", "主表有子表无：无对应子表行，禁止导入/同步。"),
-        new("zh-HK", "ui.text.themaintablehassubtablesbutnosubtablesthafdbbd.message", "主表有子表無：無對應子表行，禁止匯入/同步。"),
+        new("en-US", "ui.text.theheaderhaslinesbutnolinestherearenocor.message", "The Header has Lines but no Lines: There are no corresponding Line rows and import/synchronization is prohibited."),
+        new("ja-JP", "ui.text.theheaderhaslinesbutnolinestherearenocor.message", "ヘッダには明細行がありますが、明細行にはありません：対応する明細行の行がないため、インポート/同期はできません。"),
+        new("zh-CN", "ui.text.theheaderhaslinesbutnolinestherearenocor.message", "主表有子表无：无对应子表行，禁止导入/同步。"),
+        new("zh-HK", "ui.text.theheaderhaslinesbutnolinestherearenocor.message", "主表有子表無：無對應子表行，禁止匯入/同步。"),
 
-        new("en-US", "ui.text.themaintablesetvariablenumberresolutionf2a3573.error", "Failed to parse the header engineering change number ({headerReason}); the matching lines cannot be imported or synchronized."),
-        new("ja-JP", "ui.text.themaintablesetvariablenumberresolutionf2a3573.error", "メインテーブルの設計変更番号の解析に失敗しました（{headerReason}）。対応するサブテーブルのインポート/同期は禁止されています。"),
-        new("zh-CN", "ui.text.themaintablesetvariablenumberresolutionf2a3573.error", "主表设变号解析失败（{headerReason}），对应子表禁止导入/同步。"),
-        new("zh-HK", "ui.text.themaintablesetvariablenumberresolutionf2a3573.error", "主表設變號解析失敗（{headerReason}），對應子表禁止匯入/同步。"),
-
-
+        new("en-US", "ui.text.failedtoparsetheheaderengineeringchangen.error", "Failed to parse the Header engineering change number ({headerReason}); the matching Lines cannot be imported or synchronized."),
+        new("ja-JP", "ui.text.failedtoparsetheheaderengineeringchangen.error", "ヘッダの設計変更番号の解析に失敗しました（{headerReason}）。対応する明細行のインポート/同期は禁止されています。"),
+        new("zh-CN", "ui.text.failedtoparsetheheaderengineeringchangen.error", "主表设变号解析失败（{headerReason}），对应子表禁止导入/同步。"),
+        new("zh-HK", "ui.text.failedtoparsetheheaderengineeringchangen.error", "主表設變號解析失敗（{headerReason}），對應子表禁止匯入/同步。"),
 
 
+        new("en-US", "ui.text.themeloaded.success", "Theme loaded"),
+        new("ja-JP", "ui.text.themeloaded.success", "テーマの読み込みが完了しました"),
+        new("zh-CN", "ui.text.themeloaded.success", "主题加载完成"),
+        new("zh-HK", "ui.text.themeloaded.success", "主題載入完成"),
 
+        new("en-US", "ui.text.themedark.message", "Theme: Dark"),
+        new("ja-JP", "ui.text.themedark.message", "テーマ：ダーク"),
+        new("zh-CN", "ui.text.themedark.message", "主题：暗黑"),
+        new("zh-HK", "ui.text.themedark.message", "主題：暗黑"),
+
+        new("en-US", "ui.text.themebright.message", "Theme: bright"),
+        new("ja-JP", "ui.text.themebright.message", "テーマ：明るい"),
+        new("zh-CN", "ui.text.themebright.message", "主题：明亮"),
+        new("zh-HK", "ui.text.themebright.message", "主題：明亮"),
+
+        new("en-US", "ui.text.theme.hint", "Switch between light and dark themes"),
+        new("ja-JP", "ui.text.theme.hint", "ライトテーマとダークテーマを切り替え"),
+        new("zh-CN", "ui.text.theme.hint", "切换明亮或暗黑主题"),
+        new("zh-HK", "ui.text.theme.hint", "切換明亮或暗黑主題"),
         new("en-US", "ui.text.themessagewindowdisplaysfailuretitle.error", "The message window displays failure: {Title}"),
         new("ja-JP", "ui.text.themessagewindowdisplaysfailuretitle.error", "メッセージウィンドウの表示に失敗しました：{Title}"),
         new("zh-CN", "ui.text.themessagewindowdisplaysfailuretitle.error", "消息窗显示失败：{Title}"),
@@ -6475,10 +6741,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.thenumberofimportedheadercolumnsisinsufficient.message", "导入表头列数不足。"),
         new("zh-HK", "ui.text.thenumberofimportedheadercolumnsisinsufficient.message", "匯入表頭列數不足。"),
 
-        new("en-US", "ui.text.thepermissioncodemustbealllowercaseandhaeec61d.message", "The permission code must be all lowercase and have at least three paragraphs, such as ecn:system:list or ecn:import:import."),
-        new("ja-JP", "ui.text.thepermissioncodemustbealllowercaseandhaeec61d.message", "権限コードはすべて小文字で、少なくとも3つのセクションで構成されている必要があります。例：ecn:system:listまたはecn:import:import。"),
-        new("zh-CN", "ui.text.thepermissioncodemustbealllowercaseandhaeec61d.message", "权限编码必须全部小写且最少三段，例如 ecn:system:list 或 ecn:import:import。"),
-        new("zh-HK", "ui.text.thepermissioncodemustbealllowercaseandhaeec61d.message", "權限編碼必須全部小寫且最少三段，例如 ecn:system:list 或 ecn:import:import。"),
+        new("en-US", "ui.text.thepermissioncodemustbealllowercaseandha.message", "The permission code must be all lowercase and have at least three paragraphs, such as Ecn:system:list or Ecn:import:import."),
+        new("ja-JP", "ui.text.thepermissioncodemustbealllowercaseandha.message", "権限コードはすべて小文字で、少なくとも3つのセクションで構成されている必要があります。例：Ecn:system:listまたはEcn:import:import。"),
+        new("zh-CN", "ui.text.thepermissioncodemustbealllowercaseandha.message", "权限编码必须全部小写且最少三段，例如 Ecn:system:list 或 Ecn:import:import。"),
+        new("zh-HK", "ui.text.thepermissioncodemustbealllowercaseandha.message", "權限編碼必須全部小寫且最少三段，例如 Ecn:system:list 或 Ecn:import:import。"),
 
         new("en-US", "ui.text.therearenoexportablerecordsforthecurrentpage.message", "There are no exportable records for the current page."),
         new("ja-JP", "ui.text.therearenoexportablerecordsforthecurrentpage.message", "現在のページにはエクスポート可能なレコードがありません。"),
@@ -6490,31 +6756,27 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.therearenoworksheetsavailableinexcel.message", "Excel 中没有可导入的工作表。"),
         new("zh-HK", "ui.text.therearenoworksheetsavailableinexcel.message", "Excel 中沒有可匯入的工作表。"),
 
-        new("en-US", "ui.text.thestatusbarcopyexceedsmaxwordsthecallerd7012f.message", "The status bar copy exceeds {Max} words (the caller should give short copy directly). Original text: {Status}"),
-        new("ja-JP", "ui.text.thestatusbarcopyexceedsmaxwordsthecallerd7012f.message", "ステータスバーのテキストが{Max}文字を超えています（呼び出し側は短いテキストを直接提供する必要があります）。原文：{Status}"),
-        new("zh-CN", "ui.text.thestatusbarcopyexceedsmaxwordsthecallerd7012f.message", "状态栏文案超过 {Max} 字（调用方应直接给出短文案）。原文：{Status}"),
-        new("zh-HK", "ui.text.thestatusbarcopyexceedsmaxwordsthecallerd7012f.message", "狀態欄文案超過 {Max} 字（調用方應直接給出短文案）。原文：{Status}"),
 
-        new("en-US", "ui.text.thesuperuserrolecannotbedeactivated.message", "The superuser role cannot be deactivated."),
+        new("en-US", "ui.text.thesuperuserrolecannotbedeactivated.message", "The superUser Roles cannot be deactivated."),
         new("ja-JP", "ui.text.thesuperuserrolecannotbedeactivated.message", "スーパーユーザーの役割を非アクティブ化することはできません。"),
         new("zh-CN", "ui.text.thesuperuserrolecannotbedeactivated.message", "超级角色用户不能停用。"),
         new("zh-HK", "ui.text.thesuperuserrolecannotbedeactivated.message", "超級角色用戶不能停用。"),
 
 
-        new("en-US", "ui.text.thetotalsizeofthetwofilesistoolargeeclen3a99df.message", "The total size of the two files is too large ({ecLen + ecSubLen:N0} bytes), the upper limit is {totalMax:N0} bytes."),
-        new("ja-JP", "ui.text.thetotalsizeofthetwofilesistoolargeeclen3a99df.message", "2つのファイルの合計サイズが大きすぎます（{ecLen + ecSubLen:N0}バイト）。上限は{totalMax:N0}バイトです。"),
-        new("zh-CN", "ui.text.thetotalsizeofthetwofilesistoolargeeclen3a99df.message", "两文件合计过大（{ecLen + ecSubLen:N0} 字节），上限 {totalMax:N0} 字节。"),
-        new("zh-HK", "ui.text.thetotalsizeofthetwofilesistoolargeeclen3a99df.message", "兩檔案合計過大（{ecLen + ecSubLen:N0} 位元組），上限 {totalMax:N0} 位元組。"),
+        new("en-US", "ui.text.thesystemusercannotbeidentifiedandcannotlogin.message", "The system user cannot be identified and cannot log in."),
+        new("ja-JP", "ui.text.thesystemusercannotbeidentifiedandcannotlogin.message", "システムユーザーを認識できないため、ログインできません。"),
+        new("zh-CN", "ui.text.thesystemusercannotbeidentifiedandcannotlogin.message", "无法识别系统用户，不能登录。"),
+        new("zh-HK", "ui.text.thesystemusercannotbeidentifiedandcannotlogin.message", "無法識別系統用戶，不能登入。"),
+        new("en-US", "ui.text.thetotalsizeofthetwofilesistoolargebytes.message", "The total size of the two files is too large ({ecLen + ecSubLen:N0} bytes), the upper limit is {totalMax:N0} bytes."),
+        new("ja-JP", "ui.text.thetotalsizeofthetwofilesistoolargebytes.message", "2つのファイルの合計サイズが大きすぎます（{ecLen + ecSubLen:N0}バイト）。上限は{totalMax:N0}バイトです。"),
+        new("zh-CN", "ui.text.thetotalsizeofthetwofilesistoolargebytes.message", "两文件合计过大（{ecLen + ecSubLen:N0} 字节），上限 {totalMax:N0} 字节。"),
+        new("zh-HK", "ui.text.thetotalsizeofthetwofilesistoolargebytes.message", "兩檔案合計過大（{ecLen + ecSubLen:N0} 位元組），上限 {totalMax:N0} 位元組。"),
 
-        new("en-US", "ui.text.thetranslationtablefailedtoloadandthisse9ee246.error", "The translation table failed to load, and this session fell back to the caller's original text."),
-        new("ja-JP", "ui.text.thetranslationtablefailedtoloadandthisse9ee246.error", "変換テーブルのロードに失敗したため、このセッションは呼び出し元の元のテキストに戻りました。"),
-        new("zh-CN", "ui.text.thetranslationtablefailedtoloadandthisse9ee246.error", "翻译表加载失败，本次会话回退调用方原文"),
-        new("zh-HK", "ui.text.thetranslationtablefailedtoloadandthisse9ee246.error", "翻譯表載入失敗，本次會話回退調用方原文"),
 
-        new("en-US", "ui.text.theusershallbeartheconsequencescausedbyi8c1c86.message", "4. The user shall bear the consequences caused by improper use, unauthorized modification or unauthorized deployment."),
-        new("ja-JP", "ui.text.theusershallbeartheconsequencescausedbyi8c1c86.message", "4. ユーザーは、不適切な使用、不正な改造、または不正な展開によって引き起こされる結果を負担するものとします。"),
-        new("zh-CN", "ui.text.theusershallbeartheconsequencescausedbyi8c1c86.message", "4. 因不当使用、擅自改动或越权部署造成的后果，由使用者自行承担。"),
-        new("zh-HK", "ui.text.theusershallbeartheconsequencescausedbyi8c1c86.message", "4. 因不當使用、擅自改動或越權部署造成的後果，由使用者自行承擔。"),
+        new("en-US", "ui.text.n4theusershallbeartheconsequencescausedb.message", "4. The user shall bear the consequences caused by improper use, unauthorized modification or unauthorized deployment."),
+        new("ja-JP", "ui.text.n4theusershallbeartheconsequencescausedb.message", "4. ユーザーは、不適切な使用、不正な改造、または不正な展開によって引き起こされる結果を負担するものとします。"),
+        new("zh-CN", "ui.text.n4theusershallbeartheconsequencescausedb.message", "4. 因不当使用、擅自改动或越权部署造成的后果，由使用者自行承担。"),
+        new("zh-HK", "ui.text.n4theusershallbeartheconsequencescausedb.message", "4. 因不當使用、擅自改動或越權部署造成的後果，由使用者自行承擔。"),
 
         new("en-US", "ui.text.theusertypemustbesuperuserguestuserorenduser.message", "The user type must be Super User, Guest User, or End User."),
         new("ja-JP", "ui.text.theusertypemustbesuperuserguestuserorenduser.message", "ユーザータイプは、スーパーユーザー、ゲストユーザー、またはエンドユーザーである必要があります。"),
@@ -6526,15 +6788,15 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.thisoperationwilladdorupdatebusinessdata.message", "此操作会新增或更新业务数据。"),
         new("zh-HK", "ui.text.thisoperationwilladdorupdatebusinessdata.message", "此操作會新增或更新業務資料。"),
 
-        new("en-US", "ui.text.thisoperationwilloverwritethesetchangedaad4ba8.message", "This operation overwrites the engineering change data for the matching engineering change number."),
-        new("ja-JP", "ui.text.thisoperationwilloverwritethesetchangedaad4ba8.message", "この操作により、対応する設計変更番号の設計変更データが上書きされます。"),
-        new("zh-CN", "ui.text.thisoperationwilloverwritethesetchangedaad4ba8.message", "此操作会覆盖对应设变号的设变数据。"),
-        new("zh-HK", "ui.text.thisoperationwilloverwritethesetchangedaad4ba8.message", "此操作會覆蓋對應設變號的設變資料。"),
+        new("en-US", "ui.text.thisoperationoverwritestheecdataforthema.message", "This operation overwrites the Ec Data for the matching engineering change number."),
+        new("ja-JP", "ui.text.thisoperationoverwritestheecdataforthema.message", "この操作により、対応する設計変更番号の設計変更データが上書きされます。"),
+        new("zh-CN", "ui.text.thisoperationoverwritestheecdataforthema.message", "此操作会覆盖对应设变号的设变数据。"),
+        new("zh-HK", "ui.text.thisoperationoverwritestheecdataforthema.message", "此操作會覆蓋對應設變號的設變資料。"),
 
-        new("en-US", "ui.text.thissoftwareisproprietarysoftwareandthecf7c203.message", "1. This software is proprietary software and the copyright belongs to the developer."),
-        new("ja-JP", "ui.text.thissoftwareisproprietarysoftwareandthecf7c203.message", "1. このソフトウェアは独自のソフトウェアであり、著作権は開発者に属します。"),
-        new("zh-CN", "ui.text.thissoftwareisproprietarysoftwareandthecf7c203.message", "1. 本软件为专有软件，著作权归开发者所有。"),
-        new("zh-HK", "ui.text.thissoftwareisproprietarysoftwareandthecf7c203.message", "1. 本軟件為專有軟件，著作權歸開發者所有。"),
+        new("en-US", "ui.text.n1thissoftwareisproprietarysoftwareandth.message", "1. This software is proprietary software and the copyright belongs to the developer."),
+        new("ja-JP", "ui.text.n1thissoftwareisproprietarysoftwareandth.message", "1. このソフトウェアは独自のソフトウェアであり、著作権は開発者に属します。"),
+        new("zh-CN", "ui.text.n1thissoftwareisproprietarysoftwareandth.message", "1. 本软件为专有软件，著作权归开发者所有。"),
+        new("zh-HK", "ui.text.n1thissoftwareisproprietarysoftwareandth.message", "1. 本軟件為專有軟件，著作權歸開發者所有。"),
 
         new("en-US", "ui.text.tips.label", "Tips"),
         new("ja-JP", "ui.text.tips.label", "ヒント"),
@@ -6586,10 +6848,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.traditionalchinese.message", "繁體中文"),
         new("zh-HK", "ui.text.traditionalchinese.message", "繁體中文"),
 
-        new("en-US", "ui.text.translation.hint", "Localization translation"),
-        new("ja-JP", "ui.text.translation.hint", "ローカライズ翻訳"),
-        new("zh-CN", "ui.text.translation.hint", "本地化翻译"),
-        new("zh-HK", "ui.text.translation.hint", "本地化翻譯"),
+        new("en-US", "ui.text.translation.hint", "Maintain localization translations"),
+        new("ja-JP", "ui.text.translation.hint", "ローカライズ翻訳を保守"),
+        new("zh-CN", "ui.text.translation.hint", "维护本地化翻译"),
+        new("zh-HK", "ui.text.translation.hint", "維護本地化翻譯"),
 
         new("en-US", "ui.text.translation.title", "Localization translation"),
         new("ja-JP", "ui.text.translation.title", "ローカライズ翻訳"),
@@ -6627,6 +6889,10 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.translationrecordsirreversible.fragment", " 條翻譯？刪除後不可恢復。"),
 
 
+        new("en-US", "ui.text.translationsloaded.success", "Translations loaded"),
+        new("ja-JP", "ui.text.translationsloaded.success", "翻訳の読み込みが完了しました"),
+        new("zh-CN", "ui.text.translationsloaded.success", "翻译加载完成"),
+        new("zh-HK", "ui.text.translationsloaded.success", "翻譯載入完成"),
         new("en-US", "ui.text.translationtemplate.message", "Translation template"),
         new("ja-JP", "ui.text.translationtemplate.message", "翻訳テンプレート"),
         new("zh-CN", "ui.text.translationtemplate.message", "翻译模板"),
@@ -6642,20 +6908,20 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.translationvaluecontainsspecialchara.invalid", "翻译值包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.translationvaluecontainsspecialchara.invalid", "翻譯值包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.transpose.hint", "Transpose"),
-        new("ja-JP", "ui.text.transpose.hint", "転置"),
-        new("zh-CN", "ui.text.transpose.hint", "转置"),
-        new("zh-HK", "ui.text.transpose.hint", "轉置"),
+        new("en-US", "ui.text.transpose.hint", "Transpose rows and columns"),
+        new("ja-JP", "ui.text.transpose.hint", "行と列を転置"),
+        new("zh-CN", "ui.text.transpose.hint", "转置当前表格的行列"),
+        new("zh-HK", "ui.text.transpose.hint", "轉置目前表格的行列"),
 
         new("en-US", "ui.text.transvalue.invalid", "Translation value format is invalid."),
         new("ja-JP", "ui.text.transvalue.invalid", "翻訳値の形式が正しくありません。"),
         new("zh-CN", "ui.text.transvalue.invalid", "翻译值格式不正确。"),
         new("zh-HK", "ui.text.transvalue.invalid", "翻譯值格式不正確。"),
 
-        new("en-US", "ui.text.trayexit.hint", "Exit the program"),
-        new("ja-JP", "ui.text.trayexit.hint", "プログラムを終了する"),
-        new("zh-CN", "ui.text.trayexit.hint", "退出程序"),
-        new("zh-HK", "ui.text.trayexit.hint", "結束程式"),
+        new("en-US", "ui.text.trayexit.hint", "Exit the program from the tray icon"),
+        new("ja-JP", "ui.text.trayexit.hint", "トレイアイコンからプログラムを終了"),
+        new("zh-CN", "ui.text.trayexit.hint", "从托盘图标退出程序"),
+        new("zh-HK", "ui.text.trayexit.hint", "從系統匣圖示退出程式"),
 
         new("en-US", "ui.text.trayexit.label", "Exit"),
         new("ja-JP", "ui.text.trayexit.label", "終了"),
@@ -6682,10 +6948,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.txtbackupcompletedsrcsrcdestdest.success", "TXT 备份完成 Src={Src} Dest={Dest}"),
         new("zh-HK", "ui.text.txtbackupcompletedsrcsrcdestdest.success", "TXT 備份完成 Src={Src} Dest={Dest}"),
 
-        new("en-US", "ui.text.txtimport.hint", "Import"),
-        new("ja-JP", "ui.text.txtimport.hint", "取込"),
-        new("zh-CN", "ui.text.txtimport.hint", "TXT 导入"),
-        new("zh-HK", "ui.text.txtimport.hint", "TXT 匯入"),
+        new("en-US", "ui.text.txtimport.hint", "Open TXT import"),
+        new("ja-JP", "ui.text.txtimport.hint", "TXT取込を開く"),
+        new("zh-CN", "ui.text.txtimport.hint", "打开 TXT 导入"),
+        new("zh-HK", "ui.text.txtimport.hint", "開啟 TXT 匯入"),
 
         new("en-US", "ui.text.txtimport.menu", "Import"),
         new("ja-JP", "ui.text.txtimport.menu", "取込"),
@@ -6702,24 +6968,28 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.typelabel.message", "类型：{label}"),
         new("zh-HK", "ui.text.typelabel.message", "類型：{label}"),
 
-        new("en-US", "ui.text.ui20.invalid", "System UI language cannot exceed 20 characters"),
+        new("en-US", "ui.text.ui20.invalid", "System UI culture cannot exceed 20 characters"),
         new("ja-JP", "ui.text.ui20.invalid", "システム UI 言語は20文字を超えることはできません"),
         new("zh-CN", "ui.text.ui20.invalid", "系统 UI 语言长度不能超过20个字符"),
         new("zh-HK", "ui.text.ui20.invalid", "系統 UI 語言長度不能超過20個字元"),
 
-        new("en-US", "ui.text.unabletogenerateuniquefilenamesintheback43f21c.message", "Unable to generate unique file names in the backup directory:"),
-        new("ja-JP", "ui.text.unabletogenerateuniquefilenamesintheback43f21c.message", "バックアップ ディレクトリ内に一意のファイル名を生成できません:"),
-        new("zh-CN", "ui.text.unabletogenerateuniquefilenamesintheback43f21c.message", "备份目录中无法生成不重复的文件名："),
-        new("zh-HK", "ui.text.unabletogenerateuniquefilenamesintheback43f21c.message", "備份目錄中無法生成不重複的檔案名："),
+        new("en-US", "ui.text.unabletogenerateuniquefilenamesintheback.message", "Unable to generate unique file names in the backup directory:"),
+        new("ja-JP", "ui.text.unabletogenerateuniquefilenamesintheback.message", "バックアップ ディレクトリ内に一意のファイル名を生成できません:"),
+        new("zh-CN", "ui.text.unabletogenerateuniquefilenamesintheback.message", "备份目录中无法生成不重复的文件名："),
+        new("zh-HK", "ui.text.unabletogenerateuniquefilenamesintheback.message", "備份目錄中無法生成不重複的檔案名："),
 
 
+        new("en-US", "ui.text.unabletoidentifysystemuserdomainuserisempty.message", "Unable to identify system user (domain\\user is empty)."),
+        new("ja-JP", "ui.text.unabletoidentifysystemuserdomainuserisempty.message", "システムユーザーを認識できません（ドメイン\\ユーザーが空です）。"),
+        new("zh-CN", "ui.text.unabletoidentifysystemuserdomainuserisempty.message", "无法识别系统用户（域\\用户为空）。"),
+        new("zh-HK", "ui.text.unabletoidentifysystemuserdomainuserisempty.message", "無法識別系統用戶（域\\用戶為空）。"),
         new("en-US", "ui.text.unabletoopenhelpinwindow.message", "Unable to open help in window:"),
         new("ja-JP", "ui.text.unabletoopenhelpinwindow.message", "ウィンドウでヘルプを開くことができません："),
         new("zh-CN", "ui.text.unabletoopenhelpinwindow.message", "无法在窗口中打开帮助："),
         new("zh-HK", "ui.text.unabletoopenhelpinwindow.message", "無法在視窗中開啟幫助："),
 
         new("en-US", "ui.text.unassignedusers.message", "Unassigned users"),
-        new("ja-JP", "ui.text.unassignedusers.message", "未割り当てのユーザー"),
+        new("ja-JP", "ui.text.unassignedusers.message", "未割当のユーザー"),
         new("zh-CN", "ui.text.unassignedusers.message", "未分配用户"),
         new("zh-HK", "ui.text.unassignedusers.message", "未分配用戶"),
 
@@ -6743,15 +7013,30 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.updated.message", "更新"),
         new("zh-HK", "ui.text.updated.message", "更新"),
 
+        new("en-US", "ui.text.updatedat.label", "Updated at"),
+        new("ja-JP", "ui.text.updatedat.label", "更新日時"),
+        new("zh-CN", "ui.text.updatedat.label", "更新时间"),
+        new("zh-HK", "ui.text.updatedat.label", "更新時間"),
+
+        new("en-US", "ui.text.updatedby.label", "Updated by"),
+        new("ja-JP", "ui.text.updatedby.label", "更新者"),
+        new("zh-CN", "ui.text.updatedby.label", "更新人"),
+        new("zh-HK", "ui.text.updatedby.label", "更新人"),
+
+        new("en-US", "ui.text.updatedipaddr.label", "Updated IP"),
+        new("ja-JP", "ui.text.updatedipaddr.label", "更新IP"),
+        new("zh-CN", "ui.text.updatedipaddr.label", "更新 IP"),
+        new("zh-HK", "ui.text.updatedipaddr.label", "更新 IP"),
+
         new("en-US", "ui.text.updatedatabasepassword.hint", "Re-encrypt and save the database password with the current Windows user"),
         new("ja-JP", "ui.text.updatedatabasepassword.hint", "現在の Windows ユーザーでデータベースパスワードを再暗号化して保存"),
         new("zh-CN", "ui.text.updatedatabasepassword.hint", "用当前 Windows 用户重新加密并保存数据库密码"),
         new("zh-HK", "ui.text.updatedatabasepassword.hint", "用目前 Windows 用戶重新加密並儲存資料庫密碼"),
 
-        new("en-US", "ui.text.updatedatabasepassword.label", "Update database password"),
-        new("ja-JP", "ui.text.updatedatabasepassword.label", "データベースパスワードを更新"),
-        new("zh-CN", "ui.text.updatedatabasepassword.label", "更新数据库密码"),
-        new("zh-HK", "ui.text.updatedatabasepassword.label", "更新資料庫密碼"),
+        new("en-US", "ui.text.updatedatabasepassword.label", "Update"),
+        new("ja-JP", "ui.text.updatedatabasepassword.label", "更新"),
+        new("zh-CN", "ui.text.updatedatabasepassword.label", "更新"),
+        new("zh-HK", "ui.text.updatedatabasepassword.label", "更新"),
 
         new("en-US", "ui.text.updatedatabasepasswordfailed.error", "Failed to update the database password."),
         new("ja-JP", "ui.text.updatedatabasepasswordfailed.error", "データベースパスワードの更新に失敗しました。"),
@@ -6783,10 +7068,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.updatetime.message", "更新时间"),
         new("zh-HK", "ui.text.updatetime.message", "更新時間"),
 
-        new("en-US", "ui.text.upload.hint", "Upload"),
-        new("ja-JP", "ui.text.upload.hint", "アップロード"),
-        new("zh-CN", "ui.text.upload.hint", "上传"),
-        new("zh-HK", "ui.text.upload.hint", "上傳"),
+        new("en-US", "ui.text.upload.hint", "Choose a file and upload it"),
+        new("ja-JP", "ui.text.upload.hint", "ファイルを選択してアップロード"),
+        new("zh-CN", "ui.text.upload.hint", "选择文件并上传"),
+        new("zh-HK", "ui.text.upload.hint", "選擇檔案並上傳"),
 
         new("en-US", "ui.text.upload.message", "Upload"),
         new("ja-JP", "ui.text.upload.message", "アップロード"),
@@ -6813,10 +7098,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.upperlevelcontainsspecialcharactersp.invalid", "上阶包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.upperlevelcontainsspecialcharactersp.invalid", "上階包含特殊字元，請修改後重試。"),
 
-        new("en-US", "ui.text.user.hint", "System user"),
-        new("ja-JP", "ui.text.user.hint", "システムユーザー"),
-        new("zh-CN", "ui.text.user.hint", "系统用户"),
-        new("zh-HK", "ui.text.user.hint", "系統用戶"),
+        new("en-US", "ui.text.user.hint", "View system users"),
+        new("ja-JP", "ui.text.user.hint", "システムユーザーを表示"),
+        new("zh-CN", "ui.text.user.hint", "查看系统用户"),
+        new("zh-HK", "ui.text.user.hint", "查看系統用戶"),
 
         new("en-US", "ui.text.user.title", "System user"),
         new("ja-JP", "ui.text.user.title", "システムユーザー"),
@@ -6829,6 +7114,25 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.useralreadyexists.message", "用戶已存在："),
 
 
+        new("en-US", "ui.text.usercode.placeholder", "Please enter a user code"),
+        new("ja-JP", "ui.text.usercode.placeholder", "ユーザーコードを入力してください"),
+        new("zh-CN", "ui.text.usercode.placeholder", "请输入用户编码"),
+        new("zh-HK", "ui.text.usercode.placeholder", "請輸入用戶編碼"),
+
+        new("en-US", "ui.text.usercode.label", "User Code"),
+        new("ja-JP", "ui.text.usercode.label", "ユーザーコード"),
+        new("zh-CN", "ui.text.usercode.label", "用户编码"),
+        new("zh-HK", "ui.text.usercode.label", "用戶編碼"),
+
+        new("en-US", "ui.text.usercode.hint", "Enter the user code used to sign in"),
+        new("ja-JP", "ui.text.usercode.hint", "ログインに使うユーザーコードを入力"),
+        new("zh-CN", "ui.text.usercode.hint", "输入用于登录的用户编码"),
+        new("zh-HK", "ui.text.usercode.hint", "輸入用於登入的用戶編碼"),
+
+        new("en-US", "ui.text.usercancelslogin.message", "User cancels login."),
+        new("ja-JP", "ui.text.usercancelslogin.message", "ユーザーがログインをキャンセルしました。"),
+        new("zh-CN", "ui.text.usercancelslogin.message", "用户取消登录。"),
+        new("zh-HK", "ui.text.usercancelslogin.message", "用戶取消登入。"),
         new("en-US", "ui.text.userdeactivated.message", "User deactivated:"),
         new("ja-JP", "ui.text.userdeactivated.message", "ユーザーは無効化されています："),
         new("zh-CN", "ui.text.userdeactivated.message", "用户已停用："),
@@ -6850,6 +7154,10 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.userdoesnotexist2.message", "用戶不存在："),
 
 
+        new("en-US", "ui.text.userinformation.title", "User information"),
+        new("ja-JP", "ui.text.userinformation.title", "ユーザー情報"),
+        new("zh-CN", "ui.text.userinformation.title", "用户信息"),
+        new("zh-HK", "ui.text.userinformation.title", "用戶資訊"),
         new("en-US", "ui.text.userinformationtable.message", "User information table"),
         new("ja-JP", "ui.text.userinformationtable.message", "ユーザー情報表"),
         new("zh-CN", "ui.text.userinformationtable.message", "系统用户表"),
@@ -6870,18 +7178,15 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.usermanualrevisioncontainsspecialcha.invalid", "用户手册订正包含特殊字符，请修改后重试。"),
         new("zh-HK", "ui.text.usermanualrevisioncontainsspecialcha.invalid", "用戶手冊訂正包含特殊字元，請修改後重試。"),
 
-
-
-
         new("en-US", "ui.text.nickname.label", "Nick Name"),
         new("ja-JP", "ui.text.nickname.label", "ニックネーム"),
         new("zh-CN", "ui.text.nickname.label", "昵称"),
         new("zh-HK", "ui.text.nickname.label", "暱稱"),
 
-        new("en-US", "ui.text.nickname.hint", "Nick Name"),
-        new("ja-JP", "ui.text.nickname.hint", "ニックネーム"),
-        new("zh-CN", "ui.text.nickname.hint", "昵称"),
-        new("zh-HK", "ui.text.nickname.hint", "暱稱"),
+        new("en-US", "ui.text.nickname.hint", "Enter the nickname"),
+        new("ja-JP", "ui.text.nickname.hint", "ニックネームを入力"),
+        new("zh-CN", "ui.text.nickname.hint", "输入昵称"),
+        new("zh-HK", "ui.text.nickname.hint", "輸入暱稱"),
 
         new("en-US", "ui.text.nickname.invalid", "Nick name format is invalid."),
         new("ja-JP", "ui.text.nickname.invalid", "ニックネームの形式が正しくありません。"),
@@ -6908,10 +7213,10 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.email.label", "邮件地址"),
         new("zh-HK", "ui.text.email.label", "郵件地址"),
 
-        new("en-US", "ui.text.email.hint", "Email"),
-        new("ja-JP", "ui.text.email.hint", "メールアドレス"),
-        new("zh-CN", "ui.text.email.hint", "邮件地址"),
-        new("zh-HK", "ui.text.email.hint", "郵件地址"),
+        new("en-US", "ui.text.email.hint", "Enter the email address"),
+        new("ja-JP", "ui.text.email.hint", "メールアドレスを入力"),
+        new("zh-CN", "ui.text.email.hint", "输入邮件地址"),
+        new("zh-HK", "ui.text.email.hint", "輸入郵件地址"),
 
         new("en-US", "ui.text.email.invalid", "Email format is invalid."),
         new("ja-JP", "ui.text.email.invalid", "メールアドレスの形式が正しくありません。"),
@@ -6934,6 +7239,10 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.usercode.invalid", "用戶編碼格式不正確。"),
 
 
+        new("en-US", "ui.text.username.invalid", "User name format is invalid."),
+        new("ja-JP", "ui.text.username.invalid", "ユーザー名の形式が正しくありません。"),
+        new("zh-CN", "ui.text.username.invalid", "用户名称格式不正确。"),
+        new("zh-HK", "ui.text.username.invalid", "用戶名稱格式不正確。"),
         new("en-US", "ui.text.username.label", "User Name"),
         new("ja-JP", "ui.text.username.label", "ユーザー名"),
         new("zh-CN", "ui.text.username.label", "用户名称"),
@@ -6974,42 +7283,42 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.userrecordsirreversible.fragment", " 条用户？删除后不可恢复。"),
         new("zh-HK", "ui.text.userrecordsirreversible.fragment", " 條用戶？刪除後不可恢復。"),
 
-        new("en-US", "ui.text.userrole.hint", "User role"),
-        new("ja-JP", "ui.text.userrole.hint", "ユーザーロール"),
-        new("zh-CN", "ui.text.userrole.hint", "用户角色"),
-        new("zh-HK", "ui.text.userrole.hint", "用戶角色"),
+        new("en-US", "ui.text.userrole.hint", "View user-role assignments"),
+        new("ja-JP", "ui.text.userrole.hint", "ユーザーとロールの割当を表示"),
+        new("zh-CN", "ui.text.userrole.hint", "查看用户角色分配"),
+        new("zh-HK", "ui.text.userrole.hint", "查看用戶角色分配"),
 
-        new("en-US", "ui.text.userrole.title", "User role"),
+        new("en-US", "ui.text.userrole.title", "User Roles"),
         new("ja-JP", "ui.text.userrole.title", "ユーザーロール"),
         new("zh-CN", "ui.text.userrole.title", "用户角色"),
         new("zh-HK", "ui.text.userrole.title", "用戶角色"),
 
-        new("en-US", "ui.text.userroledeleted.message", "User role deleted:"),
+        new("en-US", "ui.text.userroledeleted.message", "User Roles deleted:"),
         new("ja-JP", "ui.text.userroledeleted.message", "削除されたユーザーロール："),
         new("zh-CN", "ui.text.userroledeleted.message", "已删除角色用户："),
         new("zh-HK", "ui.text.userroledeleted.message", "已刪除角色用戶："),
 
-        new("en-US", "ui.text.userroledoesnotexist.message", "User role does not exist."),
+        new("en-US", "ui.text.userroledoesnotexist.message", "User Roles does not exist."),
         new("ja-JP", "ui.text.userroledoesnotexist.message", "ユーザーロールが存在しません。"),
         new("zh-CN", "ui.text.userroledoesnotexist.message", "角色用户不存在。"),
         new("zh-HK", "ui.text.userroledoesnotexist.message", "角色用戶不存在。"),
 
-        new("en-US", "ui.text.userrolerecords.fragment", " user role records."),
+        new("en-US", "ui.text.userrolerecords.fragment", " User Roles records."),
         new("ja-JP", "ui.text.userrolerecords.fragment", " 件のユーザーロール。"),
         new("zh-CN", "ui.text.userrolerecords.fragment", " 条角色用户。"),
         new("zh-HK", "ui.text.userrolerecords.fragment", " 條角色用戶。"),
 
-        new("en-US", "ui.text.userrolerecordsirreversible.fragment", " user role records? They cannot be recovered after deletion."),
+        new("en-US", "ui.text.userrolerecordsirreversible.fragment", " User Roles records? They cannot be recovered after deletion."),
         new("ja-JP", "ui.text.userrolerecordsirreversible.fragment", " 件のユーザーロールを削除しますか？削除後は復元できません。"),
         new("zh-CN", "ui.text.userrolerecordsirreversible.fragment", " 条角色用户？删除后不可恢复。"),
         new("zh-HK", "ui.text.userrolerecordsirreversible.fragment", " 條角色用戶？刪除後不可恢復。"),
 
-        new("en-US", "ui.text.userroleselected.message", "User role selected:"),
+        new("en-US", "ui.text.userroleselected.message", "User Roles selected:"),
         new("ja-JP", "ui.text.userroleselected.message", "選択済みのユーザーロール："),
         new("zh-CN", "ui.text.userroleselected.message", "已选用角色用户："),
         new("zh-HK", "ui.text.userroleselected.message", "已選用角色用戶："),
 
-        new("en-US", "ui.text.userroletable.message", "User role table"),
+        new("en-US", "ui.text.userroletable.message", "User Roles table"),
         new("ja-JP", "ui.text.userroletable.message", "ユーザーロールテーブル"),
         new("zh-CN", "ui.text.userroletable.message", "角色用户表"),
         new("zh-HK", "ui.text.userroletable.message", "角色用戶表"),
@@ -7025,13 +7334,25 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.usertypecontainsspecialcharactersple.invalid", "用戶類型包含特殊字元，請修改後重試。"),
 
 
+        new("en-US", "ui.text.userverifiedsigninuser.message", "User verified Sign inUser"),
+        new("ja-JP", "ui.text.userverifiedsigninuser.message", "ユーザー情報の検証が完了しました ログインユーザー"),
+        new("zh-CN", "ui.text.userverifiedsigninuser.message", "用户信息验证完成 登录用户"),
+        new("zh-HK", "ui.text.userverifiedsigninuser.message", "用戶資訊驗證完成 登入用戶"),
 
+        new("en-US", "ui.text.userverified.success", "User verified"),
+        new("ja-JP", "ui.text.userverified.success", "ユーザー情報の検証が完了しました"),
+        new("zh-CN", "ui.text.userverified.success", "用户信息验证完成"),
+        new("zh-HK", "ui.text.userverified.success", "用戶資訊驗證完成"),
         new("en-US", "ui.text.version.message", "Version"),
         new("ja-JP", "ui.text.version.message", "バージョン"),
         new("zh-CN", "ui.text.version.message", "版本"),
         new("zh-HK", "ui.text.version.message", "版本"),
 
 
+        new("en-US", "ui.text.versionversion.message", "Version {Version}"),
+        new("ja-JP", "ui.text.versionversion.message", "バージョン {Version}"),
+        new("zh-CN", "ui.text.versionversion.message", "版本 {Version}"),
+        new("zh-HK", "ui.text.versionversion.message", "版本 {Version}"),
         new("en-US", "ui.text.videomemory.label", "Video memory"),
         new("ja-JP", "ui.text.videomemory.label", "ビデオメモリ"),
         new("zh-CN", "ui.text.videomemory.label", "显存"),
@@ -7047,23 +7368,23 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.viewdocumentation.menu", "文档"),
         new("zh-HK", "ui.text.viewdocumentation.menu", "文件"),
 
-        new("en-US", "ui.text.viewhelpdocumentation.hint", "Docs"),
-        new("ja-JP", "ui.text.viewhelpdocumentation.hint", "ドキュメント"),
-        new("zh-CN", "ui.text.viewhelpdocumentation.hint", "文档"),
-        new("zh-HK", "ui.text.viewhelpdocumentation.hint", "文件"),
+        new("en-US", "ui.text.viewhelpdocumentation.hint", "Open the user manual"),
+        new("ja-JP", "ui.text.viewhelpdocumentation.hint", "ユーザーマニュアルを開く"),
+        new("zh-CN", "ui.text.viewhelpdocumentation.hint", "打开使用文档"),
+        new("zh-HK", "ui.text.viewhelpdocumentation.hint", "開啟使用文件"),
 
-        new("en-US", "ui.text.viewlicense.hint", "License"),
-        new("ja-JP", "ui.text.viewlicense.hint", "ライセンス"),
-        new("zh-CN", "ui.text.viewlicense.hint", "许可"),
-        new("zh-HK", "ui.text.viewlicense.hint", "許可"),
+        new("en-US", "ui.text.viewlicense.hint", "View the software license"),
+        new("ja-JP", "ui.text.viewlicense.hint", "ソフトウェアライセンスを表示"),
+        new("zh-CN", "ui.text.viewlicense.hint", "查看软件许可"),
+        new("zh-HK", "ui.text.viewlicense.hint", "查看軟體許可"),
 
         new("en-US", "ui.text.viewlicense.menu", "License"),
         new("ja-JP", "ui.text.viewlicense.menu", "ライセンス"),
         new("zh-CN", "ui.text.viewlicense.menu", "许可"),
         new("zh-HK", "ui.text.viewlicense.menu", "許可"),
 
-        new("en-US", "ui.text.viewsubdisplaydetails.message", "View sub-display details"),
-        new("ja-JP", "ui.text.viewsubdisplaydetails.message", "サブディスプレイの詳細を表示する"),
+        new("en-US", "ui.text.viewsubdisplaydetails.message", "View Line details"),
+        new("ja-JP", "ui.text.viewsubdisplaydetails.message", "明細行の明細を表示する"),
         new("zh-CN", "ui.text.viewsubdisplaydetails.message", "查看子表明细"),
         new("zh-HK", "ui.text.viewsubdisplaydetails.message", "查看子表明細"),
 
@@ -7073,6 +7394,10 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.volumelabel.label", "卷標"),
 
 
+        new("en-US", "ui.text.welcome.label", "Welcome"),
+        new("ja-JP", "ui.text.welcome.label", "ようこそ"),
+        new("zh-CN", "ui.text.welcome.label", "欢迎"),
+        new("zh-HK", "ui.text.welcome.label", "歡迎"),
         new("en-US", "ui.text.whethertogrant.confirm", "Granted"),
         new("ja-JP", "ui.text.whethertogrant.confirm", "付与済みかどうか"),
         new("zh-CN", "ui.text.whethertogrant.confirm", "是否授予"),
@@ -7089,20 +7414,24 @@ public static class TaktUiCatalog
         new("zh-HK", "ui.text.widthandheightmustbepositive.message", "寬高必須為正。"),
 
 
-        new("en-US", "ui.text.withoutachangenumberimportsynchronizatio206b97.empty", "No engineering change number; line import/synchronization is blocked."),
-        new("ja-JP", "ui.text.withoutachangenumberimportsynchronizatio206b97.empty", "設計変更番号がないため、サブテーブルのインポート/同期はできません。"),
-        new("zh-CN", "ui.text.withoutachangenumberimportsynchronizatio206b97.empty", "没有设变号码，子表禁止导入/同步。"),
-        new("zh-HK", "ui.text.withoutachangenumberimportsynchronizatio206b97.empty", "沒有設變號碼，子表禁止匯入/同步。"),
+        new("en-US", "ui.text.windowscurrentlyloggedinuserdomainuserreadonly.hint", "Windows currently logged in user (domain\\user), read-only"),
+        new("ja-JP", "ui.text.windowscurrentlyloggedinuserdomainuserreadonly.hint", "Windows の現在のログオンユーザー（ドメイン\\ユーザー）、読み取り専用"),
+        new("zh-CN", "ui.text.windowscurrentlyloggedinuserdomainuserreadonly.hint", "Windows 当前登录用户（域\\用户），只读"),
+        new("zh-HK", "ui.text.windowscurrentlyloggedinuserdomainuserreadonly.hint", "Windows 目前登入用戶（域\\用戶），只讀"),
+        new("en-US", "ui.text.noengineeringchangenumberlineimportsynch.empty", "No engineering change number; Line import/synchronization is blocked."),
+        new("ja-JP", "ui.text.noengineeringchangenumberlineimportsynch.empty", "設計変更番号がないため、明細行のインポート/同期はできません。"),
+        new("zh-CN", "ui.text.noengineeringchangenumberlineimportsynch.empty", "没有设变号码，子表禁止导入/同步。"),
+        new("zh-HK", "ui.text.noengineeringchangenumberlineimportsynch.empty", "沒有設變號碼，子表禁止匯入/同步。"),
 
-        new("en-US", "ui.text.withoutachangenumberimportsynchronizatio8e4f85.empty", "No engineering change number; header import/synchronization is blocked."),
-        new("ja-JP", "ui.text.withoutachangenumberimportsynchronizatio8e4f85.empty", "設計変更番号がないため、メインテーブルのインポート/同期はできません。"),
-        new("zh-CN", "ui.text.withoutachangenumberimportsynchronizatio8e4f85.empty", "没有设变号码，主表禁止导入/同步。"),
-        new("zh-HK", "ui.text.withoutachangenumberimportsynchronizatio8e4f85.empty", "沒有設變號碼，主表禁止匯入/同步。"),
+        new("en-US", "ui.text.noengineeringchangenumberheaderimportsyn.empty", "No engineering change number; Header import/synchronization is blocked."),
+        new("ja-JP", "ui.text.noengineeringchangenumberheaderimportsyn.empty", "設計変更番号がないため、ヘッダのインポート/同期はできません。"),
+        new("zh-CN", "ui.text.noengineeringchangenumberheaderimportsyn.empty", "没有设变号码，主表禁止导入/同步。"),
+        new("zh-HK", "ui.text.noengineeringchangenumberheaderimportsyn.empty", "沒有設變號碼，主表禁止匯入/同步。"),
 
-        new("en-US", "ui.text.workingdirectory.hint", "Directory"),
-        new("ja-JP", "ui.text.workingdirectory.hint", "フォルダ"),
-        new("zh-CN", "ui.text.workingdirectory.hint", "工作目录"),
-        new("zh-HK", "ui.text.workingdirectory.hint", "工作目錄"),
+        new("en-US", "ui.text.workingdirectory.hint", "Open import and backup directory settings"),
+        new("ja-JP", "ui.text.workingdirectory.hint", "取込とバックアップディレクトリ設定を開く"),
+        new("zh-CN", "ui.text.workingdirectory.hint", "打开导入与备份目录设置"),
+        new("zh-HK", "ui.text.workingdirectory.hint", "開啟匯入與備份目錄設定"),
 
         new("en-US", "ui.text.workingdirectory.menu", "Directory"),
         new("ja-JP", "ui.text.workingdirectory.menu", "フォルダ"),
@@ -7129,15 +7458,11 @@ public static class TaktUiCatalog
         new("zh-CN", "ui.text.writestatistics.message", "写入统计"),
         new("zh-HK", "ui.text.writestatistics.message", "寫入統計"),
 
-        new("en-US", "ui.text.writingoperationlogfailsafterresourcesarc43103.error", "Writing operation log fails after resources are exhausted"),
-        new("ja-JP", "ui.text.writingoperationlogfailsafterresourcesarc43103.error", "リソースが枯渇した後、操作ログの書き込みに失敗しました"),
-        new("zh-CN", "ui.text.writingoperationlogfailsafterresourcesarc43103.error", "资源耗尽后写操作日志失败"),
-        new("zh-HK", "ui.text.writingoperationlogfailsafterresourcesarc43103.error", "資源耗盡後寫操作日誌失敗"),
 
-        new("en-US", "ui.text.writingtotaktwpfecntxtoperlogfailed.error", "Writing to Takt_Wpf_EcnTxt_OperLog failed"),
-        new("ja-JP", "ui.text.writingtotaktwpfecntxtoperlogfailed.error", "Takt_Wpf_EcnTxt_OperLogへの書き込みに失敗しました"),
-        new("zh-CN", "ui.text.writingtotaktwpfecntxtoperlogfailed.error", "写入 Takt_Wpf_EcnTxt_OperLog 失败"),
-        new("zh-HK", "ui.text.writingtotaktwpfecntxtoperlogfailed.error", "寫入 Takt_Wpf_EcnTxt_OperLog 失敗"),
+        new("en-US", "ui.text.writingtotaktwpfEcntxtoperlogfailed.error", "Writing to Takt_Wpf_EcnTxt_OperLog failed"),
+        new("ja-JP", "ui.text.writingtotaktwpfEcntxtoperlogfailed.error", "Takt_Wpf_EcnTxt_OperLogへの書き込みに失敗しました"),
+        new("zh-CN", "ui.text.writingtotaktwpfEcntxtoperlogfailed.error", "写入 Takt_Wpf_EcnTxt_OperLog 失败"),
+        new("zh-HK", "ui.text.writingtotaktwpfEcntxtoperlogfailed.error", "寫入 Takt_Wpf_EcnTxt_OperLog 失敗"),
 
         new("en-US", "ui.text.xlsx.message", "Only xlsx files can be imported."),
         new("ja-JP", "ui.text.xlsx.message", "xlsx ファイルのみインポートできます。"),
@@ -7175,7 +7500,7 @@ public static class TaktUiCatalog
         var rows = new List<TaktEcnTxtTranslation>();
         var sort = startSort;
         foreach (var item in Texts)
-            rows.Add(Row(item.LanguageCode, item.Key, item.Value, sort++));
+            rows.Add(Row(item.CultureCode, item.Key, item.Value, sort++));
 
         return rows;
     }
@@ -7183,7 +7508,7 @@ public static class TaktUiCatalog
     /// <summary>
     /// 构造一条翻译种子。
     /// </summary>
-    /// <param name="languageCode">
+    /// <param name="cultureCode">
     /// 语言代码。
     /// </param>
     /// <param name="transKey">
@@ -7198,10 +7523,10 @@ public static class TaktUiCatalog
     /// <returns>
     /// 翻译实体行。
     /// </returns>
-    private static TaktEcnTxtTranslation Row(string languageCode, string transKey, string transValue, int sortOrder) =>
+    private static TaktEcnTxtTranslation Row(string cultureCode, string transKey, string transValue, int sortOrder) =>
         new()
         {
-            LanguageCode = languageCode,
+            CultureCode = cultureCode,
             TransKey = transKey,
             TransValue = transValue,
             Module = "Ui",
@@ -7213,7 +7538,7 @@ public static class TaktUiCatalog
 /// <summary>
 /// 一条界面翻译种子。
 /// </summary>
-/// <param name="LanguageCode">
+/// <param name="CultureCode">
 /// 语言代码。
 /// </param>
 /// <param name="Key">
@@ -7222,4 +7547,4 @@ public static class TaktUiCatalog
 /// <param name="Value">
 /// 译文。
 /// </param>
-internal readonly record struct TaktUiText(string LanguageCode, string Key, string Value);
+internal readonly record struct TaktUiText(string CultureCode, string Key, string Value);

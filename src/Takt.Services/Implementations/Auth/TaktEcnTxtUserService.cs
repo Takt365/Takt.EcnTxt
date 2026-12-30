@@ -36,7 +36,7 @@ namespace Takt.Services.Implementations.Auth;
 /// </remarks>
 public sealed class TaktEcnTxtUserService : ITaktEcnTxtUserService
 {
-    private readonly ITaktRepository<TaktEcnTxtUser> _ecnTxtUserRepository;
+    private readonly ITaktRepository<TaktEcnTxtUser> _EcnTxtUserRepository;
     private readonly TaktEcnTxtMenuService _perm;
 
     /// <summary>
@@ -51,7 +51,7 @@ public sealed class TaktEcnTxtUserService : ITaktEcnTxtUserService
     public TaktEcnTxtUserService(ITaktRepository<TaktEcnTxtUser> repository, TaktEcnTxtMenuService perm)
     {
         _perm = perm ?? throw new ArgumentNullException(nameof(perm));
-        _ecnTxtUserRepository = repository ?? throw new ArgumentNullException(nameof(repository));
+        _EcnTxtUserRepository = repository ?? throw new ArgumentNullException(nameof(repository));
     }
 
     /// <summary>
@@ -67,7 +67,7 @@ public sealed class TaktEcnTxtUserService : ITaktEcnTxtUserService
     {
         query ??= new TaktEcnTxtUserQueryDto();
         var predicate = QueryExpression(query);
-        var (data, total) = await _ecnTxtUserRepository.GetPagedAsync(query.PageIndex, query.PageSize, predicate).ConfigureAwait(false);
+        var (data, total) = await _EcnTxtUserRepository.GetPagedAsync(query.PageIndex, query.PageSize, predicate).ConfigureAwait(false);
         var pageIndex = query.PageIndex < 1 ? 1 : query.PageIndex;
         var pageSize = query.PageSize;
         return new TaktPagedResult<TaktEcnTxtUserDto>
@@ -90,7 +90,7 @@ public sealed class TaktEcnTxtUserService : ITaktEcnTxtUserService
     /// </returns>
     public async Task<TaktEcnTxtUserDto?> GetEcnTxtUserByIdAsync(long id)
     {
-        var entity = await _ecnTxtUserRepository.GetByIdAsync(id).ConfigureAwait(false);
+        var entity = await _EcnTxtUserRepository.GetByIdAsync(id).ConfigureAwait(false);
         return entity?.Adapt<TaktEcnTxtUserDto>();
     }
 
@@ -127,7 +127,7 @@ public sealed class TaktEcnTxtUserService : ITaktEcnTxtUserService
             TaktDtoValidator.EnsureValid(dto);
             _perm.SaveUser(dto.Id, dto.UserName, dto.NickName, dto.Email, dto.UserType, dto.Avatar, dto.IsEnabled);
             StoreBaseFields(x => x.Id == dto.Id, dto.ExtField, dto.Remark);
-            return (_ecnTxtUserRepository.GetByIdAsync(dto.Id).GetAwaiter().GetResult())?.Adapt<TaktEcnTxtUserDto>() ?? throw new InvalidOperationException("ui.text.userdoesnotexist.message");
+            return (_EcnTxtUserRepository.GetByIdAsync(dto.Id).GetAwaiter().GetResult())?.Adapt<TaktEcnTxtUserDto>() ?? throw new InvalidOperationException("ui.text.userdoesnotexist.message");
         });
 
     /// <summary>
@@ -170,7 +170,7 @@ public sealed class TaktEcnTxtUserService : ITaktEcnTxtUserService
         => Task.Run(() => TaktExcelHelper.ImportFile<TaktEcnTxtUserImportDto>(fileStream, sheetName, TaktDtoValidator.EnsureValid,
             row =>
             {
-                var existing = _ecnTxtUserRepository.GetAllAsync().ConfigureAwait(false).GetAwaiter().GetResult().FirstOrDefault(x => string.Equals(x.UserCode, row.UserCode?.Trim(), StringComparison.OrdinalIgnoreCase));
+                var existing = _EcnTxtUserRepository.GetAllAsync().ConfigureAwait(false).GetAwaiter().GetResult().FirstOrDefault(x => string.Equals(x.UserCode, row.UserCode?.Trim(), StringComparison.OrdinalIgnoreCase));
                 if (existing is null)
                     _perm.CreateUser(row.UserCode, row.UserName, row.NickName, row.Email, row.UserType, row.Avatar, row.IsEnabled);
                 else
@@ -196,7 +196,7 @@ public sealed class TaktEcnTxtUserService : ITaktEcnTxtUserService
     public async Task<(string fileName, byte[] fileContent)> ExportEcnTxtUserAsync(TaktEcnTxtUserQueryDto? query = null, string? sheetName = null, string? fileName = null)
     {
         var predicate = QueryExpression(query);
-        var list = await _ecnTxtUserRepository.GetListForExportAsync(predicate).ConfigureAwait(false);
+        var list = await _EcnTxtUserRepository.GetListForExportAsync(predicate).ConfigureAwait(false);
         return TaktExcelHelper.BuildExport(list.Adapt<List<TaktEcnTxtUserExportDto>>(), sheetName, fileName);
     }
 
@@ -212,7 +212,7 @@ public sealed class TaktEcnTxtUserService : ITaktEcnTxtUserService
     private TaktEcnTxtUserDto FindByUserCode(string userName)
     {
         var name = (userName ?? string.Empty).Trim();
-        var entity = _ecnTxtUserRepository.GetAllAsync().ConfigureAwait(false).GetAwaiter().GetResult().FirstOrDefault(x => string.Equals(x.UserCode, name, StringComparison.OrdinalIgnoreCase))
+        var entity = _EcnTxtUserRepository.GetAllAsync().ConfigureAwait(false).GetAwaiter().GetResult().FirstOrDefault(x => string.Equals(x.UserCode, name, StringComparison.OrdinalIgnoreCase))
             ?? throw new InvalidOperationException("ui.text.userdoesnotexist2.message" + name);
         return entity.Adapt<TaktEcnTxtUserDto>();
     }
@@ -237,12 +237,12 @@ public sealed class TaktEcnTxtUserService : ITaktEcnTxtUserService
         if (extField is null && remark is null)
             return;
 
-        var entity = _ecnTxtUserRepository.GetListAsync(x => true, true).GetAwaiter().GetResult().FirstOrDefault(match);
+        var entity = _EcnTxtUserRepository.GetListAsync(x => true, true).GetAwaiter().GetResult().FirstOrDefault(match);
         if (entity is null)
             return;
 
         entity.ApplyBaseFields(extField, remark);
-        _ecnTxtUserRepository.UpdateAsync(entity).GetAwaiter().GetResult();
+        _EcnTxtUserRepository.UpdateAsync(entity).GetAwaiter().GetResult();
     }
 
     /// <summary>

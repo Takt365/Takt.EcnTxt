@@ -146,7 +146,7 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
             EnsureCodeFirstColumnDefaults();
             EnsureCurrentMenuColumns();
             MarkSchemaReady("perm");
-            MarkSchemaReady("language");
+            MarkSchemaReady("culture");
             MarkSchemaReady("init");
             Log.Information("初始化表完成");
             return TaktInitDbResult.SkippedHasData;
@@ -160,7 +160,7 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
         EnsureCodeFirstColumnDefaults();
         EnsureCurrentMenuColumns();
         MarkSchemaReady("perm");
-        MarkSchemaReady("language");
+        MarkSchemaReady("culture");
         MarkSchemaReady("init");
         return TaktInitDbResult.Executed;
     }
@@ -188,22 +188,22 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
     /// 补齐语言信息与翻译表。不建 PP_Sap*。
     /// </summary>
     /// <remarks>
-    /// CodeFirst 初始化 Takt_Wpf_EcnTxt_Language 与 Takt_Wpf_EcnTxt_Translation。
+    /// CodeFirst 初始化 Takt_Wpf_EcnTxt_Culture 与 Takt_Wpf_EcnTxt_Translation。
     /// </remarks>
-    public void EnsureLanguageTables()
+    public void EnsureCultureTables()
     {
-        if (IsSchemaReady("language"))
+        if (IsSchemaReady("culture"))
             return;
 
         Log.Information("开始初始化表 Tables={Tables}", string.Join(", ", CodeFirstEntityTypes.Select(type => type.Name)));
         _db.CodeFirst.SetStringDefaultLength(200).InitTables(CodeFirstEntityTypes);
         Log.Information("初始化表完成");
         EnsureCodeFirstColumnDefaults();
-        MarkSchemaReady("language");
+        MarkSchemaReady("culture");
     }
 
     /// <summary>
-    /// 按 SeedData 开关写入缺失的角色、用户、角色用户、菜单、角色菜单、语言与翻译。
+    /// 按 SeedData 开关写入或更新角色、用户、角色用户、菜单、角色菜单、语言与翻译。
     /// </summary>
     /// <param name="enabled">
     /// 是否写入种子；对应 Database:SeedData。
@@ -222,7 +222,7 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
 
         Log.Information("Seed 开始 Enabled={Enabled}", enabled);
         EnsurePermTables();
-        EnsureLanguageTables();
+        EnsureCultureTables();
         EnsureCodeFirstColumnDefaults();
         EnsureCurrentMenuColumns();
         if (!enabled)
@@ -249,6 +249,7 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
             .ToArray();
         if (missing.Length > 0)
             _db.CodeFirst.SetStringDefaultLength(200).InitTables(missing);
+        _db.CodeFirst.SetStringDefaultLength(200).InitTables(typeof(TaktEcnTxtCulture), typeof(TaktEcnTxtTranslation), typeof(TaktEcnTxtOperLog));
         EnsureCurrentMenuColumns();
     }
 
@@ -397,7 +398,7 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
     /// 同一连接串的表结构补齐是否已完成。
     /// </summary>
     /// <param name="kind">
-    /// 补齐类别：perm 或 language。
+    /// 补齐类别：perm 或 culture。
     /// </param>
     /// <returns>
     /// 已完成时为 true。
@@ -412,7 +413,7 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
     /// 记录同一连接串的表结构补齐已完成。
     /// </summary>
     /// <param name="kind">
-    /// 补齐类别：perm 或 language。
+    /// 补齐类别：perm 或 culture。
     /// </param>
     private void MarkSchemaReady(string kind)
     {

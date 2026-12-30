@@ -18,7 +18,7 @@ namespace Takt.Models.Constants;
 /// <remarks>
 /// super 授予全部顶级菜单。
 /// enduser 授予除身份认证及其按钮以外的菜单编码。
-/// guest 授予 DIR_ECNTXT_HELP。
+/// guest 授予 DIR_EcnTXT_HELP。
 /// 授予目录或菜单时，鉴权派生其下目录、菜单与按钮的权限标识。
 /// </remarks>
 public static class TaktRoleGrantSeed
@@ -29,12 +29,12 @@ public static class TaktRoleGrantSeed
     public static readonly string[] Super =
     [
         TaktPermCodes.MenuCodeHome,
-        "DIR_ECNTXT_SETTINGS",
-        "MENU_ECNTXT_IMPORT",
-        "MENU_ECNTXT_QUERY",
+        "DIR_EcnTXT_SETTINGS",
+        "MENU_EcnTXT_IMPORT",
+        "MENU_EcnTXT_QUERY",
         TaktPermCodes.MenuCodeIdentity,
         TaktPermCodes.MenuCodeLocale,
-        "DIR_ECNTXT_LOG",
+        "DIR_EcnTXT_LOG",
         TaktPermCodes.MenuCodeHelp
     ];
 

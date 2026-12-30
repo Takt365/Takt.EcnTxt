@@ -128,7 +128,7 @@ public sealed class TaktEcnFileService : ITaktEcnFileService
             {
                 throw new InvalidOperationException(
                     TaktUiRuntime.Fill(
-                        "ui.text.thetotalsizeofthetwofilesistoolargeeclen3a99df.message",
+                        "ui.text.thetotalsizeofthetwofilesistoolargebytes.message",
                         ("ecLen + ecSubLen:N0", (ecLen + ecSubLen).ToString("N0")),
                         ("totalMax:N0", totalMax.ToString("N0"))));
             }
@@ -205,7 +205,7 @@ public sealed class TaktEcnFileService : ITaktEcnFileService
                    + Path.DirectorySeparatorChar;
         if (!fileFullPath.StartsWith(root, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException(TaktUiRuntime.Fill(
-                "ui.text.thefileisnotintheselecteddirectorypathgea775da.message",
+                "ui.text.thefileisnotintheselecteddirectory.message",
                 ("Path.GetFileName(fileFullPath)", Path.GetFileName(fileFullPath))));
     }
 
@@ -230,7 +230,7 @@ public sealed class TaktEcnFileService : ITaktEcnFileService
         if (length > maxBytes)
         {
             throw new InvalidOperationException(TaktUiRuntime.Fill(
-                "ui.text.filetoolargelengthn0bytesupperlimitmaxbyb703e0.message",
+                "ui.text.filetoolargebytesupperlimitbytes.message",
                 ("length:N0", length.ToString("N0")),
                 ("maxBytes:N0", maxBytes.ToString("N0")),
                 ("Path.GetFileName(path)", Path.GetFileName(path))));
@@ -261,11 +261,11 @@ public sealed class TaktEcnFileService : ITaktEcnFileService
             if (rows.Count >= maxRows)
             {
                 throw new InvalidOperationException(TaktUiRuntime.Fill(
-                    "ui.text.maintableexceedslimitmaxrowsrowsabortedt49d3ec.message",
+                    "ui.text.headerexceedslimitrowsabortedtopreventme.message",
                     ("maxRows", maxRows.ToString())));
             }
 
-            var row = new TaktEcnHeaderPreviewDto { SourceLineNo = lineNo };
+            var row = new TaktEcnHeaderPreviewDto { Id = lineNo, SourceLineNo = lineNo };
 
             Dictionary<string, string>? f = null;
             if (useTab)
@@ -282,7 +282,7 @@ public sealed class TaktEcnFileService : ITaktEcnFileService
                 if (lineBytes.Length < HeaderMinLen)
                 {
                     row.ParseMessage = TaktUiRuntime.Fill(
-                        "ui.text.notenoughmaintablerowbytesactuallinebyte9af038.message",
+                        "ui.text.notenoughheaderrowbytesactualatleastrequ.message",
                         ("lineBytes.Length", lineBytes.Length.ToString()),
                         ("HeaderMinLen", HeaderMinLen.ToString()),
                         ("nameof(TaktSourceEcHeader.SourceRelatedDrawing)", nameof(TaktSourceEcHeader.SourceRelatedDrawing)));
@@ -356,11 +356,11 @@ public sealed class TaktEcnFileService : ITaktEcnFileService
             if (rows.Count >= maxRows)
             {
                 throw new InvalidOperationException(TaktUiRuntime.Fill(
-                    "ui.text.subtableexceedslimitmaxrowsrowsandaborte9f5bc4.message",
+                    "ui.text.lineexceedslimitrowsandabortedtopreventm.message",
                     ("maxRows", maxRows.ToString())));
             }
 
-            var row = new TaktEcnLinePreviewDto { SourceLineNo = lineNo };
+            var row = new TaktEcnLinePreviewDto { Id = lineNo, SourceLineNo = lineNo };
 
             Dictionary<string, string>? f = null;
             if (useTab)
@@ -377,7 +377,7 @@ public sealed class TaktEcnFileService : ITaktEcnFileService
                 if (lineBytes.Length < TaktEcTxtLayout.LineTotalLen)
                 {
                     row.ParseMessage = TaktUiRuntime.Fill(
-                        "ui.text.insufficientbytesforsubtablerowlinebytes55b331.message",
+                        "ui.text.insufficientbytesforlinerowactualrequire.message",
                         ("lineBytes.Length", lineBytes.Length.ToString()),
                         ("TaktEcTxtLayout.LineTotalLen", TaktEcTxtLayout.LineTotalLen.ToString()));
                     rows.Add(row);
@@ -563,7 +563,7 @@ public sealed class TaktEcnFileService : ITaktEcnFileService
         {
             map = new Dictionary<string, string>(StringComparer.Ordinal);
             error = TaktUiRuntime.Fill(
-                "ui.text.tabcolumnnumbermismatchactualpartslength0eee83.message",
+                "ui.text.tabcolumnnumbermismatchactualexpected.message",
                 ("parts.Length", parts.Length.ToString()),
                 ("fields.Length", fields.Length.ToString()));
             return false;

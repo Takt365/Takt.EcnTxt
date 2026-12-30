@@ -60,7 +60,7 @@ public sealed class TaktEcnTxtOperLogService : ITaktEcnTxtOperLogService
     /// </param>
     public TaktEcnTxtOperLogService(ITaktRepository<TaktEcnTxtOperLog> repository, TaktDbOptions dbOptions, ITaktDbContext dbContext, ITaktHostInfoService? hostInfoService = null)
     {
-        _ecnTxtOperLogRepository = repository ?? throw new ArgumentNullException(nameof(repository));
+        _EcnTxtOperLogRepository = repository ?? throw new ArgumentNullException(nameof(repository));
         _dbOptions = dbOptions ?? throw new ArgumentNullException(nameof(dbOptions));
         _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
         _hostInfoService = hostInfoService ?? new TaktHostInfoService();
@@ -130,7 +130,7 @@ public sealed class TaktEcnTxtOperLogService : ITaktEcnTxtOperLogService
             ElapsedMs = elapsedMs,
             MachineName = host.MachineName,
             SystemInfo = host.SystemInfo,
-            OsUiLanguage = host.OsUiLanguage,
+            OsUiCulture = host.OsUiCulture,
             CpuId = host.CpuId,
             CreatedBy = TaktActor.Current,
             CreatedIpAddr = host.LocalIpv4Addresses,
@@ -181,7 +181,7 @@ public sealed class TaktEcnTxtOperLogService : ITaktEcnTxtOperLogService
             Task.Run(() =>
             {
                 db.EnsureOperLogTable();
-                _ecnTxtOperLogRepository.CreateAsync(entity).ConfigureAwait(false).GetAwaiter().GetResult();
+                _EcnTxtOperLogRepository.CreateAsync(entity).ConfigureAwait(false).GetAwaiter().GetResult();
             }).GetAwaiter().GetResult();
         }
         catch (Exception ex)
@@ -193,7 +193,7 @@ public sealed class TaktEcnTxtOperLogService : ITaktEcnTxtOperLogService
     /// <summary>
     /// 通用实体仓储。
     /// </summary>
-    private readonly ITaktRepository<TaktEcnTxtOperLog> _ecnTxtOperLogRepository;
+    private readonly ITaktRepository<TaktEcnTxtOperLog> _EcnTxtOperLogRepository;
 
     /// <summary>
     /// 分页查询。
@@ -208,7 +208,7 @@ public sealed class TaktEcnTxtOperLogService : ITaktEcnTxtOperLogService
     {
         query ??= new TaktEcnTxtOperLogQueryDto();
         var predicate = QueryExpression(query);
-        var (data, total) = await _ecnTxtOperLogRepository.GetPagedAsync(query.PageIndex, query.PageSize, predicate).ConfigureAwait(false);
+        var (data, total) = await _EcnTxtOperLogRepository.GetPagedAsync(query.PageIndex, query.PageSize, predicate).ConfigureAwait(false);
         var pageIndex = query.PageIndex < 1 ? 1 : query.PageIndex;
         var pageSize = query.PageSize;
         return new TaktPagedResult<TaktEcnTxtOperLogDto>
@@ -231,7 +231,7 @@ public sealed class TaktEcnTxtOperLogService : ITaktEcnTxtOperLogService
     /// </returns>
     public async Task<TaktEcnTxtOperLogDto?> GetEcnTxtOperLogByIdAsync(long id)
     {
-        var entity = await _ecnTxtOperLogRepository.GetByIdAsync(id).ConfigureAwait(false);
+        var entity = await _EcnTxtOperLogRepository.GetByIdAsync(id).ConfigureAwait(false);
         return entity?.Adapt<TaktEcnTxtOperLogDto>();
     }
 
@@ -248,7 +248,7 @@ public sealed class TaktEcnTxtOperLogService : ITaktEcnTxtOperLogService
     {
         TaktDtoValidator.EnsureValid(dto);
         var entity = dto.Adapt<TaktEcnTxtOperLog>();
-        entity = await _ecnTxtOperLogRepository.CreateAsync(entity).ConfigureAwait(false);
+        entity = await _EcnTxtOperLogRepository.CreateAsync(entity).ConfigureAwait(false);
         return entity.Adapt<TaktEcnTxtOperLogDto>();
     }
 
@@ -264,14 +264,14 @@ public sealed class TaktEcnTxtOperLogService : ITaktEcnTxtOperLogService
     public async Task<TaktEcnTxtOperLogDto> UpdateEcnTxtOperLogAsync(TaktEcnTxtOperLogUpdateDto dto)
     {
         TaktDtoValidator.EnsureValid(dto);
-        var entity = await _ecnTxtOperLogRepository.GetByIdAsync(dto.Id).ConfigureAwait(false)
-            ?? throw new InvalidOperationException("ui.text.text3cc4645e.message");
+        var entity = await _EcnTxtOperLogRepository.GetByIdAsync(dto.Id).ConfigureAwait(false)
+            ?? throw new InvalidOperationException("ui.text.recorddoesnotexist.message");
         var keptExtField = entity.ExtField;
         var keptRemark = entity.Remark;
         dto.Adapt(entity);
         entity.ExtField ??= keptExtField;
         entity.Remark ??= keptRemark;
-        await _ecnTxtOperLogRepository.UpdateAsync(entity).ConfigureAwait(false);
+        await _EcnTxtOperLogRepository.UpdateAsync(entity).ConfigureAwait(false);
         return entity.Adapt<TaktEcnTxtOperLogDto>();
     }
 
@@ -283,7 +283,7 @@ public sealed class TaktEcnTxtOperLogService : ITaktEcnTxtOperLogService
     /// </param>
     public async Task DeleteEcnTxtOperLogAsync(long id)
     {
-        await _ecnTxtOperLogRepository.DeleteAsync(id).ConfigureAwait(false);
+        await _EcnTxtOperLogRepository.DeleteAsync(id).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -314,7 +314,7 @@ public sealed class TaktEcnTxtOperLogService : ITaktEcnTxtOperLogService
     /// 成功数、失败数与错误说明。
     /// </returns>
     public Task<(int success, int fail, List<string> errors)> ImportEcnTxtOperLogAsync(Stream fileStream, string? sheetName = null)
-        => Task.Run(() => TaktExcelHelper.ImportFile<TaktEcnTxtOperLogImportDto>(fileStream, sheetName, TaktDtoValidator.EnsureValid, row => _ecnTxtOperLogRepository.CreateAsync(row.Adapt<TaktEcnTxtOperLog>()).GetAwaiter().GetResult()));
+        => Task.Run(() => TaktExcelHelper.ImportFile<TaktEcnTxtOperLogImportDto>(fileStream, sheetName, TaktDtoValidator.EnsureValid, row => _EcnTxtOperLogRepository.CreateAsync(row.Adapt<TaktEcnTxtOperLog>()).GetAwaiter().GetResult()));
 
     /// <summary>
     /// 导出 Excel。
@@ -334,7 +334,7 @@ public sealed class TaktEcnTxtOperLogService : ITaktEcnTxtOperLogService
     public async Task<(string fileName, byte[] fileContent)> ExportEcnTxtOperLogAsync(TaktEcnTxtOperLogQueryDto? query = null, string? sheetName = null, string? fileName = null)
     {
         var predicate = QueryExpression(query);
-        var list = await _ecnTxtOperLogRepository.GetListForExportAsync(predicate).ConfigureAwait(false);
+        var list = await _EcnTxtOperLogRepository.GetListForExportAsync(predicate).ConfigureAwait(false);
         return TaktExcelHelper.BuildExport(list.Adapt<List<TaktEcnTxtOperLogExportDto>>(), sheetName, fileName);
     }
     /// <summary>
@@ -365,7 +365,7 @@ public sealed class TaktEcnTxtOperLogService : ITaktEcnTxtOperLogService
                 (x.ErrorMsg != null && x.ErrorMsg.Contains(keyword)) ||
                 (x.MachineName != null && x.MachineName.Contains(keyword)) ||
                 (x.SystemInfo != null && x.SystemInfo.Contains(keyword)) ||
-                (x.OsUiLanguage != null && x.OsUiLanguage.Contains(keyword)) ||
+                (x.OsUiCulture != null && x.OsUiCulture.Contains(keyword)) ||
                 (x.CpuId != null && x.CpuId.Contains(keyword)) ||
                 (x.CreatedBy != null && x.CreatedBy.Contains(keyword)) ||
                 (x.CreatedIpAddr != null && x.CreatedIpAddr.Contains(keyword)) ||
@@ -402,8 +402,8 @@ public sealed class TaktEcnTxtOperLogService : ITaktEcnTxtOperLogService
         if (!string.IsNullOrWhiteSpace(queryDto.SystemInfo))
             exp = exp.And(x => x.SystemInfo != null && x.SystemInfo.Contains(queryDto.SystemInfo.Trim()));
 
-        if (!string.IsNullOrWhiteSpace(queryDto.OsUiLanguage))
-            exp = exp.And(x => x.OsUiLanguage != null && x.OsUiLanguage.Contains(queryDto.OsUiLanguage.Trim()));
+        if (!string.IsNullOrWhiteSpace(queryDto.OsUiCulture))
+            exp = exp.And(x => x.OsUiCulture != null && x.OsUiCulture.Contains(queryDto.OsUiCulture.Trim()));
 
         if (!string.IsNullOrWhiteSpace(queryDto.CpuId))
             exp = exp.And(x => x.CpuId != null && x.CpuId.Contains(queryDto.CpuId.Trim()));
