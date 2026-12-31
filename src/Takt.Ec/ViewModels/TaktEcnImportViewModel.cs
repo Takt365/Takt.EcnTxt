@@ -238,8 +238,8 @@ public partial class TaktEcnImportViewModel : ObservableObject
                 SourceLineNo = 1,
                 SourceEcCode = "EC******01",
                 SourceModel = "ALL",
-                SourceTitle = TaktLocalizer.T("ui.text.samplesettingtitle.message"),
-                SourceStatus = TaktLocalizer.T("ui.text.issue.message"),
+                SourceTitle = "***样例设变标题***",
+                SourceStatus = "发行",
                 SourceIssueDate = new DateTime(2026, 1, 15),
                 SourceTcjOwner = "***",
                 SourcePpCode = "PP***"
@@ -250,8 +250,8 @@ public partial class TaktEcnImportViewModel : ObservableObject
                 SourceLineNo = 2,
                 SourceEcCode = "EC******02",
                 SourceModel = "M***",
-                SourceTitle = TaktLocalizer.T("ui.text.sampledesignchangetitle.message"),
-                SourceStatus = TaktLocalizer.T("ui.text.issue.message"),
+                SourceTitle = "***样例设变标题 2***",
+                SourceStatus = "发行",
                 SourceIssueDate = new DateTime(2026, 2, 20),
                 SourceTcjOwner = "***",
                 SourcePpCode = "PP***"
@@ -262,8 +262,8 @@ public partial class TaktEcnImportViewModel : ObservableObject
                 SourceLineNo = 3,
                 SourceEcCode = "EC******03",
                 SourceModel = "ALL",
-                SourceTitle = TaktLocalizer.T("ui.text.sampledesignchangetitle2.message"),
-                SourceStatus = TaktLocalizer.T("ui.text.draft.message"),
+                SourceTitle = "***样例设变标题 3***",
+                SourceStatus = "草稿",
                 SourceIssueDate = new DateTime(2026, 3, 8),
                 SourceTcjOwner = "***",
                 SourcePpCode = "PP***"
@@ -594,7 +594,7 @@ public partial class TaktEcnImportViewModel : ObservableObject
     {
         if (!_rbac.TryDemand(TaktPermCodes.ActionImportBrowse, out var denyBrowse))
         {
-            await _dialogs.ShowErrorAsync("ui.text.insufficientPerms.message", denyBrowse);
+            await _dialogs.ShowErrorAsync("ui.text.insufficientperms.message", denyBrowse);
             return;
         }
 
@@ -629,7 +629,7 @@ public partial class TaktEcnImportViewModel : ObservableObject
     {
         if (!_rbac.TryDemand(TaktPermCodes.ActionImportReload, out var denyReload))
         {
-            await _dialogs.ShowErrorAsync("ui.text.insufficientPerms.message", denyReload);
+            await _dialogs.ShowErrorAsync("ui.text.insufficientperms.message", denyReload);
             return;
         }
 
@@ -647,7 +647,7 @@ public partial class TaktEcnImportViewModel : ObservableObject
     {
         if (!_rbac.TryDemand(TaktPermCodes.ActionImportPreview, out var denyPreview))
         {
-            await _dialogs.ShowErrorAsync("ui.text.insufficientPerms.message", denyPreview);
+            await _dialogs.ShowErrorAsync("ui.text.insufficientperms.message", denyPreview);
             return;
         }
 
@@ -732,7 +732,7 @@ public partial class TaktEcnImportViewModel : ObservableObject
     {
         if (!_rbac.TryDemand(TaktPermCodes.ActionImportImport, out var denyImport))
         {
-            await _dialogs.ShowErrorAsync("ui.text.insufficientPerms.message", denyImport);
+            await _dialogs.ShowErrorAsync("ui.text.insufficientperms.message", denyImport);
             return;
         }
 
@@ -758,10 +758,10 @@ public partial class TaktEcnImportViewModel : ObservableObject
                     "ui.text.writerange.message",
                     TaktLocalizer.Fill("ui.text.tabletarget.message", ("target", target)),
                     TaktLocalizer.Fill("ui.text.maintablepreviewheaderscountn0row.message", ("_preview.Headers.Count:N0", _preview.Headers.Count.ToString("N0"))),
-                    TaktLocalizer.Fill("ui.text.subtablepreviewlinetotaln0rowswritteninbatches.message", ("_previewLineTotal:N0", _previewLineTotal.ToString("N0")))),
-                "ui.text.thisoperationwilladdorupdatebusinessdata.message"),
+                    TaktLocalizer.Fill("ui.text.subtablepreviewlinetotaln0rowswritteninbatches.message", ("_previewLineTotal:N0", _previewLineTotal.ToString("N0"))))),
             "ui.text.confirmimport.confirm",
-            "ui.text.cancel.label");
+            "ui.text.cancel.label",
+            "ui.text.msgbusinessdataupsert.message");
         if (!confirmed)
         {
             SetStatus("ui.text.importcanceled.message");
@@ -791,11 +791,16 @@ public partial class TaktEcnImportViewModel : ObservableObject
             ReplaceExclusions(result.Exclusions);
             var message = TaktDialogMessage.WriteResult(result, "ui.text.importcompleted.success");
             var backupNote = TryBackupAfterImport();
-            if (!TaktStringHelper.IsNullOrWhiteSpace(backupNote))
+            var backupFailed = backupNote.StartsWith("ui.text.backupfailed.error", StringComparison.Ordinal)
+                || backupNote.StartsWith("ui.text.backupnotperformed.message", StringComparison.Ordinal);
+            if (!backupFailed && !TaktStringHelper.IsNullOrWhiteSpace(backupNote))
                 message = message + Environment.NewLine + Environment.NewLine + backupNote;
             _operLogService.Write("import", nameof(ImportAsync), requestParam, TaktEcnOperLogPayload.BuildResult(result), string.Empty, true, (int)sw.ElapsedMilliseconds, true, initDb);
             SetStatus("ui.text.importsuccessful.success");
-            await _dialogs.ShowInfoAsync("ui.text.importresults.message", message);
+            if (backupFailed)
+                await _dialogs.ShowWarningAsync("ui.text.importresults.message", message, backupNote);
+            else
+                await _dialogs.ShowInfoAsync("ui.text.importresults.message", message);
         }
         catch (Exception ex) when (TaktMemoryGuard.IsResourceExhausted(ex))
         {
@@ -834,13 +839,13 @@ public partial class TaktEcnImportViewModel : ObservableObject
     {
         if (!_rbac.TryDemand(TaktPermCodes.ActionImportDownloadPreview, out var denyDl))
         {
-            await _dialogs.ShowErrorAsync("ui.text.insufficientPerms.message", denyDl);
+            await _dialogs.ShowErrorAsync("ui.text.insufficientperms.message", denyDl);
             return;
         }
 
         await ExportExcelAsync(
             "ui.text.exportpreview.message",
-            TaktDownloadName.Text("ui.text.Ecnpreviewfile.message") + "_" + TaktDateHelper.FormatStampSeparated(DateTime.Now) + ".xlsx",
+            TaktDownloadName.Text("ui.text.ecnpreviewfile.message") + "_" + TaktDateHelper.FormatStampSeparated(DateTime.Now) + ".xlsx",
             path => _exclusionExcelService.ExportPreview(Headers.ToList(), Lines.ToList(), path, TaktDownloadName.Text),
             Headers.Count + Lines.Count,
             _previewLineTotal > Lines.Count
@@ -862,13 +867,13 @@ public partial class TaktEcnImportViewModel : ObservableObject
     {
         if (!_rbac.TryDemand(TaktPermCodes.ActionImportDownloadExclusions, out var denyEx))
         {
-            await _dialogs.ShowErrorAsync("ui.text.insufficientPerms.message", denyEx);
+            await _dialogs.ShowErrorAsync("ui.text.insufficientperms.message", denyEx);
             return;
         }
 
         await ExportExcelAsync(
             "ui.text.exportexclusionlist.message",
-            TaktDownloadName.Text("ui.text.Ecnexclusionfile.message") + "_" + TaktDateHelper.FormatStampSeparated(DateTime.Now) + ".xlsx",
+            TaktDownloadName.Text("ui.text.ecnexclusionfile.message") + "_" + TaktDateHelper.FormatStampSeparated(DateTime.Now) + ".xlsx",
             path => _exclusionExcelService.ExportExclusions(Exclusions.ToList(), path, TaktDownloadName.Text),
             Exclusions.Count,
             "ui.text.exclusionlist.label");
@@ -960,7 +965,7 @@ public partial class TaktEcnImportViewModel : ObservableObject
     {
         if (!_rbac.TryDemand(TaktPermCodes.ActionImportSync, out var denySync))
         {
-            await _dialogs.ShowErrorAsync("ui.text.insufficientPerms.message", denySync);
+            await _dialogs.ShowErrorAsync("ui.text.insufficientperms.message", denySync);
             return;
         }
 
@@ -980,14 +985,13 @@ public partial class TaktEcnImportViewModel : ObservableObject
                     "ui.text.targetlibrary.message",
                     TaktLocalizer.Fill("ui.text.serverconnectionserver.message", ("Connection.Server", Connection.Server)),
                     TaktLocalizer.Fill("ui.text.databaseconnectiondatabase.message", ("Connection.Database", Connection.Database)),
-                    TaktLocalizer.Fill("ui.text.workingmodeworkmode.message", ("workMode", TaktLocalizer.T(workMode))),
-                    "ui.text.descriptionsynchronizationwillnotexecuteinitdb.message"),
+                    TaktLocalizer.Fill("ui.text.workingmodeworkmode.message", ("workMode", TaktLocalizer.T(workMode)))),
                 TaktDialogMessage.Section(
                     "ui.text.writerange.message",
-                    TaktLocalizer.Fill("ui.text.tabletarget.message", ("target", target))),
-                "ui.text.thisoperationoverwritestheecdataforthema.message"),
+                    TaktLocalizer.Fill("ui.text.tabletarget.message", ("target", target)))),
             "ui.text.confirmsynchronization.confirm",
-            "ui.text.cancel.label");
+            "ui.text.cancel.label",
+            "ui.text.msgecndataoverwritten.message\nui.text.msgdbwillnotinitialize.message");
         if (!confirmed)
         {
             SetStatus("ui.text.synccanceled.message");

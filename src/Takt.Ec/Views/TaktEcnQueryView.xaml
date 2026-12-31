@@ -22,7 +22,7 @@
     <tabs:TaktSelectorTab x:Name="tbiSelector1" Header="{loc:TaktDynamicResource Key='ui.text.maintable.title'}" Hint="{loc:TaktDynamicResource Key='ui.text.maintable.hint'}">
       <tables:TaktDataTable
           Padding="8"
-          QueryLabel="{loc:TaktDynamicResource Key='ui.text.Ecnno.label'}"
+          QueryLabel="{loc:TaktDynamicResource Key='ui.text.ecnno.label'}"
           Keyword="{Binding SourceEcCode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
           QueryCommand="{Binding SearchCommand}"
           ResetCommand="{Binding ResetSearchCommand}"
@@ -40,17 +40,17 @@
           </Button>
         </tables:TaktDataTable.ToolbarContent>
         <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='ui.text.primarykeyid.label'}" Binding="{Binding Id}" Width="*" MinWidth="80" />
-        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='entity.field.takt_wpf_Ecntxt_echeader.sourceeccode'}" Binding="{Binding SourceEcCode}" Width="*" MinWidth="100" />
-        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='entity.field.takt_wpf_Ecntxt_echeader.sourcemodel'}" Binding="{Binding SourceModel}" Width="*" MinWidth="100" />
-        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='entity.field.takt_wpf_Ecntxt_echeader.sourcetitle'}" Binding="{Binding SourceTitle}" Width="2*" MinWidth="160" />
-        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='entity.field.takt_wpf_Ecntxt_echeader.sourcestatus'}" Binding="{Binding SourceStatus}" Width="*" MinWidth="80" />
-        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='entity.field.takt_wpf_Ecntxt_echeader.sourceissuedate'}" Binding="{Binding SourceIssueDate}" Width="*" MinWidth="140" />
+        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='entity.field.takt_wpf_ecntxt_echeader.sourceeccode'}" Binding="{Binding SourceEcCode}" Width="*" MinWidth="100" />
+        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='entity.field.takt_wpf_ecntxt_echeader.sourcemodel'}" Binding="{Binding SourceModel}" Width="*" MinWidth="100" />
+        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='entity.field.takt_wpf_ecntxt_echeader.sourcetitle'}" Binding="{Binding SourceTitle}" Width="2*" MinWidth="160" />
+        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='entity.field.takt_wpf_ecntxt_echeader.sourcestatus'}" Binding="{Binding SourceStatus}" Width="*" MinWidth="80" />
+        <grid:DataGridTextColumn Header="{loc:TaktDynamicResource Key='entity.field.takt_wpf_ecntxt_echeader.sourceissuedate'}" Binding="{Binding SourceIssueDate}" Width="*" MinWidth="140" />
       </tables:TaktDataTable>
     </tabs:TaktSelectorTab>
     <tabs:TaktSelectorTab x:Name="tbiLines" Header="{loc:TaktDynamicResource Key='ui.text.subtable.title'}" Hint="{loc:TaktDynamicResource Key='ui.text.subtable.hint'}">
       <tables:TaktDataTable
           Padding="8"
-          QueryLabel="{loc:TaktDynamicResource Key='ui.text.Ecnno.label'}"
+          QueryLabel="{loc:TaktDynamicResource Key='ui.text.ecnno.label'}"
           Keyword="{Binding SourceEcCode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
           QueryCommand="{Binding SearchCommand}"
           ResetCommand="{Binding ResetSearchCommand}"

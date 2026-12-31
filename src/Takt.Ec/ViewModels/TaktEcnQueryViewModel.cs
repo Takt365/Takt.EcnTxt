@@ -119,7 +119,7 @@ public partial class TaktEcnQueryViewModel : ObservableObject
     {
         if (_rbac.TryDemand(TaktPermCodes.ActionQueryLines, out var deny))
             return true;
-        SetStatus("ui.text.insufficientPerms.message", deny);
+        SetStatus("ui.text.insufficientperms.message", deny);
         return false;
     }
 
@@ -139,7 +139,7 @@ public partial class TaktEcnQueryViewModel : ObservableObject
             return;
         if (!_rbac.TryDemand(TaktPermCodes.ActionQueryLines, out var denyLines))
         {
-            SetStatus("ui.text.insufficientPerms.message", denyLines);
+            SetStatus("ui.text.insufficientperms.message", denyLines);
             return;
         }
 
@@ -198,7 +198,7 @@ public partial class TaktEcnQueryViewModel : ObservableObject
     {
         if (!_rbac.TryDemand(TaktPermCodes.ActionQuerySearch, out var denySearch))
         {
-            await _dialogs.ShowErrorAsync("ui.text.insufficientPerms.message", denySearch);
+            await _dialogs.ShowErrorAsync("ui.text.insufficientperms.message", denySearch);
             return;
         }
 
@@ -272,7 +272,7 @@ public partial class TaktEcnQueryViewModel : ObservableObject
     {
         if (!_rbac.TryDemand(TaktPermCodes.ActionQueryReset, out var denyReset))
         {
-            await _dialogs.ShowErrorAsync("ui.text.insufficientPerms.message", denyReset);
+            await _dialogs.ShowErrorAsync("ui.text.insufficientperms.message", denyReset);
             return;
         }
 
@@ -288,7 +288,7 @@ public partial class TaktEcnQueryViewModel : ObservableObject
     {
         if (!_rbac.TryDemand(TaktPermCodes.ActionQueryReload, out var denyReload))
         {
-            await _dialogs.ShowErrorAsync("ui.text.insufficientPerms.message", denyReload);
+            await _dialogs.ShowErrorAsync("ui.text.insufficientperms.message", denyReload);
             return;
         }
 

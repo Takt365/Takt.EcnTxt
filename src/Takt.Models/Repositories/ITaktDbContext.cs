@@ -39,16 +39,6 @@ public interface ITaktDbContext
     TaktInitDbResult InitDb(bool enabled = true);
 
     /// <summary>
-    /// 补齐权限表。
-    /// </summary>
-    void EnsurePermTables();
-
-    /// <summary>
-    /// 补齐多语言表。
-    /// </summary>
-    void EnsureCultureTables();
-
-    /// <summary>
     /// 按 SeedData 开关写入或更新种子行。
     /// </summary>
     /// <param name="enabled">
@@ -69,13 +59,5 @@ public interface ITaktDbContext
     /// 连接可用时为 true。
     /// </returns>
     bool TestConnection();
-
-    /// <summary>
-    /// 仅补齐操作日志表。
-    /// </summary>
-    /// <remarks>
-    /// 不对 PP_Sap* 同步实体执行 InitTables。
-    /// </remarks>
-    void EnsureOperLogTable();
 
 }

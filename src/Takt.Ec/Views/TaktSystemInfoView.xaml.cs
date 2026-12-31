@@ -182,8 +182,16 @@ public sealed partial class TaktSystemInfoView : UserControl
     /// <param name="e">
     /// 尺寸变更。
     /// </param>
+    /// <remarks>
+    /// 仅宽度变化时重配列宽。高度变化来自横向滚动条显隐时不得再次适配，避免 DataGrid 测量循环卡住界面。
+    /// </remarks>
     private void OnDeviceGridSizeChanged(object sender, SizeChangedEventArgs e)
-        => FitDeviceGrids();
+    {
+        if (Math.Abs(e.NewSize.Width - e.PreviousSize.Width) < 0.5)
+            return;
+
+        FitDeviceGrids();
+    }
 
     /// <summary>
     /// 设备行加载后裁切单元格溢出文本。

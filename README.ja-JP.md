@@ -6,7 +6,7 @@
   <img src="src/Takt.Ec/Assets/takt-txt.png" alt="Ecデータ" width="96" />
 </p>
 
-<p align="center"><strong>タクトを算出 · バランスを調整 · 生産ラインを安定化</strong></p>
+<p align="center"><strong>タクト · バランス · 安定稼働</strong></p>
 
 固定長の `ec.txt` と `ec-sub.txt`（SAP 4110 / UTF-8）を読み込み、業務テーブルへ取り込み、必要に応じて設変データベースへ同期します。
 

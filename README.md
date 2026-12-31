@@ -6,7 +6,7 @@
   <img src="src/Takt.Ec/Assets/takt-txt.png" alt="Ec Data" width="96" />
 </p>
 
-<p align="center"><strong>Calculate takt · Balance the line · Stabilize production</strong></p>
+<p align="center"><strong>Takt · Balance · Stability</strong></p>
 
 Read fixed-length `ec.txt` and `ec-sub.txt` (SAP 4110 / UTF-8), import them into the business tables, and optionally sync to the design change database.
 

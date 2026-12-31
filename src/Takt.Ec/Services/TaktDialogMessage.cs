@@ -238,9 +238,6 @@ public static class TaktDialogMessage
     /// <param name="modeName">
     /// 工作模式。
     /// </param>
-    /// <param name="extra">
-    /// 附加说明；可空。
-    /// </param>
     /// <returns>
     /// 排版后正文。
     /// </returns>
@@ -248,8 +245,7 @@ public static class TaktDialogMessage
         string title,
         string server,
         string database,
-        string modeName,
-        string? extra = null)
+        string modeName)
     {
         var lines = new List<string?>
         {
@@ -257,9 +253,6 @@ public static class TaktDialogMessage
             TaktLocalizer.Fill("ui.text.databasedatabase.message", ("database", database)),
             TaktLocalizer.Fill("ui.text.workingmodemodename.message", ("modeName", TaktLocalizer.T(modeName)))
         };
-        if (!TaktStringHelper.IsNullOrWhiteSpace(extra))
-            lines.Add(extra.Trim());
-
         return JoinSections(title.Trim(), Section("ui.text.connectioninformation.message", lines.ToArray()));
     }
 }

@@ -116,8 +116,9 @@ public partial class TaktApp : Application
         {
             Serilog.Log.Information("启动密码已按当前 Windows 用户重新加密，等待重新打开程序");
             await TaktStartupDialogHelper.ShowInfoAsync(
-                "ui.text.passwordinput.title",
-                "ui.text.reopenafterlocalpasswords.message");
+                "ui.text.dialoginfo.title",
+                "ui.text.dialogpasswordsverified.success",
+                "ui.text.dialogreopenprogram.message");
             ExitApp();
             return;
         }
@@ -279,6 +280,7 @@ public partial class TaktApp : Application
             var seed = _services.GetRequiredService<ITaktSeedService>();
             seed.Apply(string.Empty);
             Serilog.Log.Information("数据库初始化完成 ElapsedMs={ElapsedMs}", watch.ElapsedMilliseconds);
+            _services.GetRequiredService<Takt.Services.Interfaces.Auth.ITaktLogMaintenanceService>().Start();
             return true;
         }
         catch (Exception ex)

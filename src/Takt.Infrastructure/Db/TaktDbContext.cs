@@ -144,9 +144,6 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
             Log.Information("开始初始化表：已有业务数据，补齐缺失表");
             EnsureMissingAuthTables();
             EnsureCodeFirstColumnDefaults();
-            EnsureCurrentMenuColumns();
-            MarkSchemaReady("perm");
-            MarkSchemaReady("culture");
             MarkSchemaReady("init");
             Log.Information("初始化表完成");
             return TaktInitDbResult.SkippedHasData;
@@ -158,48 +155,8 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
             .InitTables(CodeFirstEntityTypes);
         Log.Information("初始化表完成");
         EnsureCodeFirstColumnDefaults();
-        EnsureCurrentMenuColumns();
-        MarkSchemaReady("perm");
-        MarkSchemaReady("culture");
         MarkSchemaReady("init");
         return TaktInitDbResult.Executed;
-    }
-
-    /// <summary>
-    /// 补齐菜单信息、用户、角色、角色用户与角色菜单表。不建 PP_Sap*。
-    /// </summary>
-    /// <remarks>
-    /// CodeFirst 初始化 Takt_Wpf_EcnTxt_Menu、Takt_Wpf_EcnTxt_User、Takt_Wpf_EcnTxt_Role、Takt_Wpf_EcnTxt_UserRole、Takt_Wpf_EcnTxt_RoleMenu 与 Takt_Wpf_EcnTxt_OperLog。
-    /// </remarks>
-    public void EnsurePermTables()
-    {
-        if (IsSchemaReady("perm"))
-            return;
-
-        Log.Information("开始初始化表 Tables={Tables}", string.Join(", ", CodeFirstEntityTypes.Select(type => type.Name)));
-        _db.CodeFirst.SetStringDefaultLength(200).InitTables(CodeFirstEntityTypes);
-        Log.Information("初始化表完成");
-        EnsureCodeFirstColumnDefaults();
-        EnsureCurrentMenuColumns();
-        MarkSchemaReady("perm");
-    }
-
-    /// <summary>
-    /// 补齐语言信息与翻译表。不建 PP_Sap*。
-    /// </summary>
-    /// <remarks>
-    /// CodeFirst 初始化 Takt_Wpf_EcnTxt_Culture 与 Takt_Wpf_EcnTxt_Translation。
-    /// </remarks>
-    public void EnsureCultureTables()
-    {
-        if (IsSchemaReady("culture"))
-            return;
-
-        Log.Information("开始初始化表 Tables={Tables}", string.Join(", ", CodeFirstEntityTypes.Select(type => type.Name)));
-        _db.CodeFirst.SetStringDefaultLength(200).InitTables(CodeFirstEntityTypes);
-        Log.Information("初始化表完成");
-        EnsureCodeFirstColumnDefaults();
-        MarkSchemaReady("culture");
     }
 
     /// <summary>
@@ -213,7 +170,7 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
     /// </param>
     /// <remarks>
     /// 与 <see cref="InitDb"/> 平级。
-    /// 先补齐权限表与语言表，enabled 为 false 时不写种子行。
+    /// 只写入或更新种子行，不建表。enabled 为 false 时不写种子行。
     /// </remarks>
     public void Seed(bool enabled, string userName)
     {
@@ -221,10 +178,6 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
             return;
 
         Log.Information("Seed 开始 Enabled={Enabled}", enabled);
-        EnsurePermTables();
-        EnsureCultureTables();
-        EnsureCodeFirstColumnDefaults();
-        EnsureCurrentMenuColumns();
         if (!enabled)
         {
             Log.Information("Seed 已关闭，跳过种子写入");
@@ -250,7 +203,6 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
         if (missing.Length > 0)
             _db.CodeFirst.SetStringDefaultLength(200).InitTables(missing);
         _db.CodeFirst.SetStringDefaultLength(200).InitTables(typeof(TaktEcnTxtCulture), typeof(TaktEcnTxtTranslation), typeof(TaktEcnTxtOperLog));
-        EnsureCurrentMenuColumns();
     }
 
     /// <summary>
@@ -333,35 +285,6 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
     }
 
     /// <summary>
-    /// 菜单表只保留当前 ParentId 列。
-    /// </summary>
-    /// <remarks>
-    /// 表名：Takt_Wpf_EcnTxt_Menu。
-    /// 跳过 InitTables 后若缺少 ParentId，按当前列补齐，默认值为 1。
-    /// 存在 ParentCode 列时删除该列。
-    /// </remarks>
-    private void EnsureCurrentMenuColumns()
-    {
-        const string table = "Takt_Wpf_EcnTxt_Menu";
-        if (!_db.DbMaintenance.IsAnyTable(table, false))
-            return;
-        if (!_db.DbMaintenance.IsAnyColumn(table, "ParentId", false))
-        {
-            _db.DbMaintenance.AddColumn(table, new DbColumnInfo
-            {
-                DbColumnName = "ParentId",
-                DataType = "bigint",
-                IsNullable = false,
-                DefaultValue = "1",
-                ColumnDescription = "父菜单 Id"
-            });
-        }
-
-        if (_db.DbMaintenance.IsAnyColumn(table, "ParentCode", false))
-            _db.DbMaintenance.DropColumn(table, "ParentCode");
-    }
-
-    /// <summary>
     /// 按实体 DefaultValue 补齐 CodeFirst 表的 SQL DEFAULT 约束。
     /// </summary>
     /// <remarks>
@@ -382,23 +305,10 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
     }
 
     /// <summary>
-    /// 仅补齐操作日志表。
-    /// </summary>
-    /// <remarks>
-    /// 不对 PP_Sap* 同步实体执行 InitTables。
-    /// </remarks>
-    public void EnsureOperLogTable()
-    {
-        Log.Information("开始初始化表 Tables={Tables}", string.Join(", ", CodeFirstEntityTypes.Select(type => type.Name)));
-        Client.CodeFirst.InitTables(CodeFirstEntityTypes);
-        Log.Information("初始化表完成");
-    }
-
-    /// <summary>
     /// 同一连接串的表结构补齐是否已完成。
     /// </summary>
     /// <param name="kind">
-    /// 补齐类别：perm 或 culture。
+    /// 补齐类别：init 或 seed。
     /// </param>
     /// <returns>
     /// 已完成时为 true。
@@ -413,7 +323,7 @@ public sealed class TaktDbContext : ITaktDbContext, IDisposable
     /// 记录同一连接串的表结构补齐已完成。
     /// </summary>
     /// <param name="kind">
-    /// 补齐类别：perm 或 culture。
+    /// 补齐类别：init 或 seed。
     /// </param>
     private void MarkSchemaReady(string kind)
     {

@@ -46,7 +46,7 @@ public static class TaktMenuSeed
         Row("BTN_EcnTXT_IMPORT_DOWNLOADPREVIEW", "下载", TaktMenuTypes.Button, "MENU_EcnTXT_IMPORT", 2, TaktPermCodes.ActionImportDownloadPreview, 25, "ui.text.download.label", null, 1),
         Row("BTN_EcnTXT_IMPORT_DOWNLOADEXCLUSIONS", "排除清单", TaktMenuTypes.Button, "MENU_EcnTXT_IMPORT", 2, TaktPermCodes.ActionImportDownloadExclusions, 26, "ui.text.exclusionlist.label", null, 1),
         Row("BTN_EcnTXT_IMPORT_RELOAD", "刷新", TaktMenuTypes.Button, "MENU_EcnTXT_IMPORT", 2, TaktPermCodes.ActionImportReload, 27, "ui.text.refresh.label", null, 1),
-        Row("MENU_EcnTXT_QUERY", "设变查询", TaktMenuTypes.Menu, null, 1, TaktPermCodes.MenuQuery, 30, "ui.text.Ecnquery.menu", "Query", 0),
+        Row("MENU_EcnTXT_QUERY", "设变查询", TaktMenuTypes.Menu, null, 1, TaktPermCodes.MenuQuery, 30, "ui.text.ecnquery.menu", "Query", 0),
         Row("BTN_EcnTXT_QUERY_SEARCH", "查询", TaktMenuTypes.Button, "MENU_EcnTXT_QUERY", 2, TaktPermCodes.ActionQuerySearch, 31, "ui.text.query2.label", null, 1),
         Row("BTN_EcnTXT_QUERY_RESET", "重置", TaktMenuTypes.Button, "MENU_EcnTXT_QUERY", 2, TaktPermCodes.ActionQueryReset, 32, "ui.text.reset.label", null, 1),
         Row("BTN_EcnTXT_QUERY_RELOAD", "刷新", TaktMenuTypes.Button, "MENU_EcnTXT_QUERY", 2, TaktPermCodes.ActionQueryReload, 33, "ui.text.refresh.label", null, 1),
@@ -89,7 +89,7 @@ public static class TaktMenuSeed
         Row("BTN_EcnTXT_IDENTITY_USERROLE_IMPORT", "导入", TaktMenuTypes.Button, "MENU_EcnTXT_IDENTITY_USERROLE", 3, TaktPermCodes.ActionUserRoleImport, 75, "ui.text.import.label", null, 1),
         Row("BTN_EcnTXT_IDENTITY_USERROLE_EXPORT", "导出", TaktMenuTypes.Button, "MENU_EcnTXT_IDENTITY_USERROLE", 3, TaktPermCodes.ActionUserRoleExport, 76, "ui.text.export.label", null, 1),
         Row("BTN_EcnTXT_IDENTITY_USERROLE_ASSIGN", "分配", TaktMenuTypes.Button, "MENU_EcnTXT_IDENTITY_USERROLE", 3, TaktPermCodes.ActionUserRoleAssign, 77, "ui.text.allocate.label", null, 1),
-        Row("MENU_EcnTXT_IDENTITY_ROLEMENU", "角色菜单", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeIdentity, 2, TaktPermCodes.MenuRoleMenu, 78, "ui.text.rolePerms.title", "RoleMenu", 0),
+        Row("MENU_EcnTXT_IDENTITY_ROLEMENU", "角色菜单", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeIdentity, 2, TaktPermCodes.MenuRoleMenu, 78, "ui.text.roleperms.title", "RoleMenu", 0),
         Row("BTN_EcnTXT_IDENTITY_ROLEMENU_QUERY", "查询", TaktMenuTypes.Button, "MENU_EcnTXT_IDENTITY_ROLEMENU", 3, TaktPermCodes.ActionRoleMenuQuery, 79, "ui.text.query2.label", null, 1),
         Row("BTN_EcnTXT_IDENTITY_ROLEMENU_RESET", "重置", TaktMenuTypes.Button, "MENU_EcnTXT_IDENTITY_ROLEMENU", 3, TaktPermCodes.ActionRoleMenuReset, 80, "ui.text.reset.label", null, 1),
         Row("BTN_EcnTXT_IDENTITY_ROLEMENU_RELOAD", "刷新", TaktMenuTypes.Button, "MENU_EcnTXT_IDENTITY_ROLEMENU", 3, TaktPermCodes.ActionRoleMenuReload, 81, "ui.text.refresh.label", null, 1),
@@ -119,22 +119,30 @@ public static class TaktMenuSeed
         Row("BTN_EcnTXT_TRANSLATION_IMPORT", "导入", TaktMenuTypes.Button, "MENU_EcnTXT_TRANSLATION", 3, TaktPermCodes.ActionTranslationImport, 107, "ui.text.import.label", null, 1),
         Row("BTN_EcnTXT_TRANSLATION_EXPORT", "导出", TaktMenuTypes.Button, "MENU_EcnTXT_TRANSLATION", 3, TaktPermCodes.ActionTranslationExport, 108, "ui.text.export.label", null, 1),
         Row("DIR_EcnTXT_LOG", "系统日志", TaktMenuTypes.Directory, null, 1, TaktPermCodes.MenuLog, 110, "ui.text.systemlog.menu", "Log", 0),
-        Row("MENU_EcnTXT_LOG_OPER", "操作日志", TaktMenuTypes.Menu, "DIR_EcnTXT_LOG", 2, TaktPermCodes.MenuLogOper, 111, "ui.text.operationlog.title", "OperLog", 0),
-        Row("BTN_EcnTXT_LOG_OPER_QUERY", "查询", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_OPER", 3, TaktPermCodes.ActionLogOperQuery, 112, "ui.text.query2.label", null, 1),
-        Row("BTN_EcnTXT_LOG_OPER_RESET", "重置", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_OPER", 3, TaktPermCodes.ActionLogOperReset, 113, "ui.text.reset.label", null, 1),
-        Row("BTN_EcnTXT_LOG_OPER_RELOAD", "刷新", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_OPER", 3, TaktPermCodes.ActionLogOperReload, 114, "ui.text.refresh.label", null, 1),
-        Row("BTN_EcnTXT_LOG_OPER_EXPORT", "导出", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_OPER", 3, TaktPermCodes.ActionLogOperExport, 115, "ui.text.export.label", null, 1),
-        Row("MENU_EcnTXT_LOG_RUN", "运行日志", TaktMenuTypes.Menu, "DIR_EcnTXT_LOG", 2, TaktPermCodes.MenuLogRun, 116, "ui.text.runtimelog.title", "RuntimeLog", 0),
-        Row("BTN_EcnTXT_LOG_RUN_QUERY", "查询", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_RUN", 3, TaktPermCodes.ActionLogRunQuery, 117, "ui.text.query2.label", null, 1),
-        Row("BTN_EcnTXT_LOG_RUN_RESET", "重置", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_RUN", 3, TaktPermCodes.ActionLogRunReset, 118, "ui.text.reset.label", null, 1),
-        Row("BTN_EcnTXT_LOG_RUN_RELOAD", "刷新", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_RUN", 3, TaktPermCodes.ActionLogRunReload, 119, "ui.text.refresh.label", null, 1),
-        Row("BTN_EcnTXT_LOG_RUN_EXPORT", "导出", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_RUN", 3, TaktPermCodes.ActionLogRunExport, 120, "ui.text.export.label", null, 1),
-        Row(TaktPermCodes.MenuCodeHelp, "系统帮助", TaktMenuTypes.Directory, null, 1, TaktPermCodes.MenuHelp, 130, "ui.text.help.menu", "Help", 0),
+        Row("MENU_EcnTXT_LOG_LOGIN", "登录日志", TaktMenuTypes.Menu, "DIR_EcnTXT_LOG", 2, TaktPermCodes.MenuLogLogin, 111, "ui.text.loginlog.title", "LoginLog", 0),
+        Row("BTN_EcnTXT_LOG_LOGIN_QUERY", "查询", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_LOGIN", 3, TaktPermCodes.ActionLogLoginQuery, 112, "ui.text.query2.label", null, 1),
+        Row("BTN_EcnTXT_LOG_LOGIN_RESET", "重置", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_LOGIN", 3, TaktPermCodes.ActionLogLoginReset, 113, "ui.text.reset.label", null, 1),
+        Row("BTN_EcnTXT_LOG_LOGIN_RELOAD", "刷新", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_LOGIN", 3, TaktPermCodes.ActionLogLoginReload, 114, "ui.text.refresh.label", null, 1),
+        Row("BTN_EcnTXT_LOG_LOGIN_EXPORT", "导出", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_LOGIN", 3, TaktPermCodes.ActionLogLoginExport, 115, "ui.text.export.label", null, 1),
+        Row("BTN_EcnTXT_LOG_LOGIN_DELETE", "删除", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_LOGIN", 3, TaktPermCodes.ActionLogLoginDelete, 116, "ui.text.delete.label", null, 1),
+        Row("MENU_EcnTXT_LOG_OPER", "操作日志", TaktMenuTypes.Menu, "DIR_EcnTXT_LOG", 2, TaktPermCodes.MenuLogOper, 116, "ui.text.operlog.title", "OperLog", 0),
+        Row("BTN_EcnTXT_LOG_OPER_QUERY", "查询", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_OPER", 3, TaktPermCodes.ActionLogOperQuery, 117, "ui.text.query2.label", null, 1),
+        Row("BTN_EcnTXT_LOG_OPER_RESET", "重置", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_OPER", 3, TaktPermCodes.ActionLogOperReset, 118, "ui.text.reset.label", null, 1),
+        Row("BTN_EcnTXT_LOG_OPER_RELOAD", "刷新", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_OPER", 3, TaktPermCodes.ActionLogOperReload, 119, "ui.text.refresh.label", null, 1),
+        Row("BTN_EcnTXT_LOG_OPER_EXPORT", "导出", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_OPER", 3, TaktPermCodes.ActionLogOperExport, 120, "ui.text.export.label", null, 1),
+        Row("BTN_EcnTXT_LOG_OPER_DELETE", "删除", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_OPER", 3, TaktPermCodes.ActionLogOperDelete, 121, "ui.text.delete.label", null, 1),
+        Row("MENU_EcnTXT_LOG_RUN", "执行日志", TaktMenuTypes.Menu, "DIR_EcnTXT_LOG", 2, TaktPermCodes.MenuLogRun, 121, "ui.text.runlog.title", "RunLog", 0),
+        Row("BTN_EcnTXT_LOG_RUN_QUERY", "查询", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_RUN", 3, TaktPermCodes.ActionLogRunQuery, 122, "ui.text.query2.label", null, 1),
+        Row("BTN_EcnTXT_LOG_RUN_RESET", "重置", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_RUN", 3, TaktPermCodes.ActionLogRunReset, 123, "ui.text.reset.label", null, 1),
+        Row("BTN_EcnTXT_LOG_RUN_RELOAD", "刷新", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_RUN", 3, TaktPermCodes.ActionLogRunReload, 124, "ui.text.refresh.label", null, 1),
+        Row("BTN_EcnTXT_LOG_RUN_EXPORT", "导出", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_RUN", 3, TaktPermCodes.ActionLogRunExport, 125, "ui.text.export.label", null, 1),
+        Row("BTN_EcnTXT_LOG_RUN_DELETE", "删除", TaktMenuTypes.Button, "MENU_EcnTXT_LOG_RUN", 3, TaktPermCodes.ActionLogRunDelete, 126, "ui.text.delete.label", null, 1),
+        Row(TaktPermCodes.MenuCodeHelp, "系统帮助", TaktMenuTypes.Directory, null, 1, TaktPermCodes.MenuHelp, 135, "ui.text.help.menu", "Help", 0),
         Row("MENU_EcnTXT_HELP_DOC", "文档", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuHelpDoc, 131, "ui.text.viewdocumentation.menu", "HelpView", 0),
         Row("MENU_EcnTXT_HELP_LICENSE", "许可", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuHelpLicense, 132, "ui.text.viewlicense.menu", "HelpLicense", 0),
-        Row("MENU_EcnTXT_HELP_ABOUT", "关于设变数据", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuHelpAbout, 133, "ui.text.Ecntxthelpabout.menu", "HelpAbout", 0),
+        Row("MENU_EcnTXT_HELP_ABOUT", "关于设变数据", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuHelpAbout, 133, "ui.text.ecntxthelpabout.menu", "HelpAbout", 0),
         Row("MENU_EcnTXT_SYSTEM", "系统信息", TaktMenuTypes.Menu, TaktPermCodes.MenuCodeHelp, 2, TaktPermCodes.MenuSystem, 134, "ui.text.systeminformation.menu", "System", 0),
-        Row("BTN_EcnTXT_SYSTEM_RELOAD", "刷新", TaktMenuTypes.Button, "MENU_EcnTXT_SYSTEM", 3, TaktPermCodes.ActionSystemReload, 135, "ui.text.refresh.label", null, 1)
+        Row("BTN_EcnTXT_SYSTEM_RELOAD", "刷新", TaktMenuTypes.Button, "MENU_EcnTXT_SYSTEM", 3, TaktPermCodes.ActionSystemReload, 140, "ui.text.refresh.label", null, 1)
     ];
 
     /// <summary>
@@ -224,14 +232,8 @@ public static class TaktMenuSeed
         if (item.MenuLevel <= 1)
             return TaktPermCodes.RootParentId;
 
-        var path = item.MenuPath ?? string.Empty;
-        var slash = path.LastIndexOf('/');
-        if (slash <= 0)
-            return TaktPermCodes.RootParentId;
-
-        var parentCode = path[..slash];
-        return idByCode.TryGetValue(parentCode, out var parentId) && parentId > 0
-            ? parentId
-            : TaktPermCodes.RootParentId;
+        var path = item.MenuPath!;
+        var parentCode = path[..path.LastIndexOf('/')];
+        return idByCode[parentCode];
     }
 }

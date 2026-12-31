@@ -150,7 +150,7 @@ public partial class TaktDbConnectionViewModel : ObservableObject
         var sw = Stopwatch.StartNew();
         if (!_rbac.TryDemand(TaktPermCodes.ActionSystemTest, out var denyTest))
         {
-            await _dialogs.ShowErrorAsync("ui.text.insufficientPerms.message", denyTest);
+            await _dialogs.ShowErrorAsync("ui.text.insufficientperms.message", denyTest);
             return;
         }
 
@@ -174,8 +174,7 @@ public partial class TaktDbConnectionViewModel : ObservableObject
                 "ui.text.connectionsuccessful.success",
                 Server,
                 Database,
-                modeName,
-                "ui.text.onlyconnectivityistestedinitdbisnotexecuted.message");
+                modeName);
             _operLogService.Write(
                 "connect",
                 nameof(TestConnectionAsync),
@@ -187,7 +186,7 @@ public partial class TaktDbConnectionViewModel : ObservableObject
                 true,
                 InitDb);
             _appStatus.Set("ui.text.connectionsuccessful.success", body);
-            await _dialogs.ShowInfoAsync("ui.text.connectionresults.message", body);
+            await _dialogs.ShowInfoAsync("ui.text.connectionresults.message", body, "ui.text.msgconnectivitytestedonly.message\nui.text.msgdbnotinitialized.message");
         }
         catch (Exception ex)
         {

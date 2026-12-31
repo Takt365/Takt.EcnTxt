@@ -32,9 +32,9 @@ public sealed class TaktSourceEcLineCreateValidator : AbstractValidator<TaktSour
             .MaximumLength(500).WithMessage("ui.text.n5002.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.remarkcontainsspecialcharacterspleaserev.invalid");
         RuleFor(x => x.SourceEcCode)
-            .NotEmpty().WithMessage("ui.text.Ecnnumbercannotbeempty.required")
+            .NotEmpty().WithMessage("ui.text.ecnnumbercannotbeempty.required")
             .MaximumLength(6).WithMessage("ui.text.n6.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.Ecnnumbercontainsspecialcharacterspl.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.ecnnumbercontainsspecialcharacterspl.invalid");
         RuleFor(x => x.SourceRootMaterialCode)
             .NotEmpty().WithMessage("ui.text.finishedgoodscannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n208.invalid")
@@ -104,9 +104,9 @@ public sealed class TaktSourceEcLineUpdateValidator : AbstractValidator<TaktSour
             .MaximumLength(500).WithMessage("ui.text.n5002.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.remarkcontainsspecialcharacterspleaserev.invalid");
         RuleFor(x => x.SourceEcCode)
-            .NotEmpty().WithMessage("ui.text.Ecnnumbercannotbeempty.required")
+            .NotEmpty().WithMessage("ui.text.ecnnumbercannotbeempty.required")
             .MaximumLength(6).WithMessage("ui.text.n6.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.Ecnnumbercontainsspecialcharacterspl.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.ecnnumbercontainsspecialcharacterspl.invalid");
         RuleFor(x => x.SourceRootMaterialCode)
             .NotEmpty().WithMessage("ui.text.finishedgoodscannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n208.invalid")
@@ -178,9 +178,9 @@ public sealed class TaktSourceEcLineImportValidator : AbstractValidator<TaktSour
             .MaximumLength(500).WithMessage("ui.text.n5002.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.remarkcontainsspecialcharacterspleaserev.invalid");
         RuleFor(x => x.SourceEcCode)
-            .NotEmpty().WithMessage("ui.text.Ecnnumbercannotbeempty.required")
+            .NotEmpty().WithMessage("ui.text.ecnnumbercannotbeempty.required")
             .MaximumLength(6).WithMessage("ui.text.n6.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.Ecnnumbercontainsspecialcharacterspl.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.ecnnumbercontainsspecialcharacterspl.invalid");
         RuleFor(x => x.SourceRootMaterialCode)
             .NotEmpty().WithMessage("ui.text.finishedgoodscannotbeempty.required")
             .MaximumLength(20).WithMessage("ui.text.n208.invalid")

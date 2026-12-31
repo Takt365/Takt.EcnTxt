@@ -108,7 +108,7 @@ public sealed class TaktEcnTxtUserService : ITaktEcnTxtUserService
         {
             TaktDtoValidator.EnsureValid(dto);
             _perm.CreateUser(dto.UserCode, dto.UserName, dto.NickName, dto.Email, dto.UserType, dto.Avatar, dto.IsEnabled);
-            StoreBaseFields(x => string.Equals(x.UserCode, (dto.UserCode ?? string.Empty).Trim(), StringComparison.OrdinalIgnoreCase), dto.ExtField, dto.Remark);
+            StoreFormFields(x => string.Equals(x.UserCode, (dto.UserCode ?? string.Empty).Trim(), StringComparison.OrdinalIgnoreCase), dto);
             return FindByUserCode(dto.UserCode);
         });
 
@@ -126,7 +126,7 @@ public sealed class TaktEcnTxtUserService : ITaktEcnTxtUserService
         {
             TaktDtoValidator.EnsureValid(dto);
             _perm.SaveUser(dto.Id, dto.UserName, dto.NickName, dto.Email, dto.UserType, dto.Avatar, dto.IsEnabled);
-            StoreBaseFields(x => x.Id == dto.Id, dto.ExtField, dto.Remark);
+            StoreFormFields(x => x.Id == dto.Id, dto);
             return (_EcnTxtUserRepository.GetByIdAsync(dto.Id).GetAwaiter().GetResult())?.Adapt<TaktEcnTxtUserDto>() ?? throw new InvalidOperationException("ui.text.userdoesnotexist.message");
         });
 
@@ -215,6 +215,30 @@ public sealed class TaktEcnTxtUserService : ITaktEcnTxtUserService
         var entity = _EcnTxtUserRepository.GetAllAsync().ConfigureAwait(false).GetAwaiter().GetResult().FirstOrDefault(x => string.Equals(x.UserCode, name, StringComparison.OrdinalIgnoreCase))
             ?? throw new InvalidOperationException("ui.text.userdoesnotexist2.message" + name);
         return entity.Adapt<TaktEcnTxtUserDto>();
+    }
+
+    /// <summary>
+    /// 写入新增、编辑窗体补充的字段。
+    /// </summary>
+    /// <param name="match">
+    /// 定位已保存行的条件。
+    /// </param>
+    /// <param name="dto">
+    /// 窗体提交的内容。
+    /// </param>
+    /// <remarks>
+    /// 排序号大于 0 时采用录入值，否则保留自动编号。
+    /// </remarks>
+    private void StoreFormFields(Func<TaktEcnTxtUser, bool> match, TaktEcnTxtUserCreateDto dto)
+    {
+        var entity = _EcnTxtUserRepository.GetListAsync(x => true, true).GetAwaiter().GetResult().FirstOrDefault(match);
+        if (entity is null)
+            return;
+
+        if (dto.SortOrder > 0)
+            entity.SortOrder = dto.SortOrder;
+        entity.ApplyBaseFields(dto.ExtField, dto.Remark);
+        _EcnTxtUserRepository.UpdateAsync(entity).GetAwaiter().GetResult();
     }
 
     /// <summary>

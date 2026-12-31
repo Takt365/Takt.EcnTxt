@@ -94,7 +94,7 @@
         <NavigationViewItem UseSystemFocusVisuals="False" x:Name="nviImport" Content="{loc:TaktDynamicResource Key='ui.text.txtimport.menu'}" Tag="Import" ToolTipService.ToolTip="{loc:TaktDynamicResource Key='ui.text.txtimport.hint'}">
           <NavigationViewItem.Icon><FontIcon Glyph="&#xE8B5;" FontSize="16" /></NavigationViewItem.Icon>
         </NavigationViewItem>
-        <NavigationViewItem UseSystemFocusVisuals="False" x:Name="nviQuery" Content="{loc:TaktDynamicResource Key='ui.text.Ecnquery.menu'}" Tag="Query" ToolTipService.ToolTip="{loc:TaktDynamicResource Key='ui.text.Ecnquery.hint'}">
+        <NavigationViewItem UseSystemFocusVisuals="False" x:Name="nviQuery" Content="{loc:TaktDynamicResource Key='ui.text.ecnquery.menu'}" Tag="Query" ToolTipService.ToolTip="{loc:TaktDynamicResource Key='ui.text.ecnquery.hint'}">
           <NavigationViewItem.Icon><FontIcon Glyph="&#xE721;" FontSize="16" /></NavigationViewItem.Icon>
         </NavigationViewItem>
         <NavigationViewItem UseSystemFocusVisuals="False" x:Name="nviPerm" Content="{loc:TaktDynamicResource Key='ui.text.permissionmanagement.menu'}" Tag="Perm" ToolTipService.ToolTip="{loc:TaktDynamicResource Key='ui.text.permissionmanagement.hint'}">

@@ -40,7 +40,6 @@ public sealed class TaktEcnImportService : ITaktEcnImportService
     private readonly ITaktHostInfoService _hostInfoService;
     private readonly TaktImportOptions _importOptions;
     private readonly TaktDbOptions _dbOptions;
-    private readonly ITaktDbContext _dbContext;
     private readonly ITaktRepository<TaktSourceEcHeader> _headerRepository;
     private readonly ITaktRepository<TaktSourceEcLine> _lineRepository;
 
@@ -56,9 +55,6 @@ public sealed class TaktEcnImportService : ITaktEcnImportService
     /// <param name="dbOptions">
     /// 数据库配置，含 Database:DbType。
     /// </param>
-    /// <param name="dbContext">
-    /// 全局唯一数据上下文。
-    /// </param>
     /// <param name="headerRepository">
     /// 设变主表仓储。
     /// </param>
@@ -69,14 +65,12 @@ public sealed class TaktEcnImportService : ITaktEcnImportService
         ITaktHostInfoService hostInfoService,
         TaktImportOptions importOptions,
         TaktDbOptions dbOptions,
-        ITaktDbContext dbContext,
         ITaktRepository<TaktSourceEcHeader> headerRepository,
         ITaktRepository<TaktSourceEcLine> lineRepository)
     {
         _hostInfoService = hostInfoService;
         _importOptions = importOptions ?? throw new ArgumentNullException(nameof(importOptions));
         _dbOptions = dbOptions ?? throw new ArgumentNullException(nameof(dbOptions));
-        _dbContext = dbContext ?? throw new ArgumentNullException(nameof(dbContext));
         _headerRepository = headerRepository ?? throw new ArgumentNullException(nameof(headerRepository));
         _lineRepository = lineRepository ?? throw new ArgumentNullException(nameof(lineRepository));
     }
@@ -111,8 +105,6 @@ public sealed class TaktEcnImportService : ITaktEcnImportService
         TaktResourceGuard.EnsureFreeMemoryForRows(
             analysis.ValidHeaders.Count + Math.Min(analysis.ValidLineCount, batchSize),
             bytesPerRow: 1024);
-
-        _dbContext.InitDb(scope.InitDb);
 
         var result = new TaktEcnImportResultDto
         {

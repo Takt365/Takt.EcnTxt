@@ -149,12 +149,20 @@ public static class TaktPermCodes
     public const string MenuLog = "dir:Ecn:log:list";
 
     /// <summary>
+    /// 登录日志菜单。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：menu:Ecn:loglogin:list。
+    /// </remarks>
+    public const string MenuLogLogin = "menu:Ecn:loglogin:list";
+
+    /// <summary>
     /// 操作日志。
     /// </summary>
     public const string MenuLogOper = "menu:Ecn:logoper:list";
 
     /// <summary>
-    /// 运行日志。
+    /// 执行日志。
     /// </summary>
     public const string MenuLogRun = "menu:Ecn:logrun:list";
 
@@ -581,6 +589,46 @@ public static class TaktPermCodes
     public const string ActionTranslationExport = "btn:Ecn:translation:export";
 
     /// <summary>
+    /// 查询登录日志。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：btn:Ecn:loglogin:query。
+    /// </remarks>
+    public const string ActionLogLoginQuery = "btn:Ecn:loglogin:query";
+
+    /// <summary>
+    /// 重置登录日志。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：btn:Ecn:loglogin:reset。
+    /// </remarks>
+    public const string ActionLogLoginReset = "btn:Ecn:loglogin:reset";
+
+    /// <summary>
+    /// 刷新登录日志。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：btn:Ecn:loglogin:reload。
+    /// </remarks>
+    public const string ActionLogLoginReload = "btn:Ecn:loglogin:reload";
+
+    /// <summary>
+    /// 导出登录日志。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：btn:Ecn:loglogin:export。
+    /// </remarks>
+    public const string ActionLogLoginExport = "btn:Ecn:loglogin:export";
+
+    /// <summary>
+    /// 删除登录日志。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：btn:Ecn:loglogin:delete。
+    /// </remarks>
+    public const string ActionLogLoginDelete = "btn:Ecn:loglogin:delete";
+
+    /// <summary>
     /// 操作日志查询。
     /// </summary>
     public const string ActionLogOperQuery = "btn:Ecn:logoper:query";
@@ -601,24 +649,40 @@ public static class TaktPermCodes
     public const string ActionLogOperExport = "btn:Ecn:logoper:export";
 
     /// <summary>
-    /// 运行日志查询。
+    /// 删除操作日志。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：btn:Ecn:logoper:delete。
+    /// </remarks>
+    public const string ActionLogOperDelete = "btn:Ecn:logoper:delete";
+
+    /// <summary>
+    /// 执行日志查询。
     /// </summary>
     public const string ActionLogRunQuery = "btn:Ecn:logrun:query";
 
     /// <summary>
-    /// 运行日志重置。
+    /// 执行日志重置。
     /// </summary>
     public const string ActionLogRunReset = "btn:Ecn:logrun:reset";
 
     /// <summary>
-    /// 运行日志刷新。
+    /// 执行日志刷新。
     /// </summary>
     public const string ActionLogRunReload = "btn:Ecn:logrun:reload";
 
     /// <summary>
-    /// 运行日志导出。
+    /// 执行日志导出。
     /// </summary>
     public const string ActionLogRunExport = "btn:Ecn:logrun:export";
+
+    /// <summary>
+    /// 删除执行日志。
+    /// </summary>
+    /// <remarks>
+    /// 权限码：btn:Ecn:logrun:delete。
+    /// </remarks>
+    public const string ActionLogRunDelete = "btn:Ecn:logrun:delete";
 
     /// <summary>
     /// 设变查询重置。
@@ -672,8 +736,9 @@ public static class TaktPermCodes
         "Culture" or "Locale" => MenuLocale,
         "Translation" => MenuTranslation,
         "Log" => MenuLog,
+        "LoginLog" => MenuLogLogin,
         "OperLog" => MenuLogOper,
-        "RuntimeLog" => MenuLogRun,
+        "RunLog" => MenuLogRun,
         "Help" => MenuHelp,
         "HelpView" => MenuHelpDoc,
         "HelpLicense" => MenuHelpLicense,

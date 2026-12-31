@@ -32,9 +32,9 @@ public sealed class TaktSourceEcHeaderCreateValidator : AbstractValidator<TaktSo
             .MaximumLength(500).WithMessage("ui.text.n5002.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.remarkcontainsspecialcharacterspleaserev.invalid");
         RuleFor(x => x.SourceEcCode)
-            .NotEmpty().WithMessage("ui.text.Ecnnumbercannotbeempty.required")
+            .NotEmpty().WithMessage("ui.text.ecnnumbercannotbeempty.required")
             .MaximumLength(6).WithMessage("ui.text.n6.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.Ecnnumbercontainsspecialcharacterspl.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.ecnnumbercontainsspecialcharacterspl.invalid");
         RuleFor(x => x.SourceModel)
             .MaximumLength(10).WithMessage("ui.text.n10.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.modelcontainsspecialcharactersplease.invalid");
@@ -52,7 +52,7 @@ public sealed class TaktSourceEcHeaderCreateValidator : AbstractValidator<TaktSo
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.tcjdependencycontainsspecialcharacte.invalid");
         RuleFor(x => x.SourceEcMeeting)
             .MaximumLength(20).WithMessage("ui.text.n207.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.Ecnmeetingcontainsspecialcharactersp.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.ecnmeetingcontainsspecialcharactersp.invalid");
         RuleFor(x => x.SourcePpCode)
             .MaximumLength(10).WithMessage("ui.text.pp10.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.ppnumbercontainsspecialcharactersple.invalid");
@@ -129,9 +129,9 @@ public sealed class TaktSourceEcHeaderUpdateValidator : AbstractValidator<TaktSo
             .MaximumLength(500).WithMessage("ui.text.n5002.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.remarkcontainsspecialcharacterspleaserev.invalid");
         RuleFor(x => x.SourceEcCode)
-            .NotEmpty().WithMessage("ui.text.Ecnnumbercannotbeempty.required")
+            .NotEmpty().WithMessage("ui.text.ecnnumbercannotbeempty.required")
             .MaximumLength(6).WithMessage("ui.text.n6.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.Ecnnumbercontainsspecialcharacterspl.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.ecnnumbercontainsspecialcharacterspl.invalid");
         RuleFor(x => x.SourceModel)
             .MaximumLength(10).WithMessage("ui.text.n10.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.modelcontainsspecialcharactersplease.invalid");
@@ -149,7 +149,7 @@ public sealed class TaktSourceEcHeaderUpdateValidator : AbstractValidator<TaktSo
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.tcjdependencycontainsspecialcharacte.invalid");
         RuleFor(x => x.SourceEcMeeting)
             .MaximumLength(20).WithMessage("ui.text.n207.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.Ecnmeetingcontainsspecialcharactersp.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.ecnmeetingcontainsspecialcharactersp.invalid");
         RuleFor(x => x.SourcePpCode)
             .MaximumLength(10).WithMessage("ui.text.pp10.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.ppnumbercontainsspecialcharactersple.invalid");
@@ -228,9 +228,9 @@ public sealed class TaktSourceEcHeaderImportValidator : AbstractValidator<TaktSo
             .MaximumLength(500).WithMessage("ui.text.n5002.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.remarkcontainsspecialcharacterspleaserev.invalid");
         RuleFor(x => x.SourceEcCode)
-            .NotEmpty().WithMessage("ui.text.Ecnnumbercannotbeempty.required")
+            .NotEmpty().WithMessage("ui.text.ecnnumbercannotbeempty.required")
             .MaximumLength(6).WithMessage("ui.text.n6.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.Ecnnumbercontainsspecialcharacterspl.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.ecnnumbercontainsspecialcharacterspl.invalid");
         RuleFor(x => x.SourceModel)
             .MaximumLength(10).WithMessage("ui.text.n10.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.modelcontainsspecialcharactersplease.invalid");
@@ -248,7 +248,7 @@ public sealed class TaktSourceEcHeaderImportValidator : AbstractValidator<TaktSo
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.tcjdependencycontainsspecialcharacte.invalid");
         RuleFor(x => x.SourceEcMeeting)
             .MaximumLength(20).WithMessage("ui.text.n207.invalid")
-            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.Ecnmeetingcontainsspecialcharactersp.invalid");
+            .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.ecnmeetingcontainsspecialcharactersp.invalid");
         RuleFor(x => x.SourcePpCode)
             .MaximumLength(10).WithMessage("ui.text.pp10.invalid")
             .Must(value => !TaktXssGuard.HasDirtyData(value)).WithMessage("ui.text.ppnumbercontainsspecialcharactersple.invalid");
