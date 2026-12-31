@@ -13,7 +13,7 @@ Read fixed-length `ec.txt` and `ec-sub.txt` (SAP 4110 / UTF-8), import them into
 Windows 10.0.17763 or later · WinUI 3 · Self-contained
 
 > [!NOTE]
-> Project **Takt.EcnTxt** · Version **0.1.0.0** · Developer **Takt365**.
+> Project **Takt.EcnTxt** · Version **0.1.0.1** · Developer **Takt365**.
 > Copy `appsettings.example.json` to `appsettings.json` and fill in the local connection string. Do not commit `appsettings.json`.
 
 <p align="center">
@@ -284,7 +284,7 @@ Refresh screenshots, save them to `src\Takt.Ec\Docs\Images\{language}`, and sync
 | Project | Takt.EcnTxt |
 | Product | Ec Data |
 | Developer | Takt365 |
-| Version | 0.1.0.0 |
+| Version | 0.1.0.1 |
 | License | Proprietary software. Copying, modification, distribution, or other use without authorization is not allowed. |
 | Copyright | Copyright (c) 2025-2026 Takt Technology Co., Ltd. All rights reserved. |
 

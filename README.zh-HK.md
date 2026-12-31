@@ -13,7 +13,7 @@
 Windows 10.0.17763 或更高 · WinUI 3 · 自包含發佈
 
 > [!NOTE]
-> 工程 **Takt.EcnTxt** · 版本 **0.1.0.0** · 開發者 **Takt365**。
+> 工程 **Takt.EcnTxt** · 版本 **0.1.0.1** · 開發者 **Takt365**。
 > 把 `appsettings.example.json` 複製為 `appsettings.json` 並填寫本機連接串。不要提交 `appsettings.json`。
 
 <p align="center">
@@ -284,7 +284,7 @@ src/
 | 專案名稱 | Takt.EcnTxt |
 | 產品名稱 | 設變數據 |
 | 開發者 | Takt365 |
-| 版本號 | 0.1.0.0 |
+| 版本號 | 0.1.0.1 |
 | 許可 | 專有軟體。未經授權不得複製、修改、分發或用於其他用途。 |
 | 版權 | Copyright (c) 2025-2026 節拍科技有限公司。保留所有權利。 |
 
